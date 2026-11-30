@@ -3,6 +3,7 @@ import { useGame } from '../../context/GameContext';
 import { MONSTERS_DATA } from '../../data/monsters';
 import { Monster } from '../../types';
 import { TypeBadge } from '../../components/monster/TypeBadge';
+import { VariantIcon } from '../../components/monster/VariantIcon';
 import { MonsterPickerModal } from '../../components/team/MonsterPickerModal';
 import { MonsterDetailModal } from '../../components/monster/MonsterDetailModal';
 import { Plus, Swords, Info, LayoutGrid, List, ChevronRight, GripVertical } from 'lucide-react';
@@ -11,6 +12,7 @@ export const TeamPage: React.FC = () => {
   const { team, addToTeam, moveTeamMember } = useGame();
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [detailMonster, setDetailMonster] = useState<Monster | null>(null);
+  const [detailVariantId, setDetailVariantId] = useState<string | undefined>(undefined);
 
   // Drag and drop state para reordenação por clique e arraste
   const [draggedSlot, setDraggedSlot] = useState<number | null>(null);
@@ -148,6 +150,11 @@ export const TeamPage: React.FC = () => {
             const monster = currentMember
               ? MONSTERS_DATA.find((m) => m.id === currentMember.monsterId)
               : null;
+            const variant = currentMember?.variantId
+              ? monster?.variants?.find((v) => v.id === currentMember.variantId)
+              : null;
+            const displayArtwork = variant?.artwork || monster?.artwork;
+            const displayGender = variant?.gender || (monster?.gender !== 'M/F' ? monster?.gender : undefined);
 
             if (currentMember && monster) {
               return (
@@ -166,6 +173,7 @@ export const TeamPage: React.FC = () => {
                   onClick={() => {
                     if (!isDraggingRef.current) {
                       setDetailMonster(monster);
+                      setDetailVariantId(currentMember.variantId);
                     }
                   }}
                   className={`group relative flex flex-col justify-between rounded-xl bg-stone-surface hover:bg-stone-elevated border shadow-md smooth-card cursor-grab active:cursor-grabbing overflow-hidden h-full transition-all ${draggedSlot === slotNum
@@ -197,7 +205,7 @@ export const TeamPage: React.FC = () => {
                     </div>
 
                     <img
-                      src={monster.artwork}
+                      src={displayArtwork}
                       alt={monster.name}
                       className="relative z-10 max-h-full max-w-full object-contain filter group-hover:scale-110 transition-transform duration-200"
                       onError={(e) => {
@@ -206,12 +214,17 @@ export const TeamPage: React.FC = () => {
                     />
                   </div>
 
-                  {/* Identificação Limpa: Nome + Tipos */}
-                  <div className="p-2 sm:p-2.5 bg-stone-darkest border-t border-stone-border text-center flex flex-col items-center gap-1.5">
-                    <h4 className="font-title font-black text-xs sm:text-sm text-slate-100 uppercase tracking-wider truncate w-full group-hover:text-stone-sky transition-colors">
-                      {monster.name}
-                    </h4>
-                    <div className="flex flex-wrap items-center justify-center gap-1 w-full">
+                  {/* Identificação Limpa: Nome + Ícone de Variação + Tipos */}
+                  <div className="p-2 sm:p-2.5 bg-stone-darkest border-t border-stone-border text-center flex flex-col items-center gap-1">
+                    <div className="flex items-center justify-center gap-1.5 w-full">
+                      <h4 className="font-title font-black text-xs sm:text-sm text-slate-100 uppercase tracking-wider truncate group-hover:text-stone-sky transition-colors">
+                        {monster.name}
+                      </h4>
+                      {(variant || displayGender) && (
+                        <VariantIcon variant={variant} gender={displayGender} size="sm" />
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center justify-center gap-1 w-full mt-0.5">
                       {monster.types.map((type) => (
                         <TypeBadge key={type} type={type} size="xs" />
                       ))}
@@ -258,6 +271,11 @@ export const TeamPage: React.FC = () => {
             const monster = currentMember
               ? MONSTERS_DATA.find((m) => m.id === currentMember.monsterId)
               : null;
+            const variant = currentMember?.variantId
+              ? monster?.variants?.find((v) => v.id === currentMember.variantId)
+              : null;
+            const displayArtwork = variant?.artwork || monster?.artwork;
+            const displayGender = variant?.gender || (monster?.gender !== 'M/F' ? monster?.gender : undefined);
 
             if (currentMember && monster) {
               return (
@@ -276,6 +294,7 @@ export const TeamPage: React.FC = () => {
                   onClick={() => {
                     if (!isDraggingRef.current) {
                       setDetailMonster(monster);
+                      setDetailVariantId(currentMember.variantId);
                     }
                   }}
                   className={`group relative flex items-center justify-between p-2 rounded-2xl bg-stone-surface hover:bg-stone-elevated border shadow-md smooth-card cursor-grab active:cursor-grabbing overflow-hidden transition-all ${draggedSlot === slotNum
@@ -297,7 +316,7 @@ export const TeamPage: React.FC = () => {
                       />
                       <div className="absolute inset-0 bg-white/85 pointer-events-none" />
                       <img
-                        src={monster.artwork}
+                        src={displayArtwork}
                         alt={monster.name}
                         className="relative z-10 w-12 h-12 object-contain transition-transform duration-200 drop-shadow-sm"
                         onError={(e) => {
@@ -307,9 +326,14 @@ export const TeamPage: React.FC = () => {
                     </div>
 
                     <div className="min-w-0">
-                      <h4 className="font-title font-black text-sm text-slate-100 uppercase tracking-wider truncate group-hover:text-stone-sky transition-colors">
-                        {monster.name}
-                      </h4>
+                      <div className="flex items-center gap-1.5">
+                        <h4 className="font-title font-black text-sm text-slate-100 uppercase tracking-wider truncate group-hover:text-stone-sky transition-colors">
+                          {monster.name}
+                        </h4>
+                        {(variant || displayGender) && (
+                          <VariantIcon variant={variant} gender={displayGender} size="sm" />
+                        )}
+                      </div>
 
                       <div className="flex flex-wrap items-center gap-1 mt-1">
                         {monster.types.map((type) => (
@@ -379,7 +403,12 @@ export const TeamPage: React.FC = () => {
 
       <MonsterDetailModal
         monster={detailMonster}
-        onClose={() => setDetailMonster(null)}
+        initialVariantId={detailVariantId}
+        lockVariant={true}
+        onClose={() => {
+          setDetailMonster(null);
+          setDetailVariantId(undefined);
+        }}
       />
     </div>
   );

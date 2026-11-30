@@ -11,6 +11,7 @@ interface TypeFilterModalProps {
   onlyDualType: boolean;
   onToggleDualType: () => void;
   onClearFilters: () => void;
+  zIndex?: string;
 }
 
 export const TypeFilterModal: React.FC<TypeFilterModalProps> = ({
@@ -21,11 +22,13 @@ export const TypeFilterModal: React.FC<TypeFilterModalProps> = ({
   onlyDualType,
   onToggleDualType,
   onClearFilters,
+  zIndex = 'z-[60]',
 }) => {
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
+      zIndex={zIndex}
       title="Filtrar por Tipos de Joia"
       maxWidth="max-w-md"
       footer={
@@ -51,11 +54,10 @@ export const TypeFilterModal: React.FC<TypeFilterModalProps> = ({
           {/* Botão Todos */}
           <button
             onClick={onClearFilters}
-            className={`flex flex-col items-center justify-center p-2 rounded-xl border text-xs font-bold transition-all smooth-interactive ${
-              selectedTypes.length === 0
-                ? 'bg-stone-royal border-stone-sky text-white shadow-[0_0_12px_rgba(32,176,224,0.4)]'
-                : 'bg-stone-surface border-stone-border text-slate-400 hover:bg-stone-elevated'
-            }`}
+            className={`flex flex-col items-center justify-center p-2 rounded-xl border text-xs font-bold transition-all smooth-interactive ${selectedTypes.length === 0
+              ? 'bg-stone-royal border-stone-sky text-white shadow-[0_0_12px_rgba(32,176,224,0.4)]'
+              : 'bg-stone-surface border-stone-border text-slate-400 hover:bg-stone-elevated'
+              }`}
           >
             <div className="w-8 h-8 rounded-full bg-stone-darkest flex items-center justify-center mb-1 text-stone-sky font-bold">
               ★
@@ -74,17 +76,16 @@ export const TypeFilterModal: React.FC<TypeFilterModalProps> = ({
                 style={
                   isSelected
                     ? {
-                        backgroundColor: config.color,
-                        borderColor: '#FFFFFF',
-                        boxShadow: `0 0 14px ${config.color}99`,
-                      }
+                      backgroundColor: config.color,
+                      borderColor: '#FFFFFF',
+                      boxShadow: `0 0 14px ${config.color}99`,
+                    }
                     : undefined
                 }
-                className={`flex flex-col items-center justify-center p-2 rounded-xl border text-xs font-bold transition-all smooth-interactive ${
-                  isSelected
-                    ? 'text-white scale-105'
-                    : 'bg-stone-surface border-stone-border text-slate-300 hover:bg-stone-elevated hover:border-stone-sky'
-                }`}
+                className={`flex flex-col items-center justify-center p-2 rounded-xl border text-xs font-bold transition-all smooth-interactive ${isSelected
+                  ? 'text-white scale-105'
+                  : 'bg-stone-surface border-stone-border text-slate-300 hover:bg-stone-elevated hover:border-stone-sky'
+                  }`}
               >
                 <img
                   src={config.icon}

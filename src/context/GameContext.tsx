@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { SaveData, TrainerProfile, TeamMember } from '../types';
 import { storageService } from '../services/storageService';
+import { MONSTERS_DATA } from '../data/monsters';
 
 interface Toast {
   id: string;
@@ -14,7 +15,7 @@ interface GameContextType {
   favorites: string[];
   lastSavedAt: string;
   updateTrainer: (updates: Partial<TrainerProfile>) => void;
-  addToTeam: (monsterId: string) => boolean;
+  addToTeam: (monsterId: string, variantId?: string) => boolean;
   removeFromTeam: (slot: number) => void;
   updateTeamMember: (slot: number, updates: Partial<TeamMember>) => void;
   moveTeamMember: (sourceSlot: number, targetSlot: number) => void;
@@ -55,7 +56,27 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     showToast('Ficha do Treinador salva com sucesso!', 'success');
   };
 
-  const addToTeam = (monsterId: string): boolean => {
+  const addToTeam = (monsterId: string, variantId?: string): boolean => {
+    const targetMonster = MONSTERS_DATA.find((m) => m.id === monsterId);
+    const resolvedVariantId =
+      variantId ||
+      (targetMonster?.variants && targetMonster.variants.length > 0
+        ? targetMonster.variants[0].id
+        : undefined);
+
+    // Se o monstro já estiver na equipe, atualiza a variação escolhida
+    const existingIndex = saveData.team.findIndex((m) => m.monsterId === monsterId);
+    if (existingIndex !== -1) {
+      setSaveData((prev) => ({
+        ...prev,
+        team: prev.team.map((m) =>
+          m.monsterId === monsterId ? { ...m, variantId: resolvedVariantId } : m
+        ),
+      }));
+      showToast('Variação do monstro na equipe atualizada!', 'success');
+      return true;
+    }
+
     if (saveData.team.length >= 6) {
       showToast('Sua equipe já está completa (máximo de 6 monstros)!', 'warning');
       return false;
@@ -68,6 +89,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const newMember: TeamMember = {
       slot: nextSlot,
       monsterId,
+      variantId: resolvedVariantId,
     };
 
     setSaveData((prev) => ({

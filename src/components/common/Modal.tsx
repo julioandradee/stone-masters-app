@@ -9,6 +9,7 @@ export interface ModalProps {
   subtitle?: React.ReactNode;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  footerClassName?: string;
   maxWidth?: string; // e.g. 'max-w-md', 'max-w-lg', 'max-w-2xl'
   className?: string;
   headerClassName?: string;
@@ -16,6 +17,7 @@ export interface ModalProps {
   topContent?: React.ReactNode;
   hideHeader?: boolean;
   bodyRef?: React.Ref<HTMLDivElement>;
+  zIndex?: string;
 }
 
 export const Modal: React.FC<ModalProps> = ({
@@ -25,6 +27,7 @@ export const Modal: React.FC<ModalProps> = ({
   subtitle,
   children,
   footer,
+  footerClassName = '',
   maxWidth = 'max-w-md',
   className = '',
   headerClassName = '',
@@ -32,6 +35,7 @@ export const Modal: React.FC<ModalProps> = ({
   topContent,
   hideHeader = false,
   bodyRef,
+  zIndex,
 }) => {
   useEffect(() => {
     if (!isOpen) return;
@@ -47,7 +51,7 @@ export const Modal: React.FC<ModalProps> = ({
   const modalContent = (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 !m-0 !mt-0 flex items-center justify-center p-2.5 sm:p-4 theme-modal-backdrop animate-backdrop-in"
+      className={`fixed inset-0 ${zIndex || 'z-50'} !m-0 !mt-0 flex items-center justify-center p-2.5 sm:p-4 theme-modal-backdrop animate-backdrop-in`}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -107,7 +111,7 @@ export const Modal: React.FC<ModalProps> = ({
 
         {/* Modal Footer - Fixed shrink-0 */}
         {footer && (
-          <div className="border-t border-stone-border bg-stone-darkest shrink-0 flex-shrink-0">
+          <div className={`border-t border-stone-border bg-stone-darkest shrink-0 flex-shrink-0 ${footerClassName}`}>
             {footer}
           </div>
         )}

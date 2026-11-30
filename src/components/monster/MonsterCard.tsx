@@ -1,17 +1,21 @@
 import React from 'react';
-import { Monster } from '../../types';
+import { Monster, MonsterVariant } from '../../types';
 import { TypeBadge } from './TypeBadge';
+import { VariantIcon } from './VariantIcon';
 import { useGame } from '../../context/GameContext';
 import { ChevronRight, Check } from 'lucide-react';
 
 interface MonsterCardProps {
   monster: Monster;
+  variant?: MonsterVariant | null;
   onSelect: (monster: Monster) => void;
 }
 
-export const MonsterCard: React.FC<MonsterCardProps> = ({ monster, onSelect }) => {
+export const MonsterCard: React.FC<MonsterCardProps> = ({ monster, variant, onSelect }) => {
   const { isInTeam } = useGame();
   const inTeam = isInTeam(monster.id);
+  const displayArtwork = variant?.artwork || monster.artwork;
+  const displayGender = variant?.gender || (monster.gender !== 'M/F' ? monster.gender : undefined);
 
   return (
     <div
@@ -30,7 +34,7 @@ export const MonsterCard: React.FC<MonsterCardProps> = ({ monster, onSelect }) =
           <div className="absolute inset-0 bg-white/85 pointer-events-none" />
 
           <img
-            src={monster.artwork}
+            src={displayArtwork}
             alt={monster.name}
             className="relative z-10 w-12 h-12 object-contain transition-transform duration-200 drop-shadow-sm"
             onError={(e) => {
@@ -50,14 +54,12 @@ export const MonsterCard: React.FC<MonsterCardProps> = ({ monster, onSelect }) =
         </div>
 
         <div className="min-w-0">
-          <h4 className="font-title font-black text-sm text-slate-100 uppercase tracking-wider truncate group-hover:text-stone-sky transition-colors">
-            {monster.name}
+          <h4 className="font-title font-black text-sm text-slate-100 uppercase tracking-wider truncate group-hover:text-stone-sky transition-colors flex items-center gap-1.5">
+            <span className="truncate">{monster.name}</span>
+            {(variant || displayGender) && (
+              <VariantIcon variant={variant} gender={displayGender} size="sm" />
+            )}
           </h4>
-          {monster.subtitle && (
-            <p className="text-[11px] text-slate-400 font-medium truncate leading-tight mt-0.5">
-              {monster.subtitle}
-            </p>
-          )}
 
           <div className="flex flex-wrap items-center gap-1 mt-1">
             {monster.types.map((type) => (

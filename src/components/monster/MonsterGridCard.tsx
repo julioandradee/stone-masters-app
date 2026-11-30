@@ -1,22 +1,27 @@
 import React from 'react';
-import { Monster } from '../../types';
+import { Monster, MonsterVariant } from '../../types';
 import { TypeBadge } from './TypeBadge';
+import { VariantIcon } from './VariantIcon';
 import { useGame } from '../../context/GameContext';
 import { Check } from 'lucide-react';
 
 interface MonsterGridCardProps {
   monster: Monster;
+  variant?: MonsterVariant | null;
   onSelect: (monster: Monster) => void;
   showTeamBadge?: boolean;
 }
 
 export const MonsterGridCard: React.FC<MonsterGridCardProps> = ({
   monster,
+  variant,
   onSelect,
   showTeamBadge = true,
 }) => {
   const { isInTeam } = useGame();
   const inTeam = isInTeam(monster.id);
+  const displayArtwork = variant?.artwork || monster.artwork;
+  const displayGender = variant?.gender || (monster.gender !== 'M/F' ? monster.gender : undefined);
 
   return (
     <div
@@ -51,7 +56,7 @@ export const MonsterGridCard: React.FC<MonsterGridCardProps> = ({
 
         {/* Monster Artwork */}
         <img
-          src={monster.artwork}
+          src={displayArtwork}
           alt={monster.name}
           className="relative z-10 max-h-full max-w-full object-contain transition-transform duration-200 group-hover:scale-110"
           onError={(e) => {
@@ -60,16 +65,14 @@ export const MonsterGridCard: React.FC<MonsterGridCardProps> = ({
         />
       </div>
 
-      {/* Identificação Limpa: Nome em UPPERCASE com peso pesado + Subtítulo + Badges de Tipo */}
+      {/* Identificação Limpa: Nome em UPPERCASE com peso pesado + Badges de Tipo */}
       <div className="p-2 sm:p-2.5 bg-stone-darkest border-t border-stone-border flex flex-col items-center gap-1 text-center">
-        <h4 className="font-title font-black text-xs sm:text-sm text-slate-100 uppercase tracking-wider truncate w-full group-hover:text-stone-sky transition-colors">
-          {monster.name}
+        <h4 className="font-title font-black text-xs sm:text-sm text-slate-100 uppercase tracking-wider truncate w-full group-hover:text-stone-sky transition-colors flex items-center justify-center gap-1.5">
+          <span className="truncate">{monster.name}</span>
+          {(variant || displayGender) && (
+            <VariantIcon variant={variant} gender={displayGender} size="sm" />
+          )}
         </h4>
-        {monster.subtitle && (
-          <p className="text-[10px] text-slate-400 font-medium truncate w-full -mt-0.5">
-            {monster.subtitle}
-          </p>
-        )}
 
         {/* Badges de Tipo compactas */}
         <div className="flex flex-wrap items-center justify-center gap-1 w-full mt-0.5">

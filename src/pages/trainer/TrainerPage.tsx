@@ -20,6 +20,7 @@ export const TrainerPage: React.FC<{ onOpenBackup: () => void }> = ({ onOpenBack
   const { trainer, updateTrainer, team } = useGame();
   const [isEditing, setIsEditing] = useState(false);
   const [selectedMonster, setSelectedMonster] = useState<Monster | null>(null);
+  const [selectedVariantId, setSelectedVariantId] = useState<string | undefined>(undefined);
 
   // Form states
   const [name, setName] = useState(trainer.name);
@@ -162,13 +163,20 @@ export const TrainerPage: React.FC<{ onOpenBackup: () => void }> = ({ onOpenBack
               {[1, 2, 3, 4, 5, 6].map((slot) => {
                 const member = team.find((m) => m.slot === slot);
                 const monster = member ? MONSTERS_DATA.find((m) => m.id === member.monsterId) : null;
+                const variant = member?.variantId
+                  ? monster?.variants?.find((v) => v.id === member.variantId)
+                  : null;
 
                 if (member && monster) {
                   return (
                     <MonsterGridCard
                       key={slot}
                       monster={monster}
-                      onSelect={(m) => setSelectedMonster(m)}
+                      variant={variant}
+                      onSelect={(m) => {
+                        setSelectedMonster(m);
+                        setSelectedVariantId(member.variantId);
+                      }}
                       showTeamBadge={false}
                     />
                   );
@@ -333,7 +341,12 @@ export const TrainerPage: React.FC<{ onOpenBackup: () => void }> = ({ onOpenBack
       {/* Modal de Detalhes do Monstro */}
       <MonsterDetailModal
         monster={selectedMonster}
-        onClose={() => setSelectedMonster(null)}
+        initialVariantId={selectedVariantId}
+        lockVariant={true}
+        onClose={() => {
+          setSelectedMonster(null);
+          setSelectedVariantId(undefined);
+        }}
       />
     </div>
   );

@@ -1,21 +1,21 @@
 export type ElementType =
-  | 'Planta'
-  | 'Fogo'
+  | 'Aço'
   | 'Água'
-  | 'Elétrico'
-  | 'Terra'
-  | 'Pedra'
-  | 'Voador'
-  | 'Inseto'
-  | 'Fada'
-  | 'Noturno'
   | 'Dragão'
-  | 'Lutador'
+  | 'Elétrico'
+  | 'Fada'
   | 'Fantasma'
+  | 'Fogo'
   | 'Gelo'
-  | 'Venenoso'
+  | 'Inseto'
+  | 'Lutador'
+  | 'Noturno'
+  | 'Pedra'
+  | 'Planta'
   | 'Psíquico'
-  | 'Aço';
+  | 'Terra'
+  | 'Venenoso'
+  | 'Voador';
 
 export interface MonsterStats {
   hp: number;
@@ -129,6 +129,7 @@ export interface CityOption {
 export interface TeamMember {
   slot: number; // 1 a 6
   monsterId: string;
+  variantId?: string; // ID da variação escolhida (ex: '028-A', '028-B', '031-A')
   nickname?: string;
   level?: number;
   customNotes?: string;
