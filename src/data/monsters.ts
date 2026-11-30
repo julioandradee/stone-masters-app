@@ -5,9 +5,11 @@ export const MONSTERS_DATA: Monster[] = [
     "id": "001",
     "number": 1,
     "name": "Fangh",
+    "subtitle": "Filhote de Lobo",
+    "gender": "M",
     "types": [
       "Planta",
-      "Fada"
+      "Noturno"
     ],
     "stats": {
       "hp": 45,
@@ -17,71 +19,194 @@ export const MONSTERS_DATA: Monster[] = [
       "spDef": 35,
       "spd": 50
     },
-    "firstAppearance": "O primeiro estágio da espécie, Fanghis, são conhecidos por terem mais energia do que os fomanh e por serem animais extremamente sociáveis e extrovertidos.",
-    "lore": {
-      "title": "Espírito Verdejante",
-      "description": "Fangh possui folhagens fofas e aromáticas ao redor do pescoço que purificam o ar ao seu redor. Adora brincar em campos ensolarados e cria fortes laços com seu treinador.",
-      "curiosities": [
-        "Consegue absorver luz solar para regenerar pequenos ferimentos.",
-        "Seu espirro espalha pólen doce que atrai insetos inofensivos.",
-        "Costuma dormir enrolado na grama alta como uma bola felpuda."
-      ]
-    },
+    "abilities": [
+      "Overgrow",
+      "Moxie"
+    ],
     "artwork": "./artworks/001.png",
-    "evolution": {
-      "nextFormId": "002",
-      "nextFormName": "Fanghor (Nvl 16)",
-      "level": 16
+    "lore": {
+      "title": "Filhote de Lobo",
+      "description": "A primeira e mais jovem evolução dos machos da espécie, os Fanghs, são conhecidos por terem mais energia do que tamanho e por serem animais extremamente sociáveis e extrovertidos, tanto com suas alcateias quanto com seus treinadores.\n\nDevido ao imenso tamanho da Floresta Escura, a principal região onde são encontrados, e à hierarquia pela qual vivem dentro de seus bandos, a espécie é uma das mais numerosas do continente.\n\nEsses fatores facilitam a domesticação e procriação deles para uso privado por treinadores, tornando a escolha deles como um dos três iniciais da Região Joia extremamente fácil.",
+      "curiosities": []
     },
     "habitats": [
-      "cidade-fazenda",
-      "floresta-sombria"
+      "cidade-fazenda"
     ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
+    "counterpartId": "004"
   },
   {
     "id": "002",
     "number": 2,
-    "name": "Coggu",
+    "name": "Uhivo",
+    "subtitle": "Lobo Adolescente",
+    "gender": "M",
     "types": [
-      "Fogo",
-      "Lutador"
+      "Planta",
+      "Noturno"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 75,
+      "def": 70,
+      "spAtk": 57,
+      "spDef": 53,
+      "spd": 70
+    },
+    "abilities": [
+      "Overgrow",
+      "Moxie"
+    ],
+    "artwork": "./artworks/002.png",
+    "lore": {
+      "title": "Lobo Adolescente",
+      "description": "A forma evoluída dos machos da espécie, Uhivo, começa a se diferenciar dos outros membros de sua alcateia ao assumirem o papel de caçador e terem hábitos noturnos, normalmente caçando à noite junto de outros Uhivos e do Fenrir da alcateia, passando o dia inteiro dormindo.\n\nAo acompanhar os treinadores, eles se mostram companheiros extremamente leais, ficando de guarda quando seus treinadores vão dormir à noite e protegendo-os de qualquer tipo de inimigo, não importa a diferença de tamanho ou poder.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "005"
+  },
+  {
+    "id": "003",
+    "number": 3,
+    "name": "Fenrir",
+    "subtitle": "Guardião da Floresta Escura",
+    "gender": "M",
+    "types": [
+      "Planta",
+      "Noturno"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 125,
+      "def": 90,
+      "spAtk": 75,
+      "spDef": 70,
+      "spd": 90
+    },
+    "abilities": [
+      "Overgrow",
+      "Moxie"
+    ],
+    "artwork": "./artworks/003.png",
+    "lore": {
+      "title": "Guardião da Floresta Escura",
+      "description": "A forma final dos machos da espécie, Fenrirs, são criaturas que comandam extremo poder e respeito dos outros monstros que habitam suas florestas.\n\nApesar de gostarem de qualquer região florestada que seja escura, o título de Guardião da Floresta Escura vem de seu habitat mais comum na Região Joia, onde são o ápice dos predadores na mesma.\n\nCada alcateia sempre possui somente um Fenrir por vez, com a posição de líder sendo desafiada sempre que um Uhivo evolui e os dois lutam pela liderança da mesma.\n\nO perdedor, se não for morto durante a luta, é forçado a abandonar o grupo em busca de um novo.\n\nNo entanto, alguns Fenrirs são tão velhos quando isso acontece que não é possível para eles conquistarem um novo bando e, por isso, é possível, apesar de raro, encontrar Fenrirs solitários que não têm um lar próprio (esses sendo extremamente perigosos, pois um Fenrir velho não tem a idade avançada por pura sorte).",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "006"
+  },
+  {
+    "id": "004",
+    "number": 4,
+    "name": "Fangh",
+    "subtitle": "Filhote de Lobo",
+    "gender": "F",
+    "types": [
+      "Planta",
+      "Psíquico"
+    ],
+    "stats": {
+      "hp": 45,
+      "atk": 35,
+      "def": 40,
+      "spAtk": 50,
+      "spDef": 45,
+      "spd": 50
+    },
+    "abilities": [
+      "Overgrow",
+      "Adaptability"
+    ],
+    "artwork": "./artworks/004.png",
+    "lore": {
+      "title": "Filhote de Lobo",
+      "description": "Os filhotes das fêmeas da espécie são o completo oposto dos machos, sendo muito mais introvertidos e reservados do que seus irmãos.\n\nElas preferem passar a maior parte do tempo perto de suas mães, aprendendo a sobreviver sob o atento olhar das mesmas.\n\nQuando na posse de humanos, algumas pessoas interpretam esse comportamento mais distante como uma desculpa para chamá-las de criaturas frias, mas a verdade não poderia ser mais distante disso.\n\nAinda mais do que os machos da espécie, elas são criaturas extremamente leais, que amam e adoram seus companheiros humanos com uma força pouco vista em outros lugares, fora e dentro do reino animal.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "001"
+  },
+  {
+    "id": "005",
+    "number": 5,
+    "name": "Gardenia",
+    "subtitle": "Lobo Adolescente",
+    "gender": "F",
+    "types": [
+      "Planta",
+      "Psíquico"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 57,
+      "def": 53,
+      "spAtk": 75,
+      "spDef": 70,
+      "spd": 80
+    },
+    "abilities": [
+      "Overgrow",
+      "Adaptability"
+    ],
+    "artwork": "./artworks/005.png",
+    "lore": {
+      "title": "Lobo Adolescente",
+      "description": "Quando as Fangh fêmeas evoluem para Gardenias, sua personalidade calma e serena as torna perfeitas caçadoras diurnas, capazes de atravessar a floresta atrás de presas sem fazer qualquer barulho.\n\nNão só isso, mas junto da Freya do bando, elas assumem a responsabilidade de vigias durante o dia, protegendo os filhotes da alcateia, bem como o Fenrir e Uhivos que estão dormindo.\n\nQuando acompanhando um treinador, elas são comumente apelidadas de “mães de viagem”, pois estão sempre cuidando e certificando-se de que seus donos estão dormindo e comendo adequadamente.\n\nNo entanto, não são menos ferozes do que Uhivos na defesa de seus mestres quando os oponentes aparecem, e por isso são muito apreciadas pelos mesmos.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "002"
+  },
+  {
+    "id": "006",
+    "number": 6,
+    "name": "Freya",
+    "subtitle": "Loba Mágica",
+    "gender": "F",
+    "types": [
+      "Planta",
+      "Psíquico"
+    ],
+    "stats": {
+      "hp": 85,
+      "atk": 65,
+      "def": 80,
+      "spAtk": 125,
+      "spDef": 85,
+      "spd": 100
+    },
+    "abilities": [
+      "Overgrow",
+      "Adaptability"
+    ],
+    "artwork": "./artworks/006.png",
+    "lore": {
+      "title": "Loba Mágica",
+      "description": "A evolução final das fêmeas da espécie, Freyas, são verdadeiras mestras da magia natural e uma força a ser temida dentro de seus bandos.\n\nApesar de a função de líder cair para os Fenrirs, não são raros os casos documentados onde uma luta entre Freyas alterou completamente a geografia da região.\n\nMuitas pessoas ficam surpresas ao escutar isso, mas esquecem que a defesa do bando fica a cargo delas durante o dia, enquanto os Uhivos e Fenrir dormem.\n\nQuando usadas por treinadores, elas são formidáveis oponentes, capazes de utilizar qualquer tipo de ataque elemental usando seus chifres e transformando o campo de batalha em seus próprios \"parques de caça particulares\".",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "003"
+  },
+  {
+    "id": "007",
+    "number": 7,
+    "name": "Coggu",
+    "subtitle": "Bebê Marcial",
+    "gender": "M/F",
+    "types": [
+      "Fogo"
     ],
     "stats": {
       "hp": 47,
@@ -91,11824 +216,1228 @@ export const MONSTERS_DATA: Monster[] = [
       "spDef": 30,
       "spd": 45
     },
-    "firstAppearance": "Possui uma chama interior vibrante que aquece suas pequenas garras e faz suas orelhas faiscarem quando está empolgado para lutar.",
+    "abilities": [
+      "Blaze",
+      "No Guard"
+    ],
+    "artwork": "./artworks/007.png",
     "lore": {
       "title": "Bebê Marcial",
-      "description": "O primeiro estágio da espécie, Coggu, possui força e energia capazes de pegar qualquer humano adulto desprevenido. Costuma treinar socos contra troncos de árvores e rochas vulcânicas.",
-      "curiosities": [
-        "Tem grande afinidade com o elemento Fogo e braseiros.",
-        "É extremamente territorial, mas leal até o fim à sua matilha.",
-        "Costuma viver em grupos de 3 a 5 indivíduos em encostas de calor."
-      ]
-    },
-    "artwork": "./artworks/002.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "003",
-    "number": 3,
-    "name": "Biko",
-    "types": [
-      "Água",
-      "Gelo"
-    ],
-    "stats": {
-      "hp": 55,
-      "atk": 40,
-      "def": 40,
-      "spAtk": 50,
-      "spDef": 50,
-      "spd": 45
-    },
-    "firstAppearance": "Pequena criatura dócil de pelagem azulada e olhos curiosos. É o companheiro favorito de crianças que sonham em desbravar a Região de Joia.",
-    "lore": {
-      "title": "Amigo das Colinas",
-      "description": "Biko tem uma capacidade auditiva impressionante, captando vibrações no solo a quilômetros de distância. É conhecido por alertar vilarejos sobre tremores de terra antes de qualquer instrumento.",
-      "curiosities": [
-        "Consegue imitar sons simples de pássaros e ventos.",
-        "Sua cauda emite um brilho sutil quando se sente seguro e feliz.",
-        "Nunca abandona um companheiro ferido na floresta."
-      ]
-    },
-    "artwork": "./artworks/003.png",
-    "habitats": [
-      "cidade-fazenda",
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Nevasca Ártica",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 5,
-        "description": "Uma tempestade de neve implacável que castiga todo o cenário."
-      },
-      {
-        "name": "Soco Gélido",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Impacto carregado com a frieza das geleiras ancestrais."
-      }
-    ]
-  },
-  {
-    "id": "004",
-    "number": 4,
-    "name": "Larveta",
-    "types": [
-      "Inseto",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 40,
-      "atk": 35,
-      "def": 55,
-      "spAtk": 45,
-      "spDef": 50,
-      "spd": 30
-    },
-    "firstAppearance": "Uma lagarta encantada que tece fios translúcidos com pó brilhante de fada pelas copas da Floresta Sombria.",
-    "lore": {
-      "title": "Tecelã Luminosa",
-      "description": "A seda produzida por Larveta é usada na confecção de mantos resistentes a feitiços e tempestades. Quando ameaçada, libera uma nuvem de brilho dourado que cega predadores temporariamente.",
-      "curiosities": [
-        "Alimenta-se de néctar floral e seiva lunar.",
-        "Sua casca externa reluz em tons de verde e rosa sob luar pleno.",
-        "Evolui em poucos dias ao acumular energia férica suficiente."
-      ]
-    },
-    "artwork": "./artworks/004.png",
-    "evolution": {
-      "nextFormId": "005",
-      "nextFormName": "Caska (Nvl 7)",
-      "level": 7
+      "description": "O primeiro estágio da espécie, Coggu’s, possui força e energia capazes de pegar qualquer humano adulto desprevenido de surpresa e jogá-los no chão sem problemas.\n\nNa natureza, não é incomum ver todos os filhotes de um bando já com cicatrizes, pois estão sempre lutando entre si, tanto como uma forma de exercício quanto treino para suas caudas e pernas.\n\nOs treinadores que gostariam de adicionar um deles à sua equipe precisam estar preparados para irem dormir todas as noites cobertos de hematomas e músculos doloridos, devido ao poço de energia (aparentemente) infinito deles.\n\nQuando se locomovem através das grandes planícies do cerrado da Região Joia, eles e seus bandos são a vista mais comum. Só se lembre de não chegar muito perto se não quiser marcas de pata em toda a lataria de seu carro.",
+      "curiosities": []
     },
     "habitats": [
-      "cidade-fazenda",
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
-  },
-  {
-    "id": "005",
-    "number": 5,
-    "name": "Caska",
-    "types": [
-      "Inseto",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 50,
-      "atk": 40,
-      "def": 75,
-      "spAtk": 40,
-      "spDef": 65,
-      "spd": 25
-    },
-    "firstAppearance": "O estágio de crisálida mística. Sua couraça cristalizada é quase impenetrável por ataques físicos.",
-    "lore": {
-      "title": "Casulo Astral",
-      "description": "Dentro de sua carapaça sólida, Caska passa semanas em transe meditativo acumulando energia elementar. Embora imóvel, emite ondas psíquicas suaves que acalmam quem está por perto.",
-      "curiosities": [
-        "Sua concha reflete a luz como um prisma de cristal.",
-        "Monstros carnívoros evitam mastigá-lo por causa do gosto metálico de sua casca.",
-        "Prepara-se para emergir como uma criatura alada suprema."
-      ]
-    },
-    "artwork": "./artworks/005.png",
-    "habitats": [
-      "floresta-sombria",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "006",
-    "number": 6,
-    "name": "Bravata",
-    "types": [
-      "Noturno",
-      "Voador"
-    ],
-    "stats": {
-      "hp": 58,
-      "atk": 68,
-      "def": 48,
-      "spAtk": 52,
-      "spDef": 45,
-      "spd": 72
-    },
-    "firstAppearance": "Predador noturno veloz com asas afiadas como lâminas escuras. Corta os ventos do Vale dos Dragões em voos rasantes.",
-    "lore": {
-      "title": "Sombra Alada",
-      "description": "Bravata desliza em silêncio absoluto através da escuridão. Seus olhos conseguem detectar o calor de pequenos alvos a centenas de metros de altitude.",
-      "curiosities": [
-        "Tem o hábito de colecionar pedras brilhantes em seu ninho.",
-        "Gera um ruído ultra-sônico que desestabiliza o equilíbrio de oponentes.",
-        "Pode voar sem bater asas por horas aproveitando correntes térmicas."
-      ]
-    },
-    "artwork": "./artworks/006.png",
-    "habitats": [
-      "vale-dos-dragoes",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Mordida Sombria",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Presas imbuídas de trevas que podem intimidar o oponente."
-      },
-      {
-        "name": "Pulso Sombrio",
-        "type": "Noturno",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Libera uma onda de pensamentos terríveis e energia obscura."
-      },
-      {
-        "name": "Furacão Celeste",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Um vendaval impetuoso capaz de arremessar o oponente aos ares."
-      },
-      {
-        "name": "Pássaro Bravo",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investida aérea suicida com as asas dobradas a extrema velocidade."
-      }
-    ]
-  },
-  {
-    "id": "007",
-    "number": 7,
-    "name": "Flamis",
-    "types": [
-      "Fogo",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 52,
-      "atk": 64,
-      "def": 60,
-      "spAtk": 48,
-      "spDef": 46,
-      "spd": 38
-    },
-    "firstAppearance": "Monstro com crosta de rocha incandescente nas costas. Seus passos deixam pegadas de terra queimada.",
-    "lore": {
-      "title": "Broto Vulcânico",
-      "description": "Flamis dorme enterrado em cinzas quentes na base da Ilha Caldeira, absorvendo o calor geotérmico do núcleo da ilha.",
-      "curiosities": [
-        "Expele fumaça sulfurosa quando irritado.",
-        "Consegue escavar túneis através de rochas sólidas em minutos.",
-        "Sua couraça endurece ainda mais em contato com lava fresca."
-      ]
-    },
-    "artwork": "./artworks/007.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
+      "cidade-fazenda"
     ]
   },
   {
     "id": "008",
     "number": 8,
-    "name": "Terragon",
+    "name": "Hipporu",
+    "subtitle": "Amador Marcial",
+    "gender": "M/F",
     "types": [
-      "Terra",
-      "Dragão"
+      "Fogo",
+      "Lutador"
     ],
     "stats": {
-      "hp": 70,
+      "hp": 60,
       "atk": 75,
-      "def": 70,
+      "def": 55,
       "spAtk": 55,
-      "spDef": 60,
-      "spd": 35
+      "spDef": 40,
+      "spd": 60
     },
-    "firstAppearance": "Criatura colossal com mandíbulas reforçadas e escamas de quartzo bruto.",
-    "lore": {
-      "title": "Guardador das Profundezas",
-      "description": "Habitante antigo dos desfiladeiros rochosos. As lendas contam que Terragon moldou os cânions do Vale dos Dragões usando sua cauda maciça.",
-      "curiosities": [
-        "Alimenta-se de minérios raros para fortalecer sua couraça.",
-        "Pode provocar pequenos tremores locais ao bater suas patas no chão.",
-        "Imune a ataques elétricos e tempestades."
-      ]
-    },
-    "artwork": "./artworks/008.png",
-    "habitats": [
-      "vale-dos-dragoes"
+    "abilities": [
+      "Blaze",
+      "No Guard"
     ],
-    "moves": [
-      {
-        "name": "Tiro de Lama",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Dispara lama espessa que reduz a mobilidade do rival."
-      },
-      {
-        "name": "Terremoto",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Provoca uma fratura sísmica devastadora que abala todo o terreno."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
+    "artwork": "./artworks/008.png",
+    "lore": {
+      "title": "Amador Marcial",
+      "description": "A segunda evolução da espécie é uma criatura bem mais solitária que sua forma mais jovem, pois, assim que evoluem, muitos Hipporus vão atrás de materiais para criar suas famosas luvas azuis (um rito de maturação e respeito dentro da espécie e dos bandos) que vão usar durante anos enquanto treinam diariamente até que seus punhos tenham força equivalente ou maior que suas pernas e cauda.\n\nMuitos deles acabam viajando para cidades e vilarejos atrás de artistas marciais humanos para desafiar e aprender com eles antes de voltarem para seus bandos.\n\nQuando acompanhando um treinador, não é incomum eles assumirem uma relação de Aprendiz e Mestre com o mesmo, sempre acordando antes do treinador para treinar e sempre o ajudando no que for possível (além de treinar).",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
     ]
   },
   {
     "id": "009",
     "number": 9,
-    "name": "Aqualis",
+    "name": "Tyroo",
+    "subtitle": "Mestre Marcial",
+    "gender": "M/F",
     "types": [
-      "Água",
-      "Gelo"
+      "Fogo",
+      "Lutador"
     ],
     "stats": {
-      "hp": 60,
-      "atk": 45,
-      "def": 50,
-      "spAtk": 65,
+      "hp": 80,
+      "atk": 125,
+      "def": 70,
+      "spAtk": 70,
       "spDef": 60,
-      "spd": 55
+      "spd": 80
     },
-    "firstAppearance": "Golfinho-lontra gracioso com barbatanas fluídas que parecem véus de cristal azul.",
-    "lore": {
-      "title": "Guardião das Ondas",
-      "description": "Aqualis viaja pelas correntes frias da Costa Congelada. Sua voz melódica ressoa pelas profundezas, acalmando tempestades marítimas.",
-      "curiosities": [
-        "Nada a mais de 80 km/h sem demonstrar cansaço.",
-        "Cria bolhas d’água pressurizadas capazes de deter projéteis.",
-        "Gosta de saltar em sincronia com navios de viajantes."
-      ]
-    },
-    "artwork": "./artworks/009.png",
-    "habitats": [
-      "costa-congelada"
+    "abilities": [
+      "Blaze",
+      "No Guard"
     ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Nevasca Ártica",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 5,
-        "description": "Uma tempestade de neve implacável que castiga todo o cenário."
-      },
-      {
-        "name": "Soco Gélido",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Impacto carregado com a frieza das geleiras ancestrais."
-      }
+    "artwork": "./artworks/009.png",
+    "lore": {
+      "title": "Mestre Marcial",
+      "description": "Os incontestáveis mestres de luta do reino animal (e alguns argumentam que além dele), a evolução final da espécie é um monstro formidável e que jamais deve ser subestimado, pois Tyroos apenas atingem essa evolução final após anos de treinamento e batalhas.\n\nEles são capazes de usar todos os seus membros para dispararem golpes devastadores contra qualquer oponente e em qualquer arena.\n\nTreinadores que foram capazes de treinar seus Coggu’s desde filhotes até essa evolução são mestres em seu próprio respeito, e Tyroo’s sob a tutela dos mesmos estão entre as criaturas mais fortes da Região Joia.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
     ]
   },
   {
     "id": "010",
     "number": 10,
-    "name": "Fulgur",
+    "name": "Scally",
+    "subtitle": "Bebê Escamoso",
+    "gender": "M/F",
     "types": [
-      "Elétrico",
-      "Voador"
+      "Água"
     ],
     "stats": {
-      "hp": 45,
-      "atk": 58,
+      "hp": 52,
+      "atk": 50,
       "def": 40,
-      "spAtk": 72,
-      "spDef": 45,
-      "spd": 85
+      "spAtk": 43,
+      "spDef": 40,
+      "spd": 30
     },
-    "firstAppearance": "Ágil como uma centelha, Fulgur corre pelas arestas do Vale dos Dragões deixando rastros de eletricidade estática.",
-    "lore": {
-      "title": "Centelha Veloz",
-      "description": "Sua pelagem acumula cargas estáticas do ar tempestuoso. Ao atingir velocidade máxima, parece se desmaterializar em um feixe de relâmpago amarelo.",
-      "curiosities": [
-        "Descarrega energia em excesso brincando com para-raios naturais.",
-        "Seus bigodes detectam variações no campo magnético da Terra.",
-        "Dorme empoleirado nas pontas mais altas das pedras para receber raios."
-      ]
-    },
-    "artwork": "./artworks/010.png",
-    "habitats": [
-      "vale-dos-dragoes"
+    "abilities": [
+      "Torrent",
+      "Rough Skin"
     ],
-    "moves": [
-      {
-        "name": "Choque do Trovão",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Descarrega eletricidade estática que pode paralisar o adversário."
-      },
-      {
-        "name": "Raio Relâmpago",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Um relâmpago de alta voltagem atinge diretamente o oponente."
-      },
-      {
-        "name": "Furacão Celeste",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Um vendaval impetuoso capaz de arremessar o oponente aos ares."
-      },
-      {
-        "name": "Pássaro Bravo",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investida aérea suicida com as asas dobradas a extrema velocidade."
-      }
+    "artwork": "./artworks/010.png",
+    "lore": {
+      "title": "Bebê Escamoso",
+      "description": "Um dos monstros mais comuns da Região Joia, especialmente em praias rochosas e grandes lagos, os ninhos de onde racham costumam conter em média 12 ovos.\n\nAssim que nascem, os Scallys estão por si só, devido ao fato de os pais adultos abandonarem o ninho assim que os ovos começam a rachar.\n\nEm função disso, eles são encontrados em abundância em praias de centros urbanos e dentro de parques, já que são animais curiosos por natureza e ficam fascinados com os humanos que vivem nessas regiões.\n\nPor serem tão fáceis de se encontrar e tão conhecidos pela população geral, foram escolhidos como parte do \"trio de iniciais\" da Região Joia.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
     ]
   },
   {
     "id": "011",
     "number": 11,
-    "name": "Sylvion",
-    "types": [
-      "Planta",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 62,
-      "atk": 42,
-      "def": 58,
-      "spAtk": 75,
-      "spDef": 70,
-      "spd": 58
-    },
-    "firstAppearance": "Ser floral feérico que flutua delicadamente sobre as flores da Floresta Sombria.",
-    "lore": {
-      "title": "Espírito da Primavera",
-      "description": "Onde Sylvion pisa, flores silvestres brotam instantaneamente na terra. Seus pós aromáticos curam cansaço e aliviam tristezas.",
-      "curiosities": [
-        "Libera essência de orvalho ao amanhecer.",
-        "Protege ninhos de monstros menores contra predadores.",
-        "Sua presença limpa riachos contaminados."
-      ]
-    },
-    "artwork": "./artworks/011.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
-  },
-  {
-    "id": "012",
-    "number": 12,
-    "name": "Umbrax",
-    "types": [
-      "Noturno",
-      "Fantasma"
-    ],
-    "stats": {
-      "hp": 55,
-      "atk": 70,
-      "def": 50,
-      "spAtk": 60,
-      "spDef": 50,
-      "spd": 65
-    },
-    "firstAppearance": "Uma silhueta felina envolta em névoa negra e olhos escarlates que observam das sombras do Vilarejo das Almas.",
-    "lore": {
-      "title": "Vulto da Meia-Noite",
-      "description": "Capaz de se fundir completamente com as sombras de construções e árvores. Não ataca viajantes a menos que seu território sagrado seja violado.",
-      "curiosities": [
-        "Não projeta sombra própria no chão.",
-        "Seus miados soam como o sussurro do vento entre os portais de pedra.",
-        "Guardião das memórias esquecidas dos antigos sábios."
-      ]
-    },
-    "artwork": "./artworks/012.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Mordida Sombria",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Presas imbuídas de trevas que podem intimidar o oponente."
-      },
-      {
-        "name": "Pulso Sombrio",
-        "type": "Noturno",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Libera uma onda de pensamentos terríveis e energia obscura."
-      },
-      {
-        "name": "Garra Sombria",
-        "type": "Fantasma",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arranca a energia vital do adversário com garras espectrais."
-      },
-      {
-        "name": "Fogo Fátuo",
-        "type": "Fantasma",
-        "category": "Suporte",
-        "accuracy": 85,
-        "pp": 15,
-        "description": "Lança chamas azuladas sobrenaturais que queimam o alvo."
-      }
-    ]
-  },
-  {
-    "id": "013",
-    "number": 13,
-    "name": "Kragno",
-    "types": [
-      "Pedra",
-      "Fogo"
-    ],
-    "stats": {
-      "hp": 68,
-      "atk": 72,
-      "def": 80,
-      "spAtk": 45,
-      "spDef": 55,
-      "spd": 28
-    },
-    "firstAppearance": "Tartaruga blindada com placas de granito vulcânico e veias incandescentes no casco.",
-    "lore": {
-      "title": "Carapaça de Magma",
-      "description": "Quando se fecha no casco, transforma-se em uma fornalha impenetrável capaz de derreter flechas e espadas antes que o atinjam.",
-      "curiosities": [
-        "Pode permanecer imóvel por meses fingindo ser um rochedo vulcânico.",
-        "Sua temperatura corporal ultrapassa 400 graus Celsius.",
-        "Gosta de se banhar nas crateras ativas da Ilha Caldeira."
-      ]
-    },
-    "artwork": "./artworks/013.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Lança-Rochas",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Arremessa fragmentos afiados de rocha contra o alvo."
-      },
-      {
-        "name": "Deslizamento de Pedras",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Faz rochedos caírem sobre o oponente, podendo fazê-lo hesitar."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
-  },
-  {
-    "id": "014",
-    "number": 14,
-    "name": "Zephyros",
-    "types": [
-      "Voador",
-      "Água"
-    ],
-    "stats": {
-      "hp": 65,
-      "atk": 55,
-      "def": 55,
-      "spAtk": 78,
-      "spDef": 68,
-      "spd": 82
-    },
-    "firstAppearance": "Pássaro mítico com plumagem azul-celeste e cauda tripla ondulante como gotas de chuva suspensas no ar.",
-    "lore": {
-      "title": "Mensageiro das Nuvens",
-      "description": "Voa nas altas camadas da atmosfera conduzindo nuvens de chuva para os vales secos. Sua aparição é celebrada como sinal de colheitas abundantes.",
-      "curiosities": [
-        "Suas penas nunca se molham, repelindo água naturalmente.",
-        "Pode invocar brisas revigorantes com um simples bater de asas.",
-        "Costuma planar acima dos arco-íris sobre o Vale dos Dragões."
-      ]
-    },
-    "artwork": "./artworks/014.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Ataque de Asa",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35,
-        "description": "Golpeia o rival com asas robustas abertas."
-      },
-      {
-        "name": "Talho Aéreo",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Lâminas de ar comprimido que podem atordoar o rival."
-      },
-      {
-        "name": "Cascata Cortante",
-        "type": "Água",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe violentamente com força capaz de subir cachoeiras."
-      },
-      {
-        "name": "Jato de Bolhas",
-        "type": "Água",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Lança esferas d'água que diminuem a velocidade inimiga."
-      }
-    ]
-  },
-  {
-    "id": "015",
-    "number": 15,
-    "name": "Toxico",
-    "types": [
-      "Inseto",
-      "Venenoso"
-    ],
-    "stats": {
-      "hp": 50,
-      "atk": 62,
-      "def": 55,
-      "spAtk": 65,
-      "spDef": 52,
-      "spd": 60
-    },
-    "firstAppearance": "Louva-a-deus com lâminas roxas bioluminescentes e mandíbulas venenosas.",
-    "lore": {
-      "title": "Lâmina Venenosa",
-      "description": "Especialista em emboscadas nos troncos da Floresta Sombria. Seus reflexos são tão rápidos que intercepta insetos em pleno voo no escuro.",
-      "curiosities": [
-        "Seu veneno tem propriedades paralisantes de curta duração.",
-        "Brilha com luz neon arroxeada quando se prepara para atacar.",
-        "Comunica-se esfregando suas garras em frequências inaudíveis."
-      ]
-    },
-    "artwork": "./artworks/015.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Cauda Venenosa",
-        "type": "Venenoso",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Golpe de cauda com alta probabilidade de envenenamento e crítico."
-      },
-      {
-        "name": "Tóxico Mortal",
-        "type": "Venenoso",
-        "category": "Suporte",
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Inocula um veneno agravante cujo dano dobra a cada turno."
-      }
-    ]
-  },
-  {
-    "id": "016",
-    "number": 16,
-    "name": "Lumina",
-    "types": [
-      "Fada",
-      "Elétrico"
-    ],
-    "stats": {
-      "hp": 58,
-      "atk": 45,
-      "def": 48,
-      "spAtk": 80,
-      "spDef": 72,
-      "spd": 78
-    },
-    "firstAppearance": "Pequena raposa dourada com caudas luminosas que piscam como estrelas cadentes.",
-    "lore": {
-      "title": "Estrela Guia",
-      "description": "Lumina aparece para viajantes perdidos em noites sem lua, guiando-os com o brilho suave de sua cauda de fada.",
-      "curiosities": [
-        "Cria pequenas esferas de luz quente que flutuam ao seu redor.",
-        "Alimenta-se de poeira cósmica e orvalho matinal.",
-        "Reage com euforia a cristais de quartzo polidos."
-      ]
-    },
-    "artwork": "./artworks/016.png",
-    "habitats": [
-      "cidade-fazenda",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Vento de Fadas",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Sopra uma brisa mágica repleta de faíscas cintilantes."
-      },
-      {
-        "name": "Clarão Mágico",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Irradia um clarão potente e deslumbrante de energia feérica."
-      },
-      {
-        "name": "Trovoada Ancestral",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Descarga celestial estrondosa que cai dos céus."
-      },
-      {
-        "name": "Faísca Veloz",
-        "type": "Elétrico",
-        "category": "Físico",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Investida eletrizada em altíssima velocidade."
-      }
-    ]
-  },
-  {
-    "id": "017",
-    "number": 17,
-    "name": "Glacio",
-    "types": [
-      "Gelo",
-      "Pedra"
-    ],
-    "stats": {
-      "hp": 75,
-      "atk": 65,
-      "def": 85,
-      "spAtk": 50,
-      "spDef": 65,
-      "spd": 32
-    },
-    "firstAppearance": "Urso blindado com placas de gelo perene e espinhos de rocha ártica.",
-    "lore": {
-      "title": "Sentinela do Gelo",
-      "description": "Guardião territorial das cavernas de gelo da Costa Congelada. Seu fôlego pode congelar instantaneamente poças d’água.",
-      "curiosities": [
-        "Seu corpo se regenera quando deitado sobre neve compacta.",
-        "Resiste a temperaturas de até 50 graus abaixo de zero.",
-        "Seus passos pesados quebram o gelo marinho para pescar presas."
-      ]
-    },
-    "artwork": "./artworks/017.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
-      },
-      {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
-    ]
-  },
-  {
-    "id": "018",
-    "number": 18,
-    "name": "Solari",
-    "types": [
-      "Fogo",
-      "Voador"
-    ],
-    "stats": {
-      "hp": 65,
-      "atk": 68,
-      "def": 55,
-      "spAtk": 82,
-      "spDef": 60,
-      "spd": 78
-    },
-    "firstAppearance": "Falcão solar cujas pontas das penas parecem labaredas incandescentes.",
-    "lore": {
-      "title": "Fênix do Solstício",
-      "description": "Ave majestosa venerada pelos povos antigos da Região de Joia como símbolo de coragem, recomeço e vitalidade.",
-      "curiosities": [
-        "Pode mergulhar em chamas sem sofrer qualquer dano térmico.",
-        "Seu canto ao nascer do sol desperta todos os monstros vizinhos.",
-        "Seus ninhos são feitos em rochas aquecidas do Vale dos Dragões."
-      ]
-    },
-    "artwork": "./artworks/018.png",
-    "habitats": [
-      "ilha-caldeira",
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Furacão Celeste",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Um vendaval impetuoso capaz de arremessar o oponente aos ares."
-      },
-      {
-        "name": "Pássaro Bravo",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investida aérea suicida com as asas dobradas a extrema velocidade."
-      }
-    ]
-  },
-  {
-    "id": "019",
-    "number": 19,
-    "name": "Titanor",
-    "types": [
-      "Pedra",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 85,
-      "atk": 88,
-      "def": 95,
-      "spAtk": 40,
-      "spDef": 70,
-      "spd": 25
-    },
-    "firstAppearance": "Golem quadrúpede esculpido em rochas arcanas com runas cravadas em seus flancos.",
-    "lore": {
-      "title": "Muralha Viva",
-      "description": "Diz-se que Titanor existe desde a era da criação das montanhas de Joia. Seu corpo é tão resistente que flechas e magias comuns ricocheteiam sem causar arranhões.",
-      "curiosities": [
-        "Pode carregar toneladas de rocha sem diminuir a velocidade de marcha.",
-        "Entra em hibernação profunda sob montanhas por décadas.",
-        "Desperta apenas quando terremotos ameaçam o equilíbrio da terra."
-      ]
-    },
-    "artwork": "./artworks/019.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Lança-Rochas",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Arremessa fragmentos afiados de rocha contra o alvo."
-      },
-      {
-        "name": "Deslizamento de Pedras",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Faz rochedos caírem sobre o oponente, podendo fazê-lo hesitar."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "020",
-    "number": 20,
-    "name": "Chronis",
-    "types": [
-      "Psíquico",
-      "Fantasma"
-    ],
-    "stats": {
-      "hp": 70,
-      "atk": 60,
-      "def": 65,
-      "spAtk": 85,
-      "spDef": 80,
-      "spd": 65
-    },
-    "firstAppearance": "Ser enigmático com auréola de ponteiros espectrais e corpo translúcido de poeira estelar.",
-    "lore": {
-      "title": "Guardião dos Eons",
-      "description": "Uma entidade raríssima avistada apenas nas noites de eclipse no Vilarejo das Almas. Dizem que pode desacelerar o tempo para evitar desastres iminentes.",
-      "curiosities": [
-        "Seus movimentos parecem ocorrer em quadros desacelerados.",
-        "Capaz de reverter ferimentos recentes voltando instantes no tempo.",
-        "Poucos domadores em toda a história conseguiram conquistar sua confiança."
-      ]
-    },
-    "artwork": "./artworks/020.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Mental",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Projeta ondas de força psíquica focalizadas na mente adversária."
-      },
-      {
-        "name": "Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Manipula o oponente com telecinese violenta e arremesso sísmico."
-      },
-      {
-        "name": "Garra Sombria",
-        "type": "Fantasma",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arranca a energia vital do adversário com garras espectrais."
-      },
-      {
-        "name": "Fogo Fátuo",
-        "type": "Fantasma",
-        "category": "Suporte",
-        "accuracy": 85,
-        "pp": 15,
-        "description": "Lança chamas azuladas sobrenaturais que queimam o alvo."
-      }
-    ]
-  },
-  {
-    "id": "021",
-    "number": 21,
-    "name": "Sylvicórnio",
-    "types": [
-      "Planta",
-      "Psíquico"
-    ],
-    "stats": {
-      "hp": 71,
-      "atk": 58,
-      "def": 95,
-      "spAtk": 82,
-      "spDef": 76,
-      "spd": 73
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Psíquico.",
-    "lore": {
-      "title": "Guardião da Seiva Mística",
-      "description": "Sylvicórnio é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/021.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
-  },
-  {
-    "id": "022",
-    "number": 22,
-    "name": "Pyroraptor",
-    "types": [
-      "Fogo",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 72,
-      "atk": 61,
-      "def": 45,
-      "spAtk": 89,
-      "spDef": 87,
-      "spd": 86
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fogo/Lutador.",
-    "lore": {
-      "title": "Caçador das Brasas",
-      "description": "Pyroraptor é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fogo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/022.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "023",
-    "number": 23,
-    "name": "Thalassor",
+    "name": "Brawlly",
+    "subtitle": "Predador Escamoso",
+    "gender": "M/F",
     "types": [
       "Água",
       "Dragão"
     ],
     "stats": {
-      "hp": 73,
-      "atk": 64,
-      "def": 50,
-      "spAtk": 96,
-      "spDef": 48,
-      "spd": 99
+      "hp": 70,
+      "atk": 70,
+      "def": 65,
+      "spAtk": 70,
+      "spDef": 65,
+      "spd": 50
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Água/Dragão.",
-    "lore": {
-      "title": "Soberano das Profundezas",
-      "description": "Thalassor é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Água.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/023.png",
-    "habitats": [
-      "costa-congelada"
+    "abilities": [
+      "Torrent",
+      "Rough Skin"
     ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
+    "artwork": "./artworks/011.png",
+    "lore": {
+      "title": "Predador Escamoso",
+      "description": "A evolução dos Scally’s cresce não só em tamanho como também em ferocidade e “mal-humor”.\n\nChamados pelos biólogos da Região Jóia de “Os Bullys da Praia”, Brawlly’s passam tanto tempo caçando por comida quanto brigando com outros Brawlly’s, outros monstros, treinadores (e em alguns casos suas próprias imagens, caso se deparem com uma superfície espelhada).\n\nEles também são conhecidos por serem o estágio evolutivo onde a maioria dos treinadores desiste deles por se tornarem extremamente rabugentos e recusarem-se a obedecer ao treinador por não os reconhecerem (seja por força, respeito, habilidade ou autoridade), e os mesmos acabam sendo abandonados na rua, encontrando lares novos nos esgotos das cidades grandes ou como os “reis” de parques, o que acaba por causar diversos problemas para essas áreas.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "012",
+    "number": 12,
+    "name": "Scamator",
+    "subtitle": "Soberano Escamoso",
+    "gender": "M/F",
+    "types": [
+      "Água",
+      "Dragão"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 110,
+      "def": 90,
+      "spAtk": 100,
+      "spDef": 90,
+      "spd": 70
+    },
+    "abilities": [
+      "Torrent",
+      "Rough Skin"
+    ],
+    "artwork": "./artworks/012.png",
+    "lore": {
+      "title": "Soberano Escamoso",
+      "description": "A evolução final da linha, Scamators, são conhecidos por serem os “Lordes Tiranos de seus próprios feudos”, sejam esses feudos os sistemas de esgoto de grandes cidades, cavernas dentro de montanhas, praias ou lagos inteiros.\n\nSão criaturas extremamente orgulhosas e temperamentais com aqueles que entram em seus territórios sem lhes trazer alguma oferenda. Em razão disso, são alguns dos monstros mais raros de se encontrar na equipe de treinadores, pois constantemente desafiam os mesmos em testes de força e autoridade.\n\nQuanto mais velho o Scamator, pior esse comportamento, já que eles nunca param de crescer. Com alguns vivendo até 90 anos na natureza e mais de 100 em cativeiro, qualquer treinador que tenha um deles em sua equipe é um oponente a ser temido.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "013",
+    "number": 13,
+    "name": "Larveta",
+    "subtitle": "Larva Doce",
+    "gender": "M/F",
+    "types": [
+      "Inseto",
+      "Fada"
+    ],
+    "stats": {
+      "hp": 32,
+      "atk": 30,
+      "def": 20,
+      "spAtk": 25,
+      "spDef": 20,
+      "spd": 22
+    },
+    "abilities": [
+      "Honey Gather",
+      "Tinted Lens",
+      "Aroma Veil"
+    ],
+    "artwork": "./artworks/013.png",
+    "lore": {
+      "title": "Larva Doce",
+      "description": "O primeiro estágio evolutivo das Bravatas, essas pequenas criaturas, se preocupam apenas com duas coisas: procurar comida e comer em preparação para suas futuras evoluções.\n\nEm função disso, elas acabam se tornando um risco ambiental para certos lugares, por serem tão vorazes e evoluírem e se reproduzirem com tamanha velocidade e eficácia que são capazes de dizimar uma floresta inteira em questão de semanas.\n\nFelizmente, o feromônio que as fêmeas desenvolveram para atrair machos para o acasalamento também atrai a atenção de certos monstros pássaros que são despachados com frequência por prefeituras e outros órgãos governamentais nas áreas que apresentam o risco de infestação para ajudar com o controle da população.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "014",
+    "number": 14,
+    "name": "Caska",
+    "subtitle": "Casulo Doce",
+    "gender": "M/F",
+    "types": [
+      "Inseto",
+      "Fada"
+    ],
+    "stats": {
+      "hp": 56,
+      "atk": 30,
+      "def": 82,
+      "spAtk": 25,
+      "spDef": 62,
+      "spd": 22
+    },
+    "abilities": [
+      "Honey Gather",
+      "Tinted Lens",
+      "Aroma Veil"
+    ],
+    "artwork": "./artworks/014.png",
+    "lore": {
+      "title": "Casulo Doce",
+      "description": "Larvetas evoluem para esta forma após algumas semanas de constante consumo de matéria orgânica e ao pressentirem que estão prestes a evoluir, se enterram debaixo de grandes pedras ou dentro de troncos de árvores, e nas que vivem em cidades, até mesmo dentro do concreto de prédios ou dentro de carros abandonados.\n\nEsse comportamento existe apesar do fato de que a carapaça que cobre o seu corpo inteiro é um isolante térmico excelente (tão bom que é a base de casacos, barracas e produtos de construção) e tão resistente quanto concreto. Isso se dá ao fato de que a carapaça das Caskas é proporcionalmente mais forte, baseado no quanto de matéria orgânica que ela comeu antes de evoluir de uma Larveta, sendo as maiores delas consideradas \"Praticamente Impregnáveis\" por especialistas em Monstros Insetos.\n\nApesar disso, muitos predadores na natureza caçam as Caskas menores para poderem levar seus corpos inativos para lugares apropriados, onde esperam que evoluam para Bravatas e tentam a sorte em comê-las.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "015",
+    "number": 15,
+    "name": "Bravata",
+    "subtitle": "Borboleta Calmante",
+    "gender": "M/F",
+    "types": [
+      "Inseto",
+      "Fada"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 62,
+      "def": 62,
+      "spAtk": 110,
+      "spDef": 82,
+      "spd": 95
+    },
+    "abilities": [
+      "Honey Gather",
+      "Tinted Lens",
+      "Aroma Veil"
+    ],
+    "artwork": "./artworks/015.png",
+    "lore": {
+      "title": "Borboleta Calmante",
+      "description": "Bravatas são o estágio final de sua linha evolutiva, conhecidas pelo cheiro doce que soltam pelo ar enquanto voam tranquilamente pelas florestas onde moram.\n\nO mesmo cheiro se torna uma mistura aterrorizante de agentes químicos que induzem a paralisia, sonolência e confusão em qualquer monstro ou treinador infeliz o suficiente para assustar ou enraivecer uma delas na natureza.\n\nQuando adestradas e treinadas, elas são utilizadas por fazendeiros de flores para facilitar e melhorar a produção de pólen e seiva de várias flores e árvores, na produção de uma geleia muito famosa e popular na Região Joia.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "016",
+    "number": 16,
+    "name": "Biko",
+    "subtitle": "Pequeno Beija-Flor",
+    "gender": "M/F",
+    "types": [
+      "Voador"
+    ],
+    "stats": {
+      "hp": 40,
+      "atk": 50,
+      "def": 32,
+      "spAtk": 50,
+      "spDef": 25,
+      "spd": 75
+    },
+    "abilities": [
+      "Keen Eye",
+      "Immunity",
+      "Protean"
+    ],
+    "artwork": "./artworks/016.png",
+    "lore": {
+      "title": "Pequeno Beija-Flor",
+      "description": "Uma das primeiras lições que os treinadores da região aprendem é que não é nada fácil capturar um Biko. Por serem muito rápidos e possuírem a habilidade única de controlar com precisão a direção de seu voo, conseguem escapar de seus diversos predadores com grande frequência. Os mais velhos dizem que só existem duas maneiras de surpreender esses bichinhos: quando colocam a cabeça dentro de uma flor ou quando estão dormindo.\n\nEmbora seus corpos sejam pequenos e fisicamente frágeis, eles têm um dos sistemas imunológicos mais eficientes entre todas as espécies conhecidas. Sua saúde de ferro, aliada ao alto controle de temperatura interna, torna esse passarinho o ser mais adaptável da região, podendo viver em áreas de frio ou calor extremos sem muita dificuldade.\n\nToda essa adaptabilidade vem com um preço. Os Biko precisam se alimentar muito para manter seu consumo de energia e, ainda assim, continuar crescendo para atingir o próximo estágio evolutivo.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "017",
+    "number": 17,
+    "name": "Razza",
+    "subtitle": "Pássaro Rasante",
+    "gender": "M/F",
+    "types": [
+      "Voador"
+    ],
+    "stats": {
+      "hp": 73,
+      "atk": 85,
+      "def": 63,
+      "spAtk": 100,
+      "spDef": 53,
+      "spd": 105
+    },
+    "abilities": [
+      "Keen Eye",
+      "Immunity",
+      "Protean"
+    ],
+    "artwork": "./artworks/017.png",
+    "lore": {
+      "title": "Pássaro Rasante",
+      "description": "Quando atingem a forma de Razza, esses monstrinhos deixam de se comportar como presas e passam a lutar por comida e território. Como mantêm boa parte da necessidade energética de sua forma anterior, os Razza são conhecidos por estarem em constantes brigas com espécies oportunistas que tentam roubar suas presas ou invadir seus territórios.\n\nComo os próprios Biko são extremamente independentes, os Razza adultos passam poucos dias cuidando do ninho após o nascimento dos filhotes e não costumam construir estruturas muito elaboradas para isso. Seu foco está inteiramente em procurar lugares com uma boa oferta de alimentos fáceis, para que seus filhotes cresçam sozinhos com tudo de que precisam.\n\nMuitos pesquisadores se surpreendem com a capacidade de adaptação dos Razza adultos. Dependendo da região onde vivem, eles podem ser imunes aos venenos de espécies locais ou adaptar sua penugem a temperaturas extremas. Eles também são capazes de aprender variados ataques de diferentes tipos para caçar melhor as presas disponíveis nas proximidades. Não é à toa que esta é a espécie não-insetoide mais comum e numerosa em toda a região.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "018",
+    "number": 18,
+    "name": "Larvillah",
+    "subtitle": "Larva Estática",
+    "gender": "M/F",
+    "types": [
+      "Inseto",
+      "Elétrico"
+    ],
+    "stats": {
+      "hp": 34,
+      "atk": 36,
+      "def": 23,
+      "spAtk": 43,
+      "spDef": 28,
+      "spd": 25
+    },
+    "abilities": [
+      "Static",
+      "Swarm",
+      "Electric Surge"
+    ],
+    "artwork": "./artworks/018.png",
+    "lore": {
+      "title": "Larva Estática",
+      "description": "Monstros solitários por natureza, as Larvillahs passam a maior parte do tempo procurando por comida no chão da floresta, seu pelo brilhante servindo como um aviso para qualquer predador que quiser tentar a sua sorte, pois o mesmo pelo acumula uma grande quantidade de eletricidade estática ao raspar nas folhas e gravetos.\n\nEssa carga é depois usada por eles e transformada em energia, consumida durante o sono. Acredita-se que isso é feito porque as Larvillahs não são imunes à própria eletricidade que produzem e precisam liberá-la ou correm o risco de se auto eletrocutar.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "019",
+    "number": 19,
+    "name": "Favoh",
+    "subtitle": "Inseto Bateria",
+    "gender": "M/F",
+    "types": [
+      "Inseto",
+      "Elétrico"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 56,
+      "def": 80,
+      "spAtk": 63,
+      "spDef": 70,
+      "spd": 30
+    },
+    "abilities": [
+      "Static",
+      "Swarm",
+      "Electric Surge"
+    ],
+    "artwork": "./artworks/019.png",
+    "lore": {
+      "title": "Inseto Bateria",
+      "description": "Favohs são criaturas curiosas, pois ocorrem somente depois de uma Larvillah passar muito tempo no mesmo ninho, despejando a eletricidade estática que acumulou durante o dia dentro de si e do ninho.\n\nOs dois acabam por se fundir e evoluir para um Favoh. Conhecidos como \"baterias naturais\", Favohs são capazes de guardar enormes quantidades de eletricidade dentro de seus corpos, energia que eles utilizam para \"caçar\" ao transformar seus ninhos em grandes armadilhas.\n\nEles fazem isso emitindo sinais elétricos no ar, transmitidos por seus milhares de pelos, que atraem suas presas para o ninho e então as eletrocutam e lentamente as consomem.\n\nIsso os torna especialmente perigosos, pois estão constantemente mandando sinais elétricos que atrapalham o funcionamento de bússolas, computadores e GPSs. Um passo em falso perto de uma árvore na floresta para um montanhista perdido pode se mostrar fatal ao cair dentro do ninho de um Favoh e sua teia elétrica.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "020",
+    "number": 20,
+    "name": "Rayvah",
+    "subtitle": "Zumbido Mortal",
+    "gender": "M/F",
+    "types": [
+      "Inseto",
+      "Elétrico"
+    ],
+    "stats": {
+      "hp": 65,
+      "atk": 85,
+      "def": 40,
+      "spAtk": 100,
+      "spDef": 55,
+      "spd": 110
+    },
+    "abilities": [
+      "Static",
+      "Swarm",
+      "Electric Surge"
+    ],
+    "artwork": "./artworks/020.png",
+    "lore": {
+      "title": "Zumbido Mortal",
+      "description": "O estágio final da linha evolutiva, Rayvahs, são criaturas extremamente perigosas e territoriais. Fazendo seus ninhos dentro de cavernas ou grandes árvores ocas, elas atacam qualquer monstro ou treinador idiota o suficiente para entrar dentro de seu território.\n\nApesar de não serem maiores do que uma criança humana, elas são capazes de lutar e derrotar monstros de magnitudes de vezes maiores e mais pesados do que elas mesmas.\n\nEsses monstros são capazes disso em função de sua absurda velocidade, estando entre os cinco mais rápidos da Região Joia inteira, e do seu controle sobre eletricidade, a qual eles produzem ao bater suas asas tão rápido que criam um zumbido ensurdecedor e uma quantidade igualmente assustadora de eletricidade estática, a qual eles descarregam via o gigantesco ferrão na base de seu tórax.\n\nSua dieta, no entanto, é bem peculiar, pois eles se utilizam de uma relação de simbiose com Bravatas ao caçar presas para as mesmas digerirem em uma forma de seiva e mel, ao usar sua saliva que as Rayvahs adoram. Treinadores que foram capazes de domar e treinar uma desde o primeiro estágio são temidos por terem a tenacidade e presença capazes de controlar esses temidos monstros.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "021",
+    "number": 21,
+    "name": "Corvin",
+    "subtitle": "Pássaro Filhote",
+    "gender": "M/F",
+    "types": [
+      "Voador",
+      "Noturno"
+    ],
+    "stats": {
+      "hp": 34,
+      "atk": 40,
+      "def": 37,
+      "spAtk": 30,
+      "spDef": 30,
+      "spd": 32
+    },
+    "abilities": [
+      "Tangled Feet",
+      "Big Pecks",
+      "Rivalry"
+    ],
+    "artwork": "./artworks/021.png",
+    "lore": {
+      "title": "Pássaro Filhote",
+      "description": "Monstros pássaros muito peculiares, os Corvins passam a maior parte deste estágio evolutivo dentro do ninho, não dos seus pais, mas de outros Monstros que os pais deixaram os ovos para chocar e para o filhote ser cuidado pelo infeliz Monstro que teve o azar de receber o presente.\n\nPor estarem comendo constantemente e terem asas e patas mal desenvolvidas, eles não conseguem se mover muito bem, não raramente caindo dos ninhos onde foram deixados e \"rolando\" em busca de alimento.\n\nQuando isso acontece, eles rapidamente desenvolvem suas patas e asas para correr e tentar alçar voo.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "022",
+    "number": 22,
+    "name": "Corvus",
+    "subtitle": "Pássaro Jovem",
+    "gender": "M/F",
+    "types": [
+      "Voador",
+      "Noturno"
+    ],
+    "stats": {
+      "hp": 56,
+      "atk": 61,
+      "def": 58,
+      "spAtk": 40,
+      "spDef": 40,
+      "spd": 45
+    },
+    "abilities": [
+      "Tangled Feet",
+      "Big Pecks",
+      "Rivalry"
+    ],
+    "artwork": "./artworks/022.png",
+    "lore": {
+      "title": "Pássaro Jovem",
+      "description": "Corvus são a forma do meio da linha evolutiva dos Corvins e uma grande fonte de dor de cabeça e estresse para qualquer fazendeiro ou pessoa de má índole na região.\n\nIsso acontece porque, assim que evoluem para Corvos, esses monstros começam a chamar outros da mesma espécie e a se agrupar em grandes bandos, que, junto de sua forma evoluída final como líderes, tomam regiões inteiras de florestas e bairros de cidades como seus territórios e agem com impunidade dentro dos mesmos.\n\nNo caso de fazendas e outras regiões rurais, isso se traduz em grandes estragos na produção da plantação, com os monstros constantemente atacando as mesmas e comendo os produtos.\n\nEm cidades, funcionam bem como uma máfia que ataca turistas em parques, demandando serem alimentados, e em casos de pessoas que tentaram lutar contra, são constantemente atacadas e seguidas da casa ao trabalho pelo bando.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ]
+  },
+  {
+    "id": "023",
+    "number": 23,
+    "name": "Toretto",
+    "subtitle": "Pássaro Toreador",
+    "gender": "M/F",
+    "types": [
+      "Voador",
+      "Noturno"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 100,
+      "def": 82,
+      "spAtk": 60,
+      "spDef": 65,
+      "spd": 70
+    },
+    "abilities": [
+      "Tangled Feet",
+      "Big Pecks",
+      "Rivalry"
+    ],
+    "artwork": "./artworks/023.png",
+    "lore": {
+      "title": "Pássaro Toreador",
+      "description": "Os \"Grandes Chefões dos Céus\", Torettos, são conhecidos por liderarem grandes \"Máfias\" de Corvus, usando seus grandes números para atacar plantações em busca de comida fácil.\n\nNo entanto, um comportamento mais peculiar deles é a sua aparente rixa com Tohros e Forkas; não é raro presenciar um Toretto e seus tenentes liderando um bando de Corvus que cercaram um bando de Tohros e tem o Toretto Chefe dançar/lutar contra o líder do bando de Tohros no que parece ser tanto um teste de força e habilidade como uma forma de tirar sarro dos Tohros.\n\nOs Forkas, por outro lado, são muito utilizados por fazendeiros \"mais habilidosos\" para proteger suas plantações devido às suas habilidades, mas acredita-se que a rivalidade entre as duas espécies de monstros já existia antes dessa aplicação por humanos.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
     ]
   },
   {
     "id": "024",
     "number": 24,
-    "name": "Voltnik",
+    "name": "Arachy",
+    "subtitle": "Aranha Toupeira",
+    "gender": "M",
     "types": [
-      "Elétrico",
-      "Aço"
+      "Inseto",
+      "Terra"
     ],
     "stats": {
-      "hp": 74,
-      "atk": 67,
-      "def": 55,
-      "spAtk": 48,
-      "spDef": 59,
-      "spd": 52
+      "hp": 50,
+      "atk": 53,
+      "def": 46,
+      "spAtk": 35,
+      "spDef": 36,
+      "spd": 30
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Elétrico/Aço.",
-    "lore": {
-      "title": "Dínamo Eletrizado",
-      "description": "Voltnik é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Elétrico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/024.png",
-    "habitats": [
-      "vale-dos-dragoes"
+    "abilities": [
+      "Shield Dust",
+      "Toxic Boost",
+      "Arena Trap"
     ],
-    "moves": [
-      {
-        "name": "Choque do Trovão",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Descarrega eletricidade estática que pode paralisar o adversário."
-      },
-      {
-        "name": "Raio Relâmpago",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Um relâmpago de alta voltagem atinge diretamente o oponente."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
+    "artwork": "./artworks/024.png",
+    "lore": {
+      "title": "Aranha Toupeira",
+      "description": "A forma jovem do macho dessa espécie é um dos monstros mais inteligentes e impiedosos da Região. Após a fecundação dos ovos, a mãe tenta matar o pai, usando seu corpo para maximizar as reservas de energia e protegendo os ovos em uma bolsa de teia próxima ao abdômen.\n\nOs bebês, ao eclodirem, cavam para escapar dos familiares. Os machos, excelentes escavadores, são os primeiros a fugir, deixando as fêmeas disputarem o controle do ninho. O ciclo alimentar inicia-se, com os mais fracos servindo de presa para os demais, incluindo a mãe faminta.\n\nEssa espécie apresenta um dimorfismo sexual notável, com machos e fêmeas vivendo de maneiras opostas. Os machos, hábeis escavadores desde pequenos, são desprovidos de veneno e frequentemente são presenteados a crianças na Região, que os utilizam para cavar buracos em parquinhos e praias.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "026"
   },
   {
     "id": "025",
     "number": 25,
-    "name": "Geocan",
+    "name": "Terrachne",
+    "subtitle": "Aranha alçapão",
+    "gender": "M",
     "types": [
-      "Terra",
-      "Fogo"
+      "Inseto",
+      "Terra"
     ],
     "stats": {
-      "hp": 75,
-      "atk": 70,
-      "def": 60,
-      "spAtk": 55,
-      "spDef": 70,
-      "spd": 65
+      "hp": 90,
+      "atk": 100,
+      "def": 110,
+      "spAtk": 73,
+      "spDef": 90,
+      "spd": 55
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Terra/Fogo.",
-    "lore": {
-      "title": "Erupção Viva",
-      "description": "Geocan é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Terra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/025.png",
-    "habitats": [
-      "ilha-caldeira"
+    "abilities": [
+      "Shield Dust",
+      "Toxic Boost",
+      "Arena Trap"
     ],
-    "moves": [
-      {
-        "name": "Tiro de Lama",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Dispara lama espessa que reduz a mobilidade do rival."
-      },
-      {
-        "name": "Terremoto",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Provoca uma fratura sísmica devastadora que abala todo o terreno."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
+    "artwork": "./artworks/025.png",
+    "lore": {
+      "title": "Aranha alçapão",
+      "description": "A forma adulta dos Terrachnes, machos dessa espécie, são exímios escavadores, superando suas formas iniciais. Capazes de cavar intrincadas redes de túneis, eles estabelecem ninhos em diversos locais, perfurando areia, terra, rocha sólida e concreto com garras duras e resistentes, utilizadas também como ferramentas por humanos.\n\nTraumatizados pelo nascimento, esses monstros solitários preferem habitats próximos a trilhas movimentadas. Utilizando armadilhas mortais, capturam presas, arrastando-as para seus lares, onde perecem por sufocamento devido a pelos soltos no ar ou veneno injetado pelos machos.\n\nPor sua capacidade de cavar em qualquer lugar, cidades constantemente inspecionam estruturas em busca de vibrações causadas por esses monstros. Incidentes de colapso de edifícios já ocorreram, atribuídos aos danos provocados por suas escavações.\n\nSaem de seus lares apenas durante o acasalamento, guiados pelos feromônios das fêmeas. Após o ato, muitos morrem, fornecendo energia para a mãe sobreviver até a eclosão dos ovos.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "027"
   },
   {
     "id": "026",
     "number": 26,
-    "name": "Cragorn",
+    "name": "Arachy",
+    "subtitle": "Aranha Maliciosa",
+    "gender": "F",
     "types": [
-      "Pedra",
-      "Lutador"
+      "Inseto",
+      "Venenoso"
     ],
     "stats": {
-      "hp": 76,
-      "atk": 73,
-      "def": 65,
-      "spAtk": 62,
-      "spDef": 81,
-      "spd": 78
+      "hp": 40,
+      "atk": 45,
+      "def": 36,
+      "spAtk": 35,
+      "spDef": 46,
+      "spd": 35
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Pedra/Lutador.",
-    "lore": {
-      "title": "Golias dos Desfiladeiros",
-      "description": "Cragorn é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Pedra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/026.png",
-    "habitats": [
-      "vale-dos-dragoes"
+    "abilities": [
+      "Anticipation",
+      "Sniper",
+      "Merciless"
     ],
-    "moves": [
-      {
-        "name": "Lança-Rochas",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Arremessa fragmentos afiados de rocha contra o alvo."
-      },
-      {
-        "name": "Deslizamento de Pedras",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Faz rochedos caírem sobre o oponente, podendo fazê-lo hesitar."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
+    "artwork": "./artworks/026.png",
+    "lore": {
+      "title": "Aranha Maliciosa",
+      "description": "A forma infantil da fêmea da espécie é um dos monstros mais criativos e letais da região, capaz de matar presas muitas vezes maiores do que ela minutos após ter nascido.\n\nDiferente dos machos da espécie, elas são capazes de produzir um veneno extremamente potente e secretam-no através dos espinhos em seu abdômen, bem como das patas e quelíceras.\n\nEsse veneno é potente o suficiente para \"derreter\" carne e é o que elas utilizam para escapar de seus ovos no nascimento.\n\nDiferente dos machos que rapidamente fogem do ninho, tanto para procurar comida como para se salvarem, as fêmeas mais fortes, caso sua mãe esteja morta, acabam ficando para trás e instintivamente lutam entre si, tanto pelo controle do ninho da mãe quanto pelo corpo dela, que servirá como sustento por algumas semanas.\n\nCaso a mãe acabe sobrevivendo ao processo de eclosão dos ovos, todas acabam saindo do ninho para montarem os seus próprios.\n\nDevido a esse ritual brutal, são poucos os exemplares de fêmeas em toda a região; a maioria acaba servindo de sustento para as irmãs mais fortes, e as poucas que sobraram vivem outro dia para se tornarem caçadoras ardilosas e impiedosas.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "024"
   },
   {
     "id": "027",
     "number": 27,
-    "name": "Aerowing",
+    "name": "Larachnea",
+    "subtitle": "Morte Invisível",
+    "gender": "F",
     "types": [
-      "Voador",
-      "Fada"
+      "Inseto",
+      "Venenoso"
     ],
     "stats": {
-      "hp": 77,
-      "atk": 76,
-      "def": 70,
-      "spAtk": 69,
-      "spDef": 92,
-      "spd": 91
+      "hp": 75,
+      "atk": 90,
+      "def": 65,
+      "spAtk": 72,
+      "spDef": 110,
+      "spd": 70
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Voador/Fada.",
-    "lore": {
-      "title": "Falcão da Aurora",
-      "description": "Aerowing é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Voador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/027.png",
-    "habitats": [
-      "cidade-fazenda",
-      "vale-dos-dragoes"
+    "abilities": [
+      "Anticipation",
+      "Sniper",
+      "Merciless"
     ],
-    "moves": [
-      {
-        "name": "Ataque de Asa",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35,
-        "description": "Golpeia o rival com asas robustas abertas."
-      },
-      {
-        "name": "Talho Aéreo",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Lâminas de ar comprimido que podem atordoar o rival."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
+    "artwork": "./artworks/027.png",
+    "lore": {
+      "title": "Morte Invisível",
+      "description": "A mais mortal dentre as caçadoras da região, sua proeza e silêncio sendo igualados apenas por sua astúcia e crueldade.\n\nSendo capaz de permanecer imóvel por até dias, esperando que sua presa cometa um erro antes de rápida e silenciosamente incapacitá-la e trazê-la de volta para a sua toca.\n\nAs tocas são estruturas incríveis que ocupam as copas de dúzias de grandes árvores, seus troncos ocos e até mesmo prédios abandonados inteiros.\n\nDevido à sua natureza ríspida e ácida, são muito poucos os Treinadores capazes de adestrar uma dessas criaturas devido ao inerente perigo envolvido.\n\nMuitos preferem não correr o risco de treinar um monstro que consideram primariamente \"de emboscada\".\n\nNo entanto, os poucos treinadores capazes desse feito são temidos pela região afora por sua determinação e tenacidade.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "025"
   },
   {
     "id": "028",
     "number": 28,
-    "name": "Dracoryx",
+    "name": "Kittyn",
+    "subtitle": "Gato do Mato",
+    "gender": "M/F",
     "types": [
-      "Dragão",
-      "Voador"
+      "Noturno"
     ],
     "stats": {
-      "hp": 78,
-      "atk": 79,
-      "def": 75,
-      "spAtk": 76,
-      "spDef": 53,
-      "spd": 44
+      "hp": 50,
+      "atk": 45,
+      "def": 36,
+      "spAtk": 45,
+      "spDef": 36,
+      "spd": 55
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Voador.",
+    "abilities": [
+      "Quick Feet"
+    ],
+    "artwork": "./artworks/028-A.png",
     "lore": {
-      "title": "Wyvern das Tormentas",
-      "description": "Dracoryx é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
+      "title": "Gato do Mato",
+      "description": "Um monstro felino muito comum em grandes cidades e nas movimentadas rotas entre vilarejos, eles vivem à base de restos deixados para trás por humanos ou de monstros menores/filhotes e, em alguns casos mais raros, de pets e outros animais domesticados.\n\nUma criatura ardilosa e curiosa em medida igual, estão sempre procurando por comida ou fêmeas para acasalar, fazendo muito barulho no processo, sendo declarados como \"pestes\" por certas comunidades.\n\nApesar de tudo isso, são um pet bastante popular em comunidades menores e fazendas, pois estão sempre patrulhando a região onde moram e localizando invasores e verdadeiras pestes para seus donos.",
+      "curiosities": []
     },
-    "artwork": "./artworks/028.png",
     "habitats": [
-      "vale-dos-dragoes"
+      "cidade-fazenda"
     ],
-    "moves": [
+    "variants": [
       {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
+        "id": "028-A",
+        "label": "Macho",
+        "gender": "M",
+        "subtitle": "Gato do Mato",
+        "types": [
+          "Noturno"
+        ],
+        "artwork": "./artworks/028-A.png",
+        "stats": {
+          "hp": 50,
+          "atk": 45,
+          "def": 36,
+          "spAtk": 45,
+          "spDef": 36,
+          "spd": 55
+        },
+        "abilities": [
+          "Quick Feet"
+        ],
+        "description": "Um monstro felino muito comum em grandes cidades e nas movimentadas rotas entre vilarejos, eles vivem à base de restos deixados para trás por humanos ou de monstros menores/filhotes e, em alguns casos mais raros, de pets e outros animais domesticados.\n\nUma criatura ardilosa e curiosa em medida igual, estão sempre procurando por comida ou fêmeas para acasalar, fazendo muito barulho no processo, sendo declarados como \"pestes\" por certas comunidades.\n\nApesar de tudo isso, são um pet bastante popular em comunidades menores e fazendas, pois estão sempre patrulhando a região onde moram e localizando invasores e verdadeiras pestes para seus donos."
       },
       {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Furacão Celeste",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Um vendaval impetuoso capaz de arremessar o oponente aos ares."
-      },
-      {
-        "name": "Pássaro Bravo",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investida aérea suicida com as asas dobradas a extrema velocidade."
-      }
-    ]
-  },
-  {
-    "id": "028f",
-    "number": 28,
-    "name": "Dracoryx (Fêmea)",
-    "types": [
-      "Dragão",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 78,
-      "atk": 79,
-      "def": 75,
-      "spAtk": 76,
-      "spDef": 53,
-      "spd": 44
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Fada.",
-    "lore": {
-      "title": "Matriarca dos Céus",
-      "description": "Dracoryx (Fêmea) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/028f.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
-      },
-      {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
+        "id": "028-B",
+        "label": "Fêmea",
+        "gender": "F",
+        "subtitle": "Gato dos Vilarejos",
+        "types": [
+          "Noturno"
+        ],
+        "artwork": "./artworks/028-B.png",
+        "stats": {
+          "hp": 50,
+          "atk": 45,
+          "def": 36,
+          "spAtk": 45,
+          "spDef": 36,
+          "spd": 55
+        },
+        "abilities": [
+          "Quick Feet"
+        ],
+        "description": "As fêmeas da espécie, Kittyns (♀), bem como os machos, são comumente encontradas em grandes centros urbanos, vivendo sozinhas ou nas rotas mais movimentadas entre vilarejos.\n\nElas, porém, têm a distinção de serem muito mais desejadas como pets pela maioria das pessoas e, por isso, são uma vista comum nas beiras de muitas janelas e varandas na cidade, onde, usando seu grande rabo macio como um espanador, ajudam a limpar as casas onde moram.\n\nQuando entram no cio, é comum poder ouvir sua \"sinfonia\" noite afora e através de diversos bairros. As fêmeas em geral são mais bem vistas que os machos também por serem consideradas \"mais limpas\", por sempre estarem se lambendo e sendo muito eficazes contra as pragas das casas."
       }
     ]
   },
   {
     "id": "029",
     "number": 29,
-    "name": "Venomantis",
+    "name": "Furia",
+    "subtitle": "Raio Negro",
+    "gender": "M",
     "types": [
-      "Inseto",
-      "Venenoso"
+      "Noturno",
+      "Elétrico"
     ],
     "stats": {
-      "hp": 79,
-      "atk": 82,
-      "def": 80,
-      "spAtk": 83,
-      "spDef": 64,
-      "spd": 57
+      "hp": 90,
+      "atk": 93,
+      "def": 110,
+      "spAtk": 65,
+      "spDef": 115,
+      "spd": 105
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Inseto/Venenoso.",
-    "lore": {
-      "title": "Ceifador Púrpura",
-      "description": "Venomantis é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Inseto.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/029.png",
-    "habitats": [
-      "floresta-sombria"
+    "abilities": [
+      "Quick Feet",
+      "Volt Absorb",
+      "Guts"
     ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Cauda Venenosa",
-        "type": "Venenoso",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Golpe de cauda com alta probabilidade de envenenamento e crítico."
-      },
-      {
-        "name": "Tóxico Mortal",
-        "type": "Venenoso",
-        "category": "Suporte",
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Inocula um veneno agravante cujo dano dobra a cada turno."
-      }
-    ]
+    "artwork": "./artworks/029.png",
+    "lore": {
+      "title": "Raio Negro",
+      "description": "Durante séculos, os Furias foram considerados criaturas míticas no imaginário dos antigos povos que fundaram a região de Joia. Pesquisadores encontraram em templos antigos alguns relatos em pedra e papel que afirmavam sua existência, não sendo apenas lendas inventadas para entreter histórias infantis. Nessas pesquisas, eles descobriram que sua evolução era induzida pelos antigos guerreiros das tribos, utilizando pedras especiais que emitiam ondas de choque.\n\nOs Kittyn (♂) eram a base principal para essa forma alternativa. Os caçadores deixavam as criaturas expostas diariamente a essas pedras. Com o tempo, os Kittyns (♂) absorviam essa energia em seus corpos. Incapazes de expelir toda a carga absorvida, acabavam crescendo em tamanho, transformando-se de pequenos gatos de rua em enormes e poderosos caçadores.\n\nAté algumas décadas atrás, não havia registros oficiais de espécimes na natureza, apenas relatos duvidosos de aventureiros contando histórias absurdas para as autoridades locais, sobre terem visto algo parecido com um enorme gato criando uma tempestade de raios negros.\n\nAtualmente, os Furias estão sendo reintegrados ao meio selvagem graças aos rangers, que aos poucos estão estabelecendo áreas de evolução natural para estudar mais essas espécies.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "030"
   },
   {
     "id": "030",
     "number": 30,
-    "name": "Pixiedust",
+    "name": "Braza",
+    "subtitle": "Fogo Negro",
+    "gender": "F",
     "types": [
-      "Fada",
-      "Psíquico"
+      "Noturno",
+      "Fogo"
     ],
     "stats": {
-      "hp": 80,
-      "atk": 85,
-      "def": 85,
-      "spAtk": 90,
-      "spDef": 75,
-      "spd": 70
+      "hp": 70,
+      "atk": 78,
+      "def": 100,
+      "spAtk": 112,
+      "spDef": 73,
+      "spd": 100
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fada/Psíquico.",
-    "lore": {
-      "title": "Centelha dos Sonhos",
-      "description": "Pixiedust é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fada.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/030.png",
-    "habitats": [
-      "cidade-fazenda",
-      "vilarejo-das-almas"
+    "abilities": [
+      "Quick Feet",
+      "Tangling Hair",
+      "Solar Power"
     ],
-    "moves": [
-      {
-        "name": "Vento de Fadas",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Sopra uma brisa mágica repleta de faíscas cintilantes."
-      },
-      {
-        "name": "Clarão Mágico",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Irradia um clarão potente e deslumbrante de energia feérica."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
+    "artwork": "./artworks/030.png",
+    "lore": {
+      "title": "Fogo Negro",
+      "description": "Uma forma tão rara e mítica quanto a de seu parceiro, os Furias, esses monstros até recentemente não eram comuns ou creditados como reais devido à sua relação com cristais de fogo.\n\nA evolução para esta forma desperta nas Kittyns (♀) uma aparência e desejos muito mais selvagens do que a forma dócil que muitos treinadores estão acostumados. Por essas e outras razões, não é recomendável que treinadores forcem a evolução de suas Kittyns (♀) se não estiverem preparados para lidar com uma criatura muito mais temperamental e perigosa que a anterior.\n\nE assim como seu companheiro, a alcunha desses monstros vem de um efeito extremamente difícil de se observar na natureza: Fogo Negro.\n\nEssas chamas, produzidas por elas com uma simples chicotada da juba ou rabo, são normalmente invisíveis no espectro natural de luz. No entanto, elas são capazes de torná-las visíveis e mostram quão perigosas são, pois são extremamente difíceis de serem apagadas, chegando a durar alguns segundos mesmo quando submergidas debaixo da água.\n\nMesmo quando se apagam, deixam uma cicatriz que dói como uma queimadura química.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "029"
   },
   {
     "id": "031",
     "number": 31,
-    "name": "Nimbo",
+    "name": "Keroh",
+    "subtitle": "Pássaro do Querer",
+    "gender": "M/F",
     "types": [
-      "Voador",
-      "Elétrico"
+      "Lutador"
     ],
     "stats": {
-      "hp": 81,
-      "atk": 88,
-      "def": 90,
-      "spAtk": 97,
-      "spDef": 86,
-      "spd": 83
+      "hp": 54,
+      "atk": 42,
+      "def": 45,
+      "spAtk": 49,
+      "spDef": 46,
+      "spd": 47
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Voador/Elétrico.",
-    "lore": {
-      "title": "Espírito dos Relâmpagos",
-      "description": "Nimbo é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Voador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
+    "abilities": [
+      "Early Bird"
+    ],
     "artwork": "./artworks/031.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Ataque de Asa",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35,
-        "description": "Golpeia o rival com asas robustas abertas."
-      },
-      {
-        "name": "Talho Aéreo",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Lâminas de ar comprimido que podem atordoar o rival."
-      },
-      {
-        "name": "Trovoada Ancestral",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Descarga celestial estrondosa que cai dos céus."
-      },
-      {
-        "name": "Faísca Veloz",
-        "type": "Elétrico",
-        "category": "Físico",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Investida eletrizada em altíssima velocidade."
-      }
-    ]
-  },
-  {
-    "id": "031f",
-    "number": 31,
-    "name": "Nimbo (Fêmea)",
-    "types": [
-      "Voador",
-      "Água"
-    ],
-    "stats": {
-      "hp": 81,
-      "atk": 88,
-      "def": 90,
-      "spAtk": 97,
-      "spDef": 86,
-      "spd": 83
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Voador/Água.",
     "lore": {
-      "title": "Dona das Nuvens Pluviais",
-      "description": "Nimbo (Fêmea) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Voador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
+      "title": "Pássaro do Querer",
+      "description": "Uma espécie de monstro muito comum nas grandes planícies da região e perto de grandes lagos, nomeados assim pelo distintivo som que fazem contra tudo e todos que se aproximam deles e de seus ninhos.\n\nSuas asas são pequenas demais para sustentar voo, mas ainda são o suficiente para ajudá-los a saltar bem alto para dar chutes e coices nas cabeças de intrusos, que na maior parte do tempo são pessoas em um passeio em família que passaram perto demais de um arbusto onde o ninho deles estava escondido.\n\nApesar desse comportamento agressivo e mal-humorado quando na natureza, eles são criaturas muito fiéis quando treinados de forma apropriada e muitos treinadores os têm como companheiros ao longo da vida.",
+      "curiosities": []
     },
-    "artwork": "./artworks/031f.png",
     "habitats": [
-      "vale-dos-dragoes",
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Ataque de Asa",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35,
-        "description": "Golpeia o rival com asas robustas abertas."
-      },
-      {
-        "name": "Talho Aéreo",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Lâminas de ar comprimido que podem atordoar o rival."
-      },
-      {
-        "name": "Cascata Cortante",
-        "type": "Água",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe violentamente com força capaz de subir cachoeiras."
-      },
-      {
-        "name": "Jato de Bolhas",
-        "type": "Água",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Lança esferas d'água que diminuem a velocidade inimiga."
-      }
+      "cidade-fazenda"
     ]
   },
   {
     "id": "032",
     "number": 32,
-    "name": "Umbradon",
+    "name": "Fluiroh",
+    "subtitle": "Mestre do Fluxo",
+    "gender": "M",
     "types": [
-      "Noturno",
-      "Terra"
+      "Lutador",
+      "Água"
     ],
     "stats": {
-      "hp": 82,
-      "atk": 91,
-      "def": 95,
-      "spAtk": 49,
-      "spDef": 47,
-      "spd": 96
+      "hp": 92,
+      "atk": 100,
+      "def": 75,
+      "spAtk": 90,
+      "spDef": 65,
+      "spd": 95
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Noturno/Terra.",
-    "lore": {
-      "title": "Tirano dos Abismos",
-      "description": "Umbradon é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Noturno.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/032.png",
-    "habitats": [
-      "vilarejo-das-almas"
+    "abilities": [
+      "Early Bird",
+      "Water Veil",
+      "Wind Rider"
     ],
-    "moves": [
-      {
-        "name": "Mordida Sombria",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Presas imbuídas de trevas que podem intimidar o oponente."
-      },
-      {
-        "name": "Pulso Sombrio",
-        "type": "Noturno",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Libera uma onda de pensamentos terríveis e energia obscura."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
+    "artwork": "./artworks/032.png",
+    "lore": {
+      "title": "Mestre do Fluxo",
+      "description": "Fluiroh’s são a evolução dos Keroh’s machos, sendo raramente encontrados na natureza devido ao fato de que necessitam ter entrado em contato com um cristal aquático para evoluírem.\n\nAssim, os poucos que existem na natureza são encontrados quase que exclusivamente perto dos grandes lagos e rios da Região.\n\nAssim como sua forma anterior, eles não podem voar, e por causa disso, toda vez que entram em contato com um oponente, suas opções de fuga são muito mais limitadas, mas os mesmos não são.\n\nOs cristais aquáticos concederam-lhes proeza em uma forma de luta onde são capazes de redirecionar ataques de oponentes muito maiores e mais fortes do que eles, devolvendo o golpe com muitas vezes a força do que receberam.\n\nDiante dessa proeza marcial e de uma natureza muito mais calma e zen do que sua forma anterior, eles são extremamente favorecidos por treinadores que procuram monstros fortes em combate corpo a corpo, mas que não possuem uma natureza muito belicosa.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "033"
   },
   {
     "id": "033",
     "number": 33,
-    "name": "Dracolich",
+    "name": "Kerah",
+    "subtitle": "Dançarina das Chamas",
+    "gender": "F",
     "types": [
-      "Fantasma",
-      "Dragão"
+      "Fogo",
+      "Psíquico"
     ],
     "stats": {
-      "hp": 83,
-      "atk": 94,
-      "def": 45,
-      "spAtk": 56,
-      "spDef": 58,
-      "spd": 49
+      "hp": 102,
+      "atk": 90,
+      "def": 65,
+      "spAtk": 115,
+      "spDef": 65,
+      "spd": 100
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fantasma/Dragão.",
-    "lore": {
-      "title": "Ossada Ancestral",
-      "description": "Dracolich é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fantasma.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/033.png",
-    "habitats": [
-      "vilarejo-das-almas"
+    "abilities": [
+      "Early Bird",
+      "Flame Body",
+      "Dancer"
     ],
-    "moves": [
-      {
-        "name": "Raio Espectral",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Dispara uma emanação de almas e espectros antigos de Joia."
-      },
-      {
-        "name": "Bola Sombria",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arremessa uma massa de matéria ectoplasmática no adversário."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
-    ]
+    "artwork": "./artworks/033.png",
+    "lore": {
+      "title": "Dançarina das Chamas",
+      "description": "Kerah’s são uma evolução ainda mais rara de se encontrar do que os Fluiroh’s, já que o cristal necessário para causar sua evolução é ainda mais raro nas áreas em que os Kerohs costumam viver.\n\nEssa raridade, porém, anda de mãos dadas com seu poder e habilidade. Elas demonstram isso ao hipnotizar quaisquer monstros que ameaçam elas e seu rebanho de Kerohs, bem como treinadores desavisados, através de uma dança muito peculiar envolvendo fogo.\n\nA exata mecânica pela qual isso ocorre não é sabida, mas a “dança lutadora” das Kerahs não é algo que deve ser subestimado apenas como uma manobra defensiva, pois a mesma é tão capaz de causar danos no mesmo nível, se não maior, que seus parceiros Fluirohs.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
+    ],
+    "counterpartId": "032"
   },
   {
     "id": "034",
     "number": 34,
-    "name": "Pugnator",
+    "name": "Bingo",
+    "subtitle": "Filhote Brincalhão",
+    "gender": "M/F",
     "types": [
-      "Lutador",
-      "Pedra"
+      "Fada",
+      "Terra"
     ],
     "stats": {
-      "hp": 84,
-      "atk": 97,
-      "def": 50,
-      "spAtk": 63,
-      "spDef": 69,
-      "spd": 62
+      "hp": 50,
+      "atk": 55,
+      "def": 44,
+      "spAtk": 37,
+      "spDef": 44,
+      "spd": 52
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Lutador/Pedra.",
-    "lore": {
-      "title": "Campeão dos Ringues",
-      "description": "Pugnator é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Lutador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/034.png",
-    "habitats": [
-      "ilha-caldeira",
-      "vale-dos-dragoes"
+    "abilities": [
+      "Frisk",
+      "Guard Dog",
+      "Pixialite"
     ],
-    "moves": [
-      {
-        "name": "Golpe de Karatê",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Desfere um corte marcial rápido com a lâmina da mão."
-      },
-      {
-        "name": "Soco Focado",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 150,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Concentra todo o foco mental para um impacto devastador."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
+    "artwork": "./artworks/034.png",
+    "lore": {
+      "title": "Filhote Brincalhão",
+      "description": "Bingos são Monstros peculiares, pois, apesar de sua aparência amigável e fama como pet, têm um temperamento forte, que requer o pulso firme de Treinadores experientes.\n\nConhecidos por sua intensa aversão a estranhos, em contrapartida, são vistos como Monstros felizes com crianças, comportados e seguros; e assim são tidos como um dos mais queridos companheiros das famílias da Região e um dos pets mais comuns também, raramente sendo utilizados para batalhas hoje em dia.\n\nA origem deste Monstro canino está atrelada à colonização da Região Jóia, quando os primeiros humanos trouxeram para cá outros monstros caninos de trabalho. No entanto, como a maior parte dos relatos desta época com o tempo, a exata origem genética deste Monstro é desconhecida.\n\nOs Bingos e Pointos ainda são considerados personagens anônimos da História da Região Joia desde os tempos da colonização inicial, quando ajudaram, juntamente com os Pointos como líderes das matilhas, os colonizadores na conquista de território, protegendo as comitivas de Treinadores e Assentadores de ataques de Monstros nativos.\n\nApós a colonização, eles começaram a ser treinados para o uso no pastoreio e guarda de rebanhos em fazendas.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
     ]
   },
   {
     "id": "035",
     "number": 35,
-    "name": "Polargeist",
+    "name": "Pointo",
+    "subtitle": "Farejador Certeiro",
+    "gender": "M/F",
     "types": [
-      "Gelo",
-      "Fantasma"
+      "Fada",
+      "Terra"
     ],
     "stats": {
-      "hp": 85,
-      "atk": 100,
-      "def": 55,
-      "spAtk": 70,
-      "spDef": 80,
-      "spd": 75
+      "hp": 100,
+      "atk": 104,
+      "def": 73,
+      "spAtk": 66,
+      "spDef": 73,
+      "spd": 84
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Gelo/Fantasma.",
-    "lore": {
-      "title": "Sombra da Nevasca",
-      "description": "Polargeist é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Gelo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
+    "abilities": [
+      "Frisk",
+      "Guard Dog",
+      "Pixialite"
+    ],
     "artwork": "./artworks/035.png",
+    "lore": {
+      "title": "Farejador Certeiro",
+      "description": "A evolução dos Bingos, os Pointos, são os melhores amigos de qualquer fazendeiro, muito versáteis em ajudar nas tarefas.\n\nSão ótimos guiando os rebanhos de Tohros, Boltz e Azullas em seus momentos de pastagem, e principalmente no controle de ataques de Kittyns e Torettos selvagens.\n\nPor terem um faro muito apurado (ainda mais do que sua pré-evolução), são usados como farejadores de caça e, com os \"Rangers\", como rastreadores de pessoas perdidas em florestas e montanhas.\n\nEssa tenacidade e força extra ganhas com a evolução fazem com que eles sejam utilizados como cães de guarda e de batalha, sendo muito procurados por Treinadores.\n\nSão muito leais a seus donos, se apegando muito rápido a eles, e veem todos os membros da família como parte de seu bando.\n\nSua lealdade é lendária, com histórias de Pointos que deram a vida para proteger seus Treinadores. Por isso, são um dos parceiros mais populares e queridos de toda a região.\n\nEles, porém, só obedecem ao seu dono original que os criou desde pequenos e dificilmente conseguem ser aclimatados a novos donos caso o anterior venha a falecer.",
+      "curiosities": []
+    },
     "habitats": [
-      "costa-congelada",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
-      },
-      {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Garra Sombria",
-        "type": "Fantasma",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arranca a energia vital do adversário com garras espectrais."
-      },
-      {
-        "name": "Fogo Fátuo",
-        "type": "Fantasma",
-        "category": "Suporte",
-        "accuracy": 85,
-        "pp": 15,
-        "description": "Lança chamas azuladas sobrenaturais que queimam o alvo."
-      }
+      "cidade-fazenda"
     ]
   },
   {
-    "id": "036A",
+    "id": "036",
     "number": 36,
-    "name": "Lupocryst (Forma Alfa)",
+    "name": "Jatto",
+    "subtitle": "Limpador dos Rios",
+    "gender": "M/F",
     "types": [
-      "Gelo",
-      "Aço"
+      "Água"
     ],
     "stats": {
-      "hp": 86,
-      "atk": 103,
-      "def": 60,
-      "spAtk": 77,
-      "spDef": 91,
-      "spd": 88
+      "hp": 56,
+      "atk": 60,
+      "def": 50,
+      "spAtk": 42,
+      "spDef": 20,
+      "spd": 30
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Gelo/Aço.",
+    "abilities": [
+      "Pickup",
+      "Water Absorb",
+      "Sheer Force"
+    ],
+    "artwork": "./artworks/036-A.png",
     "lore": {
-      "title": "Lobo Glacial Férreo",
-      "description": "Lupocryst (Forma Alfa) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Gelo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
+      "title": "Limpador dos Rios",
+      "description": "Jatto é a espécie aquática mais comum em toda a região, com a incrível capacidade de se alimentar de algas, lodo e carcaças de qualquer espécie que caiam na água. Essas criaturinhas são conhecidas por limpar os rios de toda a região.\n\nEmbora sua carne seja muito suculenta, e apesar de não se alimentar de qualquer coisa, como ocorreu em sua evolução, este monstrinho tem a má fama de ser um \"comedor de lixo\". Criadores de Jatto de rio em toda a região sempre fazem propaganda, dizendo que seus Jattos só se alimentam com ração de alta qualidade. É até comum ver placas nos mercadinhos com esse tipo de aviso.\n\nDiferente de seus irmãos marinhos, os Jattos de rio são mais lentos e resistentes, pois o ambiente não lhes oferece tantos predadores velozes ou espaço para fugir. Quando se sentem ameaçados, eles nadam para o fundo do rio e tentam se enterrar na lama para se esconder.\n\nOs pescadores de rios dizem que, se a bóia de pesca afundar e a linha só correr para baixo, é porque você fisgou um Jatto.",
+      "curiosities": []
     },
-    "artwork": "./artworks/036A.png",
     "habitats": [
-      "costa-congelada"
+      "costa-azul",
+      "cidade-fazenda"
     ],
-    "moves": [
+    "variants": [
       {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
+        "id": "036-A",
+        "label": "Água Doce",
+        "gender": "M/F",
+        "subtitle": "Limpador dos Rios",
+        "types": [
+          "Água"
+        ],
+        "artwork": "./artworks/036-A.png",
+        "stats": {
+          "hp": 56,
+          "atk": 60,
+          "def": 50,
+          "spAtk": 42,
+          "spDef": 20,
+          "spd": 30
+        },
+        "abilities": [
+          "Pickup",
+          "Water Absorb",
+          "Sheer Force"
+        ],
+        "description": "Jatto é a espécie aquática mais comum em toda a região, com a incrível capacidade de se alimentar de algas, lodo e carcaças de qualquer espécie que caiam na água. Essas criaturinhas são conhecidas por limpar os rios de toda a região.\n\nEmbora sua carne seja muito suculenta, e apesar de não se alimentar de qualquer coisa, como ocorreu em sua evolução, este monstrinho tem a má fama de ser um \"comedor de lixo\". Criadores de Jatto de rio em toda a região sempre fazem propaganda, dizendo que seus Jattos só se alimentam com ração de alta qualidade. É até comum ver placas nos mercadinhos com esse tipo de aviso.\n\nDiferente de seus irmãos marinhos, os Jattos de rio são mais lentos e resistentes, pois o ambiente não lhes oferece tantos predadores velozes ou espaço para fugir. Quando se sentem ameaçados, eles nadam para o fundo do rio e tentam se enterrar na lama para se esconder.\n\nOs pescadores de rios dizem que, se a bóia de pesca afundar e a linha só correr para baixo, é porque você fisgou um Jatto."
       },
       {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "036B",
-    "number": 36,
-    "name": "Lupocryst (Forma Beta)",
-    "types": [
-      "Gelo",
-      "Noturno"
-    ],
-    "stats": {
-      "hp": 86,
-      "atk": 103,
-      "def": 60,
-      "spAtk": 77,
-      "spDef": 91,
-      "spd": 88
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Gelo/Noturno.",
-    "lore": {
-      "title": "Lobo Glacial Noturno",
-      "description": "Lupocryst (Forma Beta) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Gelo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/036B.png",
-    "habitats": [
-      "costa-congelada",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
-      },
-      {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Garra Noturna",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Desfere um arranhão sorrateiro de grande chance crítica."
-      },
-      {
-        "name": "Emboscada Fatal",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Ataca pelas costas se o rival estiver preparando um movimento."
+        "id": "036-B",
+        "label": "Água Salgada",
+        "gender": "M/F",
+        "subtitle": "Corredor dos Mares",
+        "types": [
+          "Água"
+        ],
+        "artwork": "./artworks/036-B.png",
+        "stats": {
+          "hp": 40,
+          "atk": 42,
+          "def": 20,
+          "spAtk": 60,
+          "spDef": 20,
+          "spd": 70
+        },
+        "abilities": [
+          "Pickup",
+          "Rain Dish",
+          "Hydration"
+        ],
+        "description": "Jatto do mar é o que os pesquisadores acreditam ser a espécie original de Jatto. Como sua variante de água doce pode ser encontrada em qualquer um dos rios da região, acredita-se que alguns Jattos marinhos se aproximaram cada vez mais do continente para fugir de predadores e acabaram gerando descendentes capazes de subir os rios e viver ali.\n\nDiz-se no litoral que os Jattos de rio são os primos feios dos Jattos do mar, porque a variante marítima é muito mais bem recebida em pratos típicos e na cozinha corriqueira local. Embora os sabores e texturas entre as duas subespécies sejam, de fato, diferentes, os Jattos dos rios não perdem em qualidade se bem alimentados, apesar da fama. Alguns vendedores desonestos tentam vender filé de Jatto do rio como se fosse de Jatto do mar.\n\nMuito mais rápidos que seus irmãos de água doce, os Jattos do mar são adaptados a usar o espaço aberto que as águas salgadas lhes proporcionam para fugir em alta velocidade de quaisquer pescadores ou predadores, além de desfrutarem de uma variedade maior de algas e pequenas criaturas para se alimentar com mais qualidade."
       }
     ]
   },
   {
     "id": "037",
     "number": 37,
-    "name": "Ferrostryke",
+    "name": "Burchell",
+    "subtitle": "Estômago de Ferro",
+    "gender": "M/F",
     "types": [
-      "Aço",
-      "Lutador"
+      "Água",
+      "Terra"
     ],
     "stats": {
-      "hp": 87,
-      "atk": 51,
-      "def": 65,
-      "spAtk": 84,
-      "spDef": 52,
-      "spd": 41
+      "hp": 90,
+      "atk": 100,
+      "def": 86,
+      "spAtk": 76,
+      "spDef": 60,
+      "spd": 72
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Aço/Lutador.",
-    "lore": {
-      "title": "Cavaleiro Blindado",
-      "description": "Ferrostryke é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Aço.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/037.png",
-    "habitats": [
-      "vale-dos-dragoes"
+    "abilities": [
+      "Pickup",
+      "Water Absorb",
+      "Sheer Force"
     ],
-    "moves": [
-      {
-        "name": "Garra de Metal",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 95,
-        "pp": 35,
-        "description": "Ataca com garras duras como tungstênio, podendo aumentar seu ataque."
-      },
-      {
-        "name": "Cabeçada Férrea",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe com crânio blindado de aço, desestabilizando o oponente."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
+    "artwork": "./artworks/037.png",
+    "lore": {
+      "title": "Estômago de Ferro",
+      "description": "Burchell são os reis dos rios da região. Muito maiores, mais resistentes e pesados que sua forma anterior, sua principal característica é possuir o estômago mais resistente de toda a região. Diferentemente dos Guttatus, que se alimentam de objetos inesperados em grandes quantidades para manter a composição única de substâncias em seus corpos, os Burchell se alimentam de tudo o que aparece à sua frente simplesmente porque podem. Por se alimentarem de literalmente qualquer coisa e serem muito robustos, sua carne é dura e amarga, completamente diferente da de seus irmãos marinhos e dos Jattos.\n\nEstes monstros do rio permanecem praticamente suas vidas inteiras enterrados na lama, deixando seus bigodes para fora para atrair presas e sentir a movimentação à sua volta. Quando sentem qualquer objeto ao seu alcance, eles disparam em um bote rápido e voraz, destruindo o alvo com sua poderosa mandíbula, seja um pedaço de osso, uma pedra ou até um Jatto.\n\nMesmo tendo toda essa capacidade de sobrevivência, são poucos os Jattos que vivem tempo suficiente para se tornarem Burchell. Por mais que os Jattos se reproduzam com facilidade e ainda sejam numerosos, a pesca predatória tem diminuído os números desta espécie tão importante para o equilíbrio do ecossistema da região, o que se reflete diretamente no número cada vez mais baixo de Burchell caçando pelo fundo dos rios.\n\nOs guardas florestais têm se atentado cada vez mais a este risco, regulando temporadas de pesca e incentivando que criadores e treinadores evoluam alguns de seus Jattos para que possam ser soltos nos rios em algum momento.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
     ]
   },
   {
     "id": "038",
     "number": 38,
-    "name": "Verdantor",
+    "name": "Torpedo",
+    "subtitle": "Velocista dos Mares",
+    "gender": "M/F",
     "types": [
-      "Planta",
-      "Terra"
+      "Água"
     ],
     "stats": {
-      "hp": 88,
-      "atk": 54,
-      "def": 70,
-      "spAtk": 91,
-      "spDef": 63,
-      "spd": 54
+      "hp": 80,
+      "atk": 76,
+      "def": 40,
+      "spAtk": 100,
+      "spDef": 40,
+      "spd": 135
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Terra.",
-    "lore": {
-      "title": "Raiz Milenar",
-      "description": "Verdantor é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/038.png",
-    "habitats": [
-      "floresta-sombria"
+    "abilities": [
+      "Pickup",
+      "Rain Dish",
+      "Hydration"
     ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
+    "artwork": "./artworks/038.png",
+    "lore": {
+      "title": "Velocista dos Mares",
+      "description": "Considerados os monstros marinhos mais rápidos da região, os Torpedos são a forma evoluída dos Jattos do mar. Graças à sua musculatura forte e ao seu tamanho mais robusto, são raros os pescadores com força e técnica suficientes para pescar um Torpedo. O feito é difícil mesmo com o uso de redes de pesca.\n\nEmbora sejam pacíficos e se alimentem apenas de algas e espécies pequenas, os Torpedos podem se mostrar bastante agressivos na época de reprodução, tanto para competir pelas fêmeas quanto para proteger seus ovos de outras espécies.\n\nPor serem uma espécie tão resiliente, protetora e, acima de tudo, importante para a cultura local, os guardas costeiros se empenham em manter os números de Jattos da região sempre em alta, para que mais deles possam evoluir. Uma vez por ano, logo após o período de acasalamento dos Torpedos, ocorre um famoso evento de pesca esportiva na região de Joia, onde pescadores do mundo todo comparecem para provar sua força pescando os poderosos Torpedos com seus próprios braços. Após serem pesados, os Torpedos são novamente soltos no mar.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
     ]
   },
   {
     "id": "039",
     "number": 39,
-    "name": "Infernodon",
+    "name": "Liza",
+    "subtitle": "Caramujo de Água Doce",
+    "gender": "M/F",
     "types": [
-      "Fogo",
-      "Pedra"
+      "Água"
     ],
     "stats": {
-      "hp": 89,
-      "atk": 57,
-      "def": 75,
-      "spAtk": 98,
-      "spDef": 74,
-      "spd": 67
+      "hp": 52,
+      "atk": 32,
+      "def": 50,
+      "spAtk": 37,
+      "spDef": 43,
+      "spd": 22
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fogo/Pedra.",
-    "lore": {
-      "title": "Monólito de Chamas",
-      "description": "Infernodon é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fogo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/039.png",
-    "habitats": [
-      "ilha-caldeira"
+    "abilities": [
+      "Gooey",
+      "Regenerator",
+      "Hospitality"
     ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
+    "artwork": "./artworks/039.png",
+    "lore": {
+      "title": "Caramujo de Água Doce",
+      "description": "Uma espécie de Monstro que não é nativa da Região Joia, eles vieram para cá muito tempo atrás, juntos dos primeiros colonizadores humanos secretamente alojados dentro de navios cargueiros.\n\nConsiderados pelos humanos como uma praga que os perseguiu através do velho continente, eles sempre tiveram uma péssima reputação e, nos dias atuais, ganharam uma nova alcunha de espécie invasora pelos Rangers devido ao medo dos mesmos em relação aos potenciais estragos que eles poderiam causar ao meio ambiente.\n\nAs Lizas, porém, apesar dos melhores esforços dos humanos, prosperaram na Região, encontrando habitats perfeitos para se alojar e florescer nos diversos lagos, rios e cachoeiras da Região. E, ao contrário dos medos dos Rangers, elas não se tornaram uma \"praga invasora\", pois os Monstros nativos da Região encontraram nas Lizas (e suas evoluções) uma nova comida deliciosa.\n\nEntre eles, as linhas evolutivas dos Keroh, Corvin e Raebu são alguns dos seus principais predadores, com a linha dos Bushiros sendo o maior de todos; e, junto dos esforços de humanos nas cidades e vilarejos, conseguiram impedir que essa espécie saísse do controle na Região.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
     ]
   },
   {
     "id": "040",
     "number": 40,
-    "name": "Corallion",
+    "name": "Caraculla",
+    "subtitle": "Caramujo Albergue Vivo",
+    "gender": "M/F",
     "types": [
       "Água",
-      "Pedra"
+      "Inseto"
     ],
     "stats": {
-      "hp": 90,
-      "atk": 60,
+      "hp": 80,
+      "atk": 52,
       "def": 80,
-      "spAtk": 50,
-      "spDef": 85,
-      "spd": 80
+      "spAtk": 61,
+      "spDef": 74,
+      "spd": 34
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Água/Pedra.",
-    "lore": {
-      "title": "Arrecife Flutuante",
-      "description": "Corallion é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Água.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/040.png",
-    "habitats": [
-      "costa-congelada"
+    "abilities": [
+      "Gooey",
+      "Regenerator",
+      "Hospitality"
     ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
+    "artwork": "./artworks/040.png",
+    "lore": {
+      "title": "Caramujo Albergue Vivo",
+      "description": "O segundo estágio evolutivo das Lizas é um caso muito curioso de adaptação, pois a evolução original delas no antigo continente não era assim.\n\nAs Caracullas conseguiram obter uma relação simbiótica com um monstro que até 500 anos atrás jamais tivera algum contato na forma das Gummys.\n\nNão se sabe como essa relação se originou, mas pesquisadores acreditam que o fato de ambos os monstros serem presas favoritas dos mesmos predadores os \"forçou no mesmo canto\".\n\nAgora, Caracullas funcionam como colônias ambulantes de diversas linhagens diferentes de Gummys, cujas larvas, em troca de proteção e locomoção, melhoram a durabilidade da concha da Caraculla através da produção de uma enzima especial.\n\nQuando combinada com secreções da própria Caraculla, cria um cheiro e gosto extremamente amargo que protege ambos dentro da concha.",
+      "curiosities": []
+    },
+    "habitats": [
+      "cidade-fazenda"
     ]
   },
   {
     "id": "041",
     "number": 41,
-    "name": "Electrowolf",
+    "name": "Duzza",
+    "subtitle": "Grande Concha Hoteleira",
+    "gender": "M/F",
     "types": [
-      "Elétrico",
-      "Noturno"
+      "Água",
+      "Inseto"
     ],
     "stats": {
-      "hp": 91,
-      "atk": 63,
-      "def": 85,
-      "spAtk": 57,
-      "spDef": 46,
-      "spd": 93
+      "hp": 120,
+      "atk": 75,
+      "def": 120,
+      "spAtk": 80,
+      "spDef": 115,
+      "spd": 40
     },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Elétrico/Noturno.",
-    "lore": {
-      "title": "Predador Estático",
-      "description": "Electrowolf é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Elétrico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
+    "abilities": [
+      "Gooey",
+      "Regenerator",
+      "Hospitality"
+    ],
     "artwork": "./artworks/041.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Choque do Trovão",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Descarrega eletricidade estática que pode paralisar o adversário."
-      },
-      {
-        "name": "Raio Relâmpago",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Um relâmpago de alta voltagem atinge diretamente o oponente."
-      },
-      {
-        "name": "Garra Noturna",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Desfere um arranhão sorrateiro de grande chance crítica."
-      },
-      {
-        "name": "Emboscada Fatal",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Ataca pelas costas se o rival estiver preparando um movimento."
-      }
-    ]
-  },
-  {
-    "id": "042",
-    "number": 42,
-    "name": "Terramite",
-    "types": [
-      "Inseto",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 92,
-      "atk": 66,
-      "def": 90,
-      "spAtk": 64,
-      "spDef": 57,
-      "spd": 46
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Inseto/Terra.",
     "lore": {
-      "title": "Perfurador das Galerias",
-      "description": "Terramite é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Inseto.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
+      "title": "Grande Concha Hoteleira",
+      "description": "As Duzzas são uma das criaturas mais peculiares da Região Joia, em parte pela sua existência única devido à relação simbiótica que as Caracullas adquiriram, e em parte por elevarem essa relação a um patamar nunca antes visto pelos pesquisadores.\n\nAo contrário de outras espécies que possuem uma relação simbiótica e, quando evoluem, ainda se mantêm como criaturas separadas (como Slowbros e Slowkings), as Duzzas são uma fusão de Caracullas e Gummys, sendo um único organismo.\n\nSendo uma fusão de vários monstros ao mesmo tempo, Duzzas são incrivelmente inteligentes, capazes de receber e executar os comandos de seus treinadores de forma mais rápida e eficaz do que monstros capazes de telepatia.\n\nEm função disso, encontrar uma Duzza na natureza é considerado uma das piores coisas que pode ocorrer com um treinador, pois seu intelecto facilmente supera o da maioria dos humanos, e sair ileso de um encontro assim é a prova de um verdadeiro treinador.\n\nFelizmente, Duzzas são raramente encontradas na natureza, preferindo viver no fundo de lagos ou dentro das cavernas mais profundas, onde se alimentam do musgo e algas que lá crescem.",
+      "curiosities": []
     },
-    "artwork": "./artworks/042.png",
-    "habitats": [
-      "floresta-sombria",
-      "cidade-fazenda"
-    ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "043",
-    "number": 43,
-    "name": "Basaltor",
-    "types": [
-      "Pedra",
-      "Fogo"
-    ],
-    "stats": {
-      "hp": 93,
-      "atk": 69,
-      "def": 95,
-      "spAtk": 71,
-      "spDef": 68,
-      "spd": 59
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Pedra/Fogo.",
-    "lore": {
-      "title": "Escudo Vulcânico",
-      "description": "Basaltor é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Pedra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/043.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Lança-Rochas",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Arremessa fragmentos afiados de rocha contra o alvo."
-      },
-      {
-        "name": "Deslizamento de Pedras",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Faz rochedos caírem sobre o oponente, podendo fazê-lo hesitar."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
-  },
-  {
-    "id": "044",
-    "number": 44,
-    "name": "Stormbeak",
-    "types": [
-      "Voador",
-      "Elétrico"
-    ],
-    "stats": {
-      "hp": 94,
-      "atk": 72,
-      "def": 45,
-      "spAtk": 78,
-      "spDef": 79,
-      "spd": 72
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Voador/Elétrico.",
-    "lore": {
-      "title": "Gavião dos Trovões",
-      "description": "Stormbeak é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Voador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/044.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Ataque de Asa",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35,
-        "description": "Golpeia o rival com asas robustas abertas."
-      },
-      {
-        "name": "Talho Aéreo",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Lâminas de ar comprimido que podem atordoar o rival."
-      },
-      {
-        "name": "Trovoada Ancestral",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Descarga celestial estrondosa que cai dos céus."
-      },
-      {
-        "name": "Faísca Veloz",
-        "type": "Elétrico",
-        "category": "Físico",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Investida eletrizada em altíssima velocidade."
-      }
-    ]
-  },
-  {
-    "id": "045",
-    "number": 45,
-    "name": "Insectron",
-    "types": [
-      "Inseto",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 50,
-      "atk": 75,
-      "def": 50,
-      "spAtk": 85,
-      "spDef": 90,
-      "spd": 85
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Inseto/Aço.",
-    "lore": {
-      "title": "Besouro Couraçado",
-      "description": "Insectron é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Inseto.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/045.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "046",
-    "number": 46,
-    "name": "Faebound",
-    "types": [
-      "Fada",
-      "Planta"
-    ],
-    "stats": {
-      "hp": 51,
-      "atk": 78,
-      "def": 55,
-      "spAtk": 92,
-      "spDef": 51,
-      "spd": 98
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fada/Planta.",
-    "lore": {
-      "title": "Brotinho Encantado",
-      "description": "Faebound é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fada.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/046.png",
-    "habitats": [
-      "cidade-fazenda",
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Vento de Fadas",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Sopra uma brisa mágica repleta de faíscas cintilantes."
-      },
-      {
-        "name": "Clarão Mágico",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Irradia um clarão potente e deslumbrante de energia feérica."
-      },
-      {
-        "name": "Raio Solar",
-        "type": "Planta",
-        "category": "Especial",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Acumula luz solar em um feixe devastador de energia vegetal."
-      },
-      {
-        "name": "Pó de Sono",
-        "type": "Planta",
-        "category": "Suporte",
-        "accuracy": 75,
-        "pp": 15,
-        "description": "Espalha esporos soníferos que adormecem o alvo."
-      }
-    ]
-  },
-  {
-    "id": "047",
-    "number": 47,
-    "name": "Duskwalker",
-    "types": [
-      "Noturno",
-      "Fantasma"
-    ],
-    "stats": {
-      "hp": 52,
-      "atk": 81,
-      "def": 60,
-      "spAtk": 99,
-      "spDef": 62,
-      "spd": 51
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Noturno/Fantasma.",
-    "lore": {
-      "title": "Andarilho do Crepúsculo",
-      "description": "Duskwalker é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Noturno.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/047.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Mordida Sombria",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Presas imbuídas de trevas que podem intimidar o oponente."
-      },
-      {
-        "name": "Pulso Sombrio",
-        "type": "Noturno",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Libera uma onda de pensamentos terríveis e energia obscura."
-      },
-      {
-        "name": "Garra Sombria",
-        "type": "Fantasma",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arranca a energia vital do adversário com garras espectrais."
-      },
-      {
-        "name": "Fogo Fátuo",
-        "type": "Fantasma",
-        "category": "Suporte",
-        "accuracy": 85,
-        "pp": 15,
-        "description": "Lança chamas azuladas sobrenaturais que queimam o alvo."
-      }
-    ]
-  },
-  {
-    "id": "048",
-    "number": 48,
-    "name": "Wyrmling",
-    "types": [
-      "Dragão",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 53,
-      "atk": 84,
-      "def": 65,
-      "spAtk": 51,
-      "spDef": 73,
-      "spd": 64
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Terra.",
-    "lore": {
-      "title": "Serpente da Rocha",
-      "description": "Wyrmling é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/048.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
-      },
-      {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "049",
-    "number": 49,
-    "name": "Strikeron",
-    "types": [
-      "Lutador",
-      "Elétrico"
-    ],
-    "stats": {
-      "hp": 54,
-      "atk": 87,
-      "def": 70,
-      "spAtk": 58,
-      "spDef": 84,
-      "spd": 77
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Lutador/Elétrico.",
-    "lore": {
-      "title": "Punho do Relâmpago",
-      "description": "Strikeron é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Lutador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/049.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Golpe de Karatê",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Desfere um corte marcial rápido com a lâmina da mão."
-      },
-      {
-        "name": "Soco Focado",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 150,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Concentra todo o foco mental para um impacto devastador."
-      },
-      {
-        "name": "Trovoada Ancestral",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Descarga celestial estrondosa que cai dos céus."
-      },
-      {
-        "name": "Faísca Veloz",
-        "type": "Elétrico",
-        "category": "Físico",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Investida eletrizada em altíssima velocidade."
-      }
-    ]
-  },
-  {
-    "id": "050",
-    "number": 50,
-    "name": "Hauntling",
-    "types": [
-      "Fantasma",
-      "Venenoso"
-    ],
-    "stats": {
-      "hp": 55,
-      "atk": 90,
-      "def": 75,
-      "spAtk": 65,
-      "spDef": 45,
-      "spd": 90
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fantasma/Venenoso.",
-    "lore": {
-      "title": "Fumaça Sinistra",
-      "description": "Hauntling é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fantasma.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/050.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Espectral",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Dispara uma emanação de almas e espectros antigos de Joia."
-      },
-      {
-        "name": "Bola Sombria",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arremessa uma massa de matéria ectoplasmática no adversário."
-      },
-      {
-        "name": "Cauda Venenosa",
-        "type": "Venenoso",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Golpe de cauda com alta probabilidade de envenenamento e crítico."
-      },
-      {
-        "name": "Tóxico Mortal",
-        "type": "Venenoso",
-        "category": "Suporte",
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Inocula um veneno agravante cujo dano dobra a cada turno."
-      }
-    ]
-  },
-  {
-    "id": "051",
-    "number": 51,
-    "name": "Frostfang",
-    "types": [
-      "Gelo",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 56,
-      "atk": 93,
-      "def": 80,
-      "spAtk": 72,
-      "spDef": 56,
-      "spd": 43
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Gelo/Lutador.",
-    "lore": {
-      "title": "Presa das Neves",
-      "description": "Frostfang é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Gelo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/051.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
-      },
-      {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "052",
-    "number": 52,
-    "name": "Venomclaw",
-    "types": [
-      "Venenoso",
-      "Noturno"
-    ],
-    "stats": {
-      "hp": 57,
-      "atk": 96,
-      "def": 85,
-      "spAtk": 79,
-      "spDef": 67,
-      "spd": 56
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Venenoso/Noturno.",
-    "lore": {
-      "title": "Garra Toxigênica",
-      "description": "Venomclaw é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Venenoso.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/052.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Ferrão Tóxico",
-        "type": "Venenoso",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Espeta o alvo injetando toxinas paralisantes imediatas."
-      },
-      {
-        "name": "Bomba de Lodo",
-        "type": "Venenoso",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Arremessa lodo púrpura cáustico que intoxica o rival."
-      },
-      {
-        "name": "Garra Noturna",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Desfere um arranhão sorrateiro de grande chance crítica."
-      },
-      {
-        "name": "Emboscada Fatal",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Ataca pelas costas se o rival estiver preparando um movimento."
-      }
-    ]
-  },
-  {
-    "id": "053",
-    "number": 53,
-    "name": "Mindweaver",
-    "types": [
-      "Psíquico",
-      "Inseto"
-    ],
-    "stats": {
-      "hp": 58,
-      "atk": 99,
-      "def": 90,
-      "spAtk": 86,
-      "spDef": 78,
-      "spd": 69
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Psíquico/Inseto.",
-    "lore": {
-      "title": "Aracnídeo Telepata",
-      "description": "Mindweaver é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Psíquico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/053.png",
-    "habitats": [
-      "floresta-sombria",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Mental",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Projeta ondas de força psíquica focalizadas na mente adversária."
-      },
-      {
-        "name": "Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Manipula o oponente com telecinese violenta e arremesso sísmico."
-      },
-      {
-        "name": "Zumbido de Inseto",
-        "type": "Inseto",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Vibrações ultra-sônicas ensurdecedoras que penetram defesas."
-      },
-      {
-        "name": "Ataque Sanguessuga",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Drena a vitalidade do alvo recuperando metade do dano infligido."
-      }
-    ]
-  },
-  {
-    "id": "054",
-    "number": 54,
-    "name": "Steelscale",
-    "types": [
-      "Aço",
-      "Dragão"
-    ],
-    "stats": {
-      "hp": 59,
-      "atk": 102,
-      "def": 95,
-      "spAtk": 93,
-      "spDef": 89,
-      "spd": 82
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Aço/Dragão.",
-    "lore": {
-      "title": "Serpe Encouraçada",
-      "description": "Steelscale é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Aço.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/054.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Garra de Metal",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 95,
-        "pp": 35,
-        "description": "Ataca com garras duras como tungstênio, podendo aumentar seu ataque."
-      },
-      {
-        "name": "Cabeçada Férrea",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe com crânio blindado de aço, desestabilizando o oponente."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
-    ]
-  },
-  {
-    "id": "055",
-    "number": 55,
-    "name": "Mossback",
-    "types": [
-      "Planta",
-      "Pedra"
-    ],
-    "stats": {
-      "hp": 60,
-      "atk": 50,
-      "def": 45,
-      "spAtk": 45,
-      "spDef": 50,
-      "spd": 95
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Pedra.",
-    "lore": {
-      "title": "Casco Musgoso",
-      "description": "Mossback é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/055.png",
-    "habitats": [
-      "floresta-sombria",
-      "cidade-fazenda"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
-    ]
-  },
-  {
-    "id": "056",
-    "number": 56,
-    "name": "Blazewing",
-    "types": [
-      "Fogo",
-      "Voador"
-    ],
-    "stats": {
-      "hp": 61,
-      "atk": 53,
-      "def": 50,
-      "spAtk": 52,
-      "spDef": 61,
-      "spd": 48
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fogo/Voador.",
-    "lore": {
-      "title": "Asas da Aurora",
-      "description": "Blazewing é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fogo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/056.png",
-    "habitats": [
-      "ilha-caldeira",
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Furacão Celeste",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Um vendaval impetuoso capaz de arremessar o oponente aos ares."
-      },
-      {
-        "name": "Pássaro Bravo",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investida aérea suicida com as asas dobradas a extrema velocidade."
-      }
-    ]
-  },
-  {
-    "id": "057",
-    "number": 57,
-    "name": "Tidecaller",
-    "types": [
-      "Água",
-      "Psíquico"
-    ],
-    "stats": {
-      "hp": 62,
-      "atk": 56,
-      "def": 55,
-      "spAtk": 59,
-      "spDef": 72,
-      "spd": 61
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Água/Psíquico.",
-    "lore": {
-      "title": "Oráculo das Marés",
-      "description": "Tidecaller é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Água.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/057.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
-  },
-  {
-    "id": "058",
-    "number": 58,
-    "name": "Sparklynx",
-    "types": [
-      "Elétrico",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 63,
-      "atk": 59,
-      "def": 60,
-      "spAtk": 66,
-      "spDef": 83,
-      "spd": 74
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Elétrico/Fada.",
-    "lore": {
-      "title": "Lince Estrelar",
-      "description": "Sparklynx é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Elétrico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/058.png",
-    "habitats": [
-      "cidade-fazenda",
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Choque do Trovão",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Descarrega eletricidade estática que pode paralisar o adversário."
-      },
-      {
-        "name": "Raio Relâmpago",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Um relâmpago de alta voltagem atinge diretamente o oponente."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
-  },
-  {
-    "id": "059",
-    "number": 59,
-    "name": "Duneveil",
-    "types": [
-      "Terra",
-      "Fantasma"
-    ],
-    "stats": {
-      "hp": 64,
-      "atk": 62,
-      "def": 65,
-      "spAtk": 73,
-      "spDef": 94,
-      "spd": 87
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Terra/Fantasma.",
-    "lore": {
-      "title": "Espírito das Dunas",
-      "description": "Duneveil é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Terra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/059.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Tiro de Lama",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Dispara lama espessa que reduz a mobilidade do rival."
-      },
-      {
-        "name": "Terremoto",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Provoca uma fratura sísmica devastadora que abala todo o terreno."
-      },
-      {
-        "name": "Garra Sombria",
-        "type": "Fantasma",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arranca a energia vital do adversário com garras espectrais."
-      },
-      {
-        "name": "Fogo Fátuo",
-        "type": "Fantasma",
-        "category": "Suporte",
-        "accuracy": 85,
-        "pp": 15,
-        "description": "Lança chamas azuladas sobrenaturais que queimam o alvo."
-      }
-    ]
-  },
-  {
-    "id": "060",
-    "number": 60,
-    "name": "Lithosaur",
-    "types": [
-      "Pedra",
-      "Dragão"
-    ],
-    "stats": {
-      "hp": 65,
-      "atk": 65,
-      "def": 70,
-      "spAtk": 80,
-      "spDef": 55,
-      "spd": 40
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Pedra/Dragão.",
-    "lore": {
-      "title": "Réptil Pré-Histórico",
-      "description": "Lithosaur é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Pedra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/060.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Lança-Rochas",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Arremessa fragmentos afiados de rocha contra o alvo."
-      },
-      {
-        "name": "Deslizamento de Pedras",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Faz rochedos caírem sobre o oponente, podendo fazê-lo hesitar."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
-    ]
-  },
-  {
-    "id": "061",
-    "number": 61,
-    "name": "Sylphid",
-    "types": [
-      "Voador",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 66,
-      "atk": 68,
-      "def": 75,
-      "spAtk": 87,
-      "spDef": 66,
-      "spd": 53
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Voador/Fada.",
-    "lore": {
-      "title": "Ninfa das Brisas",
-      "description": "Sylphid é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Voador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/061.png",
     "habitats": [
       "cidade-fazenda"
-    ],
-    "moves": [
-      {
-        "name": "Ataque de Asa",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35,
-        "description": "Golpeia o rival com asas robustas abertas."
-      },
-      {
-        "name": "Talho Aéreo",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Lâminas de ar comprimido que podem atordoar o rival."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
-  },
-  {
-    "id": "062",
-    "number": 62,
-    "name": "Scarabast",
-    "types": [
-      "Inseto",
-      "Fogo"
-    ],
-    "stats": {
-      "hp": 67,
-      "atk": 71,
-      "def": 80,
-      "spAtk": 94,
-      "spDef": 77,
-      "spd": 66
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Inseto/Fogo.",
-    "lore": {
-      "title": "Escaravelho Solar",
-      "description": "Scarabast é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Inseto.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/062.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
-  },
-  {
-    "id": "063",
-    "number": 63,
-    "name": "Moonveil",
-    "types": [
-      "Fada",
-      "Noturno"
-    ],
-    "stats": {
-      "hp": 68,
-      "atk": 74,
-      "def": 85,
-      "spAtk": 46,
-      "spDef": 88,
-      "spd": 79
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fada/Noturno.",
-    "lore": {
-      "title": "Manto do Luar",
-      "description": "Moonveil é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fada.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/063.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Vento de Fadas",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Sopra uma brisa mágica repleta de faíscas cintilantes."
-      },
-      {
-        "name": "Clarão Mágico",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Irradia um clarão potente e deslumbrante de energia feérica."
-      },
-      {
-        "name": "Garra Noturna",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Desfere um arranhão sorrateiro de grande chance crítica."
-      },
-      {
-        "name": "Emboscada Fatal",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Ataca pelas costas se o rival estiver preparando um movimento."
-      }
-    ]
-  },
-  {
-    "id": "064",
-    "number": 64,
-    "name": "Shadowstalker",
-    "types": [
-      "Noturno",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 69,
-      "atk": 77,
-      "def": 90,
-      "spAtk": 53,
-      "spDef": 49,
-      "spd": 92
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Noturno/Lutador.",
-    "lore": {
-      "title": "Ninja das Brumas",
-      "description": "Shadowstalker é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Noturno.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/064.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Mordida Sombria",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Presas imbuídas de trevas que podem intimidar o oponente."
-      },
-      {
-        "name": "Pulso Sombrio",
-        "type": "Noturno",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Libera uma onda de pensamentos terríveis e energia obscura."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "065",
-    "number": 65,
-    "name": "Leviathus",
-    "types": [
-      "Dragão",
-      "Água"
-    ],
-    "stats": {
-      "hp": 70,
-      "atk": 80,
-      "def": 95,
-      "spAtk": 60,
-      "spDef": 60,
-      "spd": 45
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Água.",
-    "lore": {
-      "title": "Colosso dos Oceanos",
-      "description": "Leviathus é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/065.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
-      },
-      {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Cascata Cortante",
-        "type": "Água",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe violentamente com força capaz de subir cachoeiras."
-      },
-      {
-        "name": "Jato de Bolhas",
-        "type": "Água",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Lança esferas d'água que diminuem a velocidade inimiga."
-      }
-    ]
-  },
-  {
-    "id": "066",
-    "number": 66,
-    "name": "Brawlor",
-    "types": [
-      "Lutador",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 71,
-      "atk": 83,
-      "def": 45,
-      "spAtk": 67,
-      "spDef": 71,
-      "spd": 58
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Lutador/Terra.",
-    "lore": {
-      "title": "Pugilista da Terra",
-      "description": "Brawlor é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Lutador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/066.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Golpe de Karatê",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Desfere um corte marcial rápido com a lâmina da mão."
-      },
-      {
-        "name": "Soco Focado",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 150,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Concentra todo o foco mental para um impacto devastador."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "067",
-    "number": 67,
-    "name": "Gargalith",
-    "types": [
-      "Pedra",
-      "Voador"
-    ],
-    "stats": {
-      "hp": 72,
-      "atk": 86,
-      "def": 50,
-      "spAtk": 74,
-      "spDef": 82,
-      "spd": 71
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Pedra/Voador.",
-    "lore": {
-      "title": "Gárgula Sentinela",
-      "description": "Gargalith é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Pedra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/67.png",
-    "habitats": [
-      "vale-dos-dragoes",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Lança-Rochas",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Arremessa fragmentos afiados de rocha contra o alvo."
-      },
-      {
-        "name": "Deslizamento de Pedras",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Faz rochedos caírem sobre o oponente, podendo fazê-lo hesitar."
-      },
-      {
-        "name": "Furacão Celeste",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Um vendaval impetuoso capaz de arremessar o oponente aos ares."
-      },
-      {
-        "name": "Pássaro Bravo",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investida aérea suicida com as asas dobradas a extrema velocidade."
-      }
-    ]
-  },
-  {
-    "id": "068",
-    "number": 68,
-    "name": "Glacior",
-    "types": [
-      "Gelo",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 73,
-      "atk": 89,
-      "def": 55,
-      "spAtk": 81,
-      "spDef": 93,
-      "spd": 84
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Gelo/Aço.",
-    "lore": {
-      "title": "Titã da Geada",
-      "description": "Glacior é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Gelo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/068.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
-      },
-      {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "069",
-    "number": 69,
-    "name": "Toxarach",
-    "types": [
-      "Venenoso",
-      "Inseto"
-    ],
-    "stats": {
-      "hp": 74,
-      "atk": 92,
-      "def": 60,
-      "spAtk": 88,
-      "spDef": 54,
-      "spd": 97
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Venenoso/Inseto.",
-    "lore": {
-      "title": "Aranha Peçonhenta",
-      "description": "Toxarach é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Venenoso.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/069.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Ferrão Tóxico",
-        "type": "Venenoso",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Espeta o alvo injetando toxinas paralisantes imediatas."
-      },
-      {
-        "name": "Bomba de Lodo",
-        "type": "Venenoso",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Arremessa lodo púrpura cáustico que intoxica o rival."
-      },
-      {
-        "name": "Zumbido de Inseto",
-        "type": "Inseto",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Vibrações ultra-sônicas ensurdecedoras que penetram defesas."
-      },
-      {
-        "name": "Ataque Sanguessuga",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Drena a vitalidade do alvo recuperando metade do dano infligido."
-      }
-    ]
-  },
-  {
-    "id": "070F",
-    "number": 70,
-    "name": "Floralis (Fêmea)",
-    "types": [
-      "Planta",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 75,
-      "atk": 95,
-      "def": 65,
-      "spAtk": 95,
-      "spDef": 65,
-      "spd": 50
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Fada.",
-    "lore": {
-      "title": "Dama da Primavera",
-      "description": "Floralis (Fêmea) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/070F.png",
-    "habitats": [
-      "cidade-fazenda",
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
-  },
-  {
-    "id": "070M",
-    "number": 70,
-    "name": "Floralis (Macho)",
-    "types": [
-      "Planta",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 75,
-      "atk": 95,
-      "def": 65,
-      "spAtk": 95,
-      "spDef": 65,
-      "spd": 50
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Lutador.",
-    "lore": {
-      "title": "Guardião do Bosque",
-      "description": "Floralis (Macho) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/070M.png",
-    "habitats": [
-      "cidade-fazenda",
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "071F",
-    "number": 71,
-    "name": "Sirena (Fêmea)",
-    "types": [
-      "Água",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 76,
-      "atk": 98,
-      "def": 70,
-      "spAtk": 47,
-      "spDef": 76,
-      "spd": 63
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Água/Fada.",
-    "lore": {
-      "title": "Canto das Águas Doces",
-      "description": "Sirena (Fêmea) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Água.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/071F.png",
-    "habitats": [
-      "cidade-fazenda",
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
-  },
-  {
-    "id": "071M",
-    "number": 71,
-    "name": "Sirena (Macho)",
-    "types": [
-      "Água",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 76,
-      "atk": 98,
-      "def": 70,
-      "spAtk": 47,
-      "spDef": 76,
-      "spd": 63
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Água/Lutador.",
-    "lore": {
-      "title": "Tridente Marinho",
-      "description": "Sirena (Macho) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Água.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/071M.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "072",
-    "number": 72,
-    "name": "Psymorph",
-    "types": [
-      "Psíquico",
-      "Fantasma"
-    ],
-    "stats": {
-      "hp": 77,
-      "atk": 101,
-      "def": 75,
-      "spAtk": 54,
-      "spDef": 87,
-      "spd": 76
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Psíquico/Fantasma.",
-    "lore": {
-      "title": "Entidade Mental",
-      "description": "Psymorph é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Psíquico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/072.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Mental",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Projeta ondas de força psíquica focalizadas na mente adversária."
-      },
-      {
-        "name": "Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Manipula o oponente com telecinese violenta e arremesso sísmico."
-      },
-      {
-        "name": "Garra Sombria",
-        "type": "Fantasma",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arranca a energia vital do adversário com garras espectrais."
-      },
-      {
-        "name": "Fogo Fátuo",
-        "type": "Fantasma",
-        "category": "Suporte",
-        "accuracy": 85,
-        "pp": 15,
-        "description": "Lança chamas azuladas sobrenaturais que queimam o alvo."
-      }
-    ]
-  },
-  {
-    "id": "073",
-    "number": 73,
-    "name": "Aegishorn",
-    "types": [
-      "Aço",
-      "Pedra"
-    ],
-    "stats": {
-      "hp": 78,
-      "atk": 104,
-      "def": 80,
-      "spAtk": 61,
-      "spDef": 48,
-      "spd": 89
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Aço/Pedra.",
-    "lore": {
-      "title": "Chifre Inquebrável",
-      "description": "Aegishorn é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Aço.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/073.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Garra de Metal",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 95,
-        "pp": 35,
-        "description": "Ataca com garras duras como tungstênio, podendo aumentar seu ataque."
-      },
-      {
-        "name": "Cabeçada Férrea",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe com crânio blindado de aço, desestabilizando o oponente."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
-    ]
-  },
-  {
-    "id": "074",
-    "number": 74,
-    "name": "Thornviper",
-    "types": [
-      "Planta",
-      "Venenoso"
-    ],
-    "stats": {
-      "hp": 79,
-      "atk": 52,
-      "def": 85,
-      "spAtk": 68,
-      "spDef": 59,
-      "spd": 42
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Venenoso.",
-    "lore": {
-      "title": "Serpente dos Espinhos",
-      "description": "Thornviper é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/074.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Cauda Venenosa",
-        "type": "Venenoso",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Golpe de cauda com alta probabilidade de envenenamento e crítico."
-      },
-      {
-        "name": "Tóxico Mortal",
-        "type": "Venenoso",
-        "category": "Suporte",
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Inocula um veneno agravante cujo dano dobra a cada turno."
-      }
-    ]
-  },
-  {
-    "id": "075",
-    "number": 75,
-    "name": "Solarion",
-    "types": [
-      "Fogo",
-      "Psíquico"
-    ],
-    "stats": {
-      "hp": 80,
-      "atk": 55,
-      "def": 90,
-      "spAtk": 75,
-      "spDef": 70,
-      "spd": 55
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fogo/Psíquico.",
-    "lore": {
-      "title": "Leão Astrológico",
-      "description": "Solarion é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fogo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/075.png",
-    "habitats": [
-      "ilha-caldeira",
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
-  },
-  {
-    "id": "076",
-    "number": 76,
-    "name": "Abysso",
-    "types": [
-      "Água",
-      "Noturno"
-    ],
-    "stats": {
-      "hp": 81,
-      "atk": 58,
-      "def": 95,
-      "spAtk": 82,
-      "spDef": 81,
-      "spd": 68
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Água/Noturno.",
-    "lore": {
-      "title": "Pescador das Trevas",
-      "description": "Abysso é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Água.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/076.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Garra Noturna",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Desfere um arranhão sorrateiro de grande chance crítica."
-      },
-      {
-        "name": "Emboscada Fatal",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Ataca pelas costas se o rival estiver preparando um movimento."
-      }
-    ]
-  },
-  {
-    "id": "077",
-    "number": 77,
-    "name": "Thunderkeg",
-    "types": [
-      "Elétrico",
-      "Pedra"
-    ],
-    "stats": {
-      "hp": 82,
-      "atk": 61,
-      "def": 45,
-      "spAtk": 89,
-      "spDef": 92,
-      "spd": 81
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Elétrico/Pedra.",
-    "lore": {
-      "title": "Bateria Mineral",
-      "description": "Thunderkeg é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Elétrico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/077.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Choque do Trovão",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Descarrega eletricidade estática que pode paralisar o adversário."
-      },
-      {
-        "name": "Raio Relâmpago",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Um relâmpago de alta voltagem atinge diretamente o oponente."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
-    ]
-  },
-  {
-    "id": "078",
-    "number": 78,
-    "name": "Quakeling",
-    "types": [
-      "Terra",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 83,
-      "atk": 64,
-      "def": 50,
-      "spAtk": 96,
-      "spDef": 53,
-      "spd": 94
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Terra/Lutador.",
-    "lore": {
-      "title": "Toupeira de Combate",
-      "description": "Quakeling é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Terra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/078.png",
-    "habitats": [
-      "cidade-fazenda"
-    ],
-    "moves": [
-      {
-        "name": "Tiro de Lama",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Dispara lama espessa que reduz a mobilidade do rival."
-      },
-      {
-        "name": "Terremoto",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Provoca uma fratura sísmica devastadora que abala todo o terreno."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "079",
-    "number": 79,
-    "name": "Onyxguard",
-    "types": [
-      "Pedra",
-      "Fantasma"
-    ],
-    "stats": {
-      "hp": 84,
-      "atk": 67,
-      "def": 55,
-      "spAtk": 48,
-      "spDef": 64,
-      "spd": 47
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Pedra/Fantasma.",
-    "lore": {
-      "title": "Sentinela de Ônix",
-      "description": "Onyxguard é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Pedra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/079.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Lança-Rochas",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Arremessa fragmentos afiados de rocha contra o alvo."
-      },
-      {
-        "name": "Deslizamento de Pedras",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Faz rochedos caírem sobre o oponente, podendo fazê-lo hesitar."
-      },
-      {
-        "name": "Garra Sombria",
-        "type": "Fantasma",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arranca a energia vital do adversário com garras espectrais."
-      },
-      {
-        "name": "Fogo Fátuo",
-        "type": "Fantasma",
-        "category": "Suporte",
-        "accuracy": 85,
-        "pp": 15,
-        "description": "Lança chamas azuladas sobrenaturais que queimam o alvo."
-      }
-    ]
-  },
-  {
-    "id": "080",
-    "number": 80,
-    "name": "Zephyrix",
-    "types": [
-      "Voador",
-      "Gelo"
-    ],
-    "stats": {
-      "hp": 85,
-      "atk": 70,
-      "def": 60,
-      "spAtk": 55,
-      "spDef": 75,
-      "spd": 60
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Voador/Gelo.",
-    "lore": {
-      "title": "Coruja das Neves",
-      "description": "Zephyrix é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Voador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/080.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Ataque de Asa",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35,
-        "description": "Golpeia o rival com asas robustas abertas."
-      },
-      {
-        "name": "Talho Aéreo",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Lâminas de ar comprimido que podem atordoar o rival."
-      },
-      {
-        "name": "Nevasca Ártica",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 5,
-        "description": "Uma tempestade de neve implacável que castiga todo o cenário."
-      },
-      {
-        "name": "Soco Gélido",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Impacto carregado com a frieza das geleiras ancestrais."
-      }
-    ]
-  },
-  {
-    "id": "081",
-    "number": 81,
-    "name": "Myrmidon",
-    "types": [
-      "Inseto",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 86,
-      "atk": 73,
-      "def": 65,
-      "spAtk": 62,
-      "spDef": 86,
-      "spd": 73
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Inseto/Lutador.",
-    "lore": {
-      "title": "Formiga Soldado",
-      "description": "Myrmidon é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Inseto.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/081.png",
-    "habitats": [
-      "cidade-fazenda",
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "082",
-    "number": 82,
-    "name": "Glimmerwing",
-    "types": [
-      "Fada",
-      "Voador"
-    ],
-    "stats": {
-      "hp": 87,
-      "atk": 76,
-      "def": 70,
-      "spAtk": 69,
-      "spDef": 47,
-      "spd": 86
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fada/Voador.",
-    "lore": {
-      "title": "Mariposa de Cristal",
-      "description": "Glimmerwing é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fada.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/082.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Vento de Fadas",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Sopra uma brisa mágica repleta de faíscas cintilantes."
-      },
-      {
-        "name": "Clarão Mágico",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Irradia um clarão potente e deslumbrante de energia feérica."
-      },
-      {
-        "name": "Furacão Celeste",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Um vendaval impetuoso capaz de arremessar o oponente aos ares."
-      },
-      {
-        "name": "Pássaro Bravo",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investida aérea suicida com as asas dobradas a extrema velocidade."
-      }
-    ]
-  },
-  {
-    "id": "083",
-    "number": 83,
-    "name": "Nocturaptor",
-    "types": [
-      "Noturno",
-      "Voador"
-    ],
-    "stats": {
-      "hp": 88,
-      "atk": 79,
-      "def": 75,
-      "spAtk": 76,
-      "spDef": 58,
-      "spd": 99
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Noturno/Voador.",
-    "lore": {
-      "title": "Garra da Meia-Noite",
-      "description": "Nocturaptor é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Noturno.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/083.png",
-    "habitats": [
-      "vale-dos-dragoes",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Mordida Sombria",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Presas imbuídas de trevas que podem intimidar o oponente."
-      },
-      {
-        "name": "Pulso Sombrio",
-        "type": "Noturno",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Libera uma onda de pensamentos terríveis e energia obscura."
-      },
-      {
-        "name": "Furacão Celeste",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Um vendaval impetuoso capaz de arremessar o oponente aos ares."
-      },
-      {
-        "name": "Pássaro Bravo",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investida aérea suicida com as asas dobradas a extrema velocidade."
-      }
-    ]
-  },
-  {
-    "id": "084",
-    "number": 84,
-    "name": "Ignissaur",
-    "types": [
-      "Dragão",
-      "Fogo"
-    ],
-    "stats": {
-      "hp": 89,
-      "atk": 82,
-      "def": 80,
-      "spAtk": 83,
-      "spDef": 69,
-      "spd": 52
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Fogo.",
-    "lore": {
-      "title": "Dinossauro de Fogo",
-      "description": "Ignissaur é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/084.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
-      },
-      {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
-  },
-  {
-    "id": "085",
-    "number": 85,
-    "name": "Pyroclast",
-    "types": [
-      "Fogo",
-      "Pedra"
-    ],
-    "stats": {
-      "hp": 90,
-      "atk": 85,
-      "def": 85,
-      "spAtk": 90,
-      "spDef": 80,
-      "spd": 65
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fogo/Pedra.",
-    "lore": {
-      "title": "Rocha Piroclástica",
-      "description": "Pyroclast é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fogo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/85.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
-    ]
-  },
-  {
-    "id": "086",
-    "number": 86,
-    "name": "Drakonir",
-    "types": [
-      "Dragão",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 91,
-      "atk": 88,
-      "def": 90,
-      "spAtk": 97,
-      "spDef": 91,
-      "spd": 78
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Aço.",
-    "lore": {
-      "title": "Dragão Forjado",
-      "description": "Drakonir é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/086.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
-      },
-      {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "087",
-    "number": 87,
-    "name": "Crystalis",
-    "types": [
-      "Gelo",
-      "Psíquico"
-    ],
-    "stats": {
-      "hp": 92,
-      "atk": 91,
-      "def": 95,
-      "spAtk": 49,
-      "spDef": 52,
-      "spd": 91
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Gelo/Psíquico.",
-    "lore": {
-      "title": "Prisma Eterno",
-      "description": "Crystalis é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Gelo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/87.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
-      },
-      {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
-  },
-  {
-    "id": "088",
-    "number": 88,
-    "name": "Champior",
-    "types": [
-      "Lutador",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 93,
-      "atk": 94,
-      "def": 45,
-      "spAtk": 56,
-      "spDef": 63,
-      "spd": 44
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Lutador/Aço.",
-    "lore": {
-      "title": "Cinturão de Ouro",
-      "description": "Champior é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Lutador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/088.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Golpe de Karatê",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Desfere um corte marcial rápido com a lâmina da mão."
-      },
-      {
-        "name": "Soco Focado",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 150,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Concentra todo o foco mental para um impacto devastador."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "089",
-    "number": 89,
-    "name": "Spectravoid",
-    "types": [
-      "Fantasma",
-      "Noturno"
-    ],
-    "stats": {
-      "hp": 94,
-      "atk": 97,
-      "def": 50,
-      "spAtk": 63,
-      "spDef": 74,
-      "spd": 57
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fantasma/Noturno.",
-    "lore": {
-      "title": "Vácuo Ilusório",
-      "description": "Spectravoid é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fantasma.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/089.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Espectral",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Dispara uma emanação de almas e espectros antigos de Joia."
-      },
-      {
-        "name": "Bola Sombria",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arremessa uma massa de matéria ectoplasmática no adversário."
-      },
-      {
-        "name": "Garra Noturna",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Desfere um arranhão sorrateiro de grande chance crítica."
-      },
-      {
-        "name": "Emboscada Fatal",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Ataca pelas costas se o rival estiver preparando um movimento."
-      }
-    ]
-  },
-  {
-    "id": "090",
-    "number": 90,
-    "name": "Cryobeast",
-    "types": [
-      "Gelo",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 50,
-      "atk": 100,
-      "def": 55,
-      "spAtk": 70,
-      "spDef": 85,
-      "spd": 70
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Gelo/Terra.",
-    "lore": {
-      "title": "Mastodonte Gelado",
-      "description": "Cryobeast é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Gelo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/090.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
-      },
-      {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "091",
-    "number": 91,
-    "name": "Corrosor",
-    "types": [
-      "Venenoso",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 51,
-      "atk": 103,
-      "def": 60,
-      "spAtk": 77,
-      "spDef": 46,
-      "spd": 83
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Venenoso/Aço.",
-    "lore": {
-      "title": "Ferrugem Tóxica",
-      "description": "Corrosor é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Venenoso.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/091.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Ferrão Tóxico",
-        "type": "Venenoso",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Espeta o alvo injetando toxinas paralisantes imediatas."
-      },
-      {
-        "name": "Bomba de Lodo",
-        "type": "Venenoso",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Arremessa lodo púrpura cáustico que intoxica o rival."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "092",
-    "number": 92,
-    "name": "Psyclaw",
-    "types": [
-      "Psíquico",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 52,
-      "atk": 51,
-      "def": 65,
-      "spAtk": 84,
-      "spDef": 57,
-      "spd": 96
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Psíquico/Lutador.",
-    "lore": {
-      "title": "Garra Telecinética",
-      "description": "Psyclaw é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Psíquico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/092.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Mental",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Projeta ondas de força psíquica focalizadas na mente adversária."
-      },
-      {
-        "name": "Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Manipula o oponente com telecinese violenta e arremesso sísmico."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "093",
-    "number": 93,
-    "name": "Titanium",
-    "types": [
-      "Aço",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 53,
-      "atk": 54,
-      "def": 70,
-      "spAtk": 91,
-      "spDef": 68,
-      "spd": 49
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Aço/Terra.",
-    "lore": {
-      "title": "Muralha de Platina",
-      "description": "Titanium é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Aço.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/093.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Garra de Metal",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 95,
-        "pp": 35,
-        "description": "Ataca com garras duras como tungstênio, podendo aumentar seu ataque."
-      },
-      {
-        "name": "Cabeçada Férrea",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe com crânio blindado de aço, desestabilizando o oponente."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "094",
-    "number": 94,
-    "name": "Bramblehide",
-    "types": [
-      "Planta",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 54,
-      "atk": 57,
-      "def": 75,
-      "spAtk": 98,
-      "spDef": 79,
-      "spd": 62
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Lutador.",
-    "lore": {
-      "title": "Tronco Blindado",
-      "description": "Bramblehide é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/094.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "095",
-    "number": 95,
-    "name": "Magmadillo",
-    "types": [
-      "Fogo",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 55,
-      "atk": 60,
-      "def": 80,
-      "spAtk": 50,
-      "spDef": 90,
-      "spd": 75
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fogo/Terra.",
-    "lore": {
-      "title": "Tatu de Basalto",
-      "description": "Magmadillo é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fogo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/095.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "096",
-    "number": 96,
-    "name": "Hydrosiren",
-    "types": [
-      "Água",
-      "Psíquico"
-    ],
-    "stats": {
-      "hp": 56,
-      "atk": 63,
-      "def": 85,
-      "spAtk": 57,
-      "spDef": 51,
-      "spd": 88
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Água/Psíquico.",
-    "lore": {
-      "title": "Encanto Oceânico",
-      "description": "Hydrosiren é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Água.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/096.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
-  },
-  {
-    "id": "097",
-    "number": 97,
-    "name": "Shockwave",
-    "types": [
-      "Elétrico",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 57,
-      "atk": 66,
-      "def": 90,
-      "spAtk": 64,
-      "spDef": 62,
-      "spd": 41
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Elétrico/Terra.",
-    "lore": {
-      "title": "Pulso Telúrico",
-      "description": "Shockwave é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Elétrico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/097.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Choque do Trovão",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Descarrega eletricidade estática que pode paralisar o adversário."
-      },
-      {
-        "name": "Raio Relâmpago",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Um relâmpago de alta voltagem atinge diretamente o oponente."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "098F",
-    "number": 98,
-    "name": "Valkyria (Fêmea)",
-    "types": [
-      "Lutador",
-      "Voador"
-    ],
-    "stats": {
-      "hp": 58,
-      "atk": 69,
-      "def": 95,
-      "spAtk": 71,
-      "spDef": 73,
-      "spd": 54
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Lutador/Voador.",
-    "lore": {
-      "title": "Dona das Asas Heróicas",
-      "description": "Valkyria (Fêmea) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Lutador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/098F.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Golpe de Karatê",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Desfere um corte marcial rápido com a lâmina da mão."
-      },
-      {
-        "name": "Soco Focado",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 150,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Concentra todo o foco mental para um impacto devastador."
-      },
-      {
-        "name": "Furacão Celeste",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Um vendaval impetuoso capaz de arremessar o oponente aos ares."
-      },
-      {
-        "name": "Pássaro Bravo",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investida aérea suicida com as asas dobradas a extrema velocidade."
-      }
-    ]
-  },
-  {
-    "id": "098M",
-    "number": 98,
-    "name": "Valkyria (Macho)",
-    "types": [
-      "Lutador",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 58,
-      "atk": 69,
-      "def": 95,
-      "spAtk": 71,
-      "spDef": 73,
-      "spd": 54
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Lutador/Aço.",
-    "lore": {
-      "title": "Espada dos Campeões",
-      "description": "Valkyria (Macho) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Lutador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/098M.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Golpe de Karatê",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Desfere um corte marcial rápido com a lâmina da mão."
-      },
-      {
-        "name": "Soco Focado",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 150,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Concentra todo o foco mental para um impacto devastador."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "099",
-    "number": 99,
-    "name": "Terraceratops",
-    "types": [
-      "Terra",
-      "Pedra"
-    ],
-    "stats": {
-      "hp": 59,
-      "atk": 72,
-      "def": 45,
-      "spAtk": 78,
-      "spDef": 84,
-      "spd": 67
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Terra/Pedra.",
-    "lore": {
-      "title": "Chifre Megalítico",
-      "description": "Terraceratops é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Terra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/099.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Tiro de Lama",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Dispara lama espessa que reduz a mobilidade do rival."
-      },
-      {
-        "name": "Terremoto",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Provoca uma fratura sísmica devastadora que abala todo o terreno."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
-    ]
-  },
-  {
-    "id": "100",
-    "number": 100,
-    "name": "Obsidianx",
-    "types": [
-      "Pedra",
-      "Noturno"
-    ],
-    "stats": {
-      "hp": 60,
-      "atk": 75,
-      "def": 50,
-      "spAtk": 85,
-      "spDef": 45,
-      "spd": 80
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Pedra/Noturno.",
-    "lore": {
-      "title": "Vidro Negro Ancestral",
-      "description": "Obsidianx é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Pedra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/100.png",
-    "habitats": [
-      "ilha-caldeira",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Lança-Rochas",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Arremessa fragmentos afiados de rocha contra o alvo."
-      },
-      {
-        "name": "Deslizamento de Pedras",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Faz rochedos caírem sobre o oponente, podendo fazê-lo hesitar."
-      },
-      {
-        "name": "Garra Noturna",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Desfere um arranhão sorrateiro de grande chance crítica."
-      },
-      {
-        "name": "Emboscada Fatal",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Ataca pelas costas se o rival estiver preparando um movimento."
-      }
-    ]
-  },
-  {
-    "id": "101",
-    "number": 101,
-    "name": "Tempesta",
-    "types": [
-      "Voador",
-      "Água"
-    ],
-    "stats": {
-      "hp": 61,
-      "atk": 78,
-      "def": 55,
-      "spAtk": 92,
-      "spDef": 56,
-      "spd": 93
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Voador/Água.",
-    "lore": {
-      "title": "Gaivota das Tormentas",
-      "description": "Tempesta é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Voador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/101.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Ataque de Asa",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35,
-        "description": "Golpeia o rival com asas robustas abertas."
-      },
-      {
-        "name": "Talho Aéreo",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Lâminas de ar comprimido que podem atordoar o rival."
-      },
-      {
-        "name": "Cascata Cortante",
-        "type": "Água",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe violentamente com força capaz de subir cachoeiras."
-      },
-      {
-        "name": "Jato de Bolhas",
-        "type": "Água",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Lança esferas d'água que diminuem a velocidade inimiga."
-      }
-    ]
-  },
-  {
-    "id": "102",
-    "number": 102,
-    "name": "Mantidusk",
-    "types": [
-      "Inseto",
-      "Fantasma"
-    ],
-    "stats": {
-      "hp": 62,
-      "atk": 81,
-      "def": 60,
-      "spAtk": 99,
-      "spDef": 67,
-      "spd": 46
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Inseto/Fantasma.",
-    "lore": {
-      "title": "Louva-a-deus Espectral",
-      "description": "Mantidusk é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Inseto.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/102.png",
-    "habitats": [
-      "floresta-sombria",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Garra Sombria",
-        "type": "Fantasma",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arranca a energia vital do adversário com garras espectrais."
-      },
-      {
-        "name": "Fogo Fátuo",
-        "type": "Fantasma",
-        "category": "Suporte",
-        "accuracy": 85,
-        "pp": 15,
-        "description": "Lança chamas azuladas sobrenaturais que queimam o alvo."
-      }
-    ]
-  },
-  {
-    "id": "103",
-    "number": 103,
-    "name": "Sylphira",
-    "types": [
-      "Fada",
-      "Fogo"
-    ],
-    "stats": {
-      "hp": 63,
-      "atk": 84,
-      "def": 65,
-      "spAtk": 51,
-      "spDef": 78,
-      "spd": 59
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fada/Fogo.",
-    "lore": {
-      "title": "Labareda Serena",
-      "description": "Sylphira é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fada.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/103.png",
-    "habitats": [
-      "cidade-fazenda",
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Vento de Fadas",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Sopra uma brisa mágica repleta de faíscas cintilantes."
-      },
-      {
-        "name": "Clarão Mágico",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Irradia um clarão potente e deslumbrante de energia feérica."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
-  },
-  {
-    "id": "104",
-    "number": 104,
-    "name": "Nightshade",
-    "types": [
-      "Noturno",
-      "Planta"
-    ],
-    "stats": {
-      "hp": 64,
-      "atk": 87,
-      "def": 70,
-      "spAtk": 58,
-      "spDef": 89,
-      "spd": 72
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Noturno/Planta.",
-    "lore": {
-      "title": "Orquídea Venenosa",
-      "description": "Nightshade é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Noturno.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/104.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Mordida Sombria",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Presas imbuídas de trevas que podem intimidar o oponente."
-      },
-      {
-        "name": "Pulso Sombrio",
-        "type": "Noturno",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Libera uma onda de pensamentos terríveis e energia obscura."
-      },
-      {
-        "name": "Raio Solar",
-        "type": "Planta",
-        "category": "Especial",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Acumula luz solar em um feixe devastador de energia vegetal."
-      },
-      {
-        "name": "Pó de Sono",
-        "type": "Planta",
-        "category": "Suporte",
-        "accuracy": 75,
-        "pp": 15,
-        "description": "Espalha esporos soníferos que adormecem o alvo."
-      }
-    ]
-  },
-  {
-    "id": "105A",
-    "number": 105,
-    "name": "Sylvaphora (Primavera)",
-    "types": [
-      "Planta",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 65,
-      "atk": 90,
-      "def": 75,
-      "spAtk": 65,
-      "spDef": 50,
-      "spd": 85
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Fada.",
-    "lore": {
-      "title": "Arauta da Florada",
-      "description": "Sylvaphora (Primavera) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/105A.png",
-    "habitats": [
-      "cidade-fazenda"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
-  },
-  {
-    "id": "105B",
-    "number": 105,
-    "name": "Sylvaphora (Verão)",
-    "types": [
-      "Planta",
-      "Fogo"
-    ],
-    "stats": {
-      "hp": 65,
-      "atk": 90,
-      "def": 75,
-      "spAtk": 65,
-      "spDef": 50,
-      "spd": 85
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Fogo.",
-    "lore": {
-      "title": "Arauta do Solstício",
-      "description": "Sylvaphora (Verão) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/105B.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
-  },
-  {
-    "id": "105C",
-    "number": 105,
-    "name": "Sylvaphora (Outono)",
-    "types": [
-      "Planta",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 65,
-      "atk": 90,
-      "def": 75,
-      "spAtk": 65,
-      "spDef": 50,
-      "spd": 85
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Terra.",
-    "lore": {
-      "title": "Arauta da Colheita",
-      "description": "Sylvaphora (Outono) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/105C.png",
-    "habitats": [
-      "cidade-fazenda",
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "105D",
-    "number": 105,
-    "name": "Sylvaphora (Inverno)",
-    "types": [
-      "Planta",
-      "Gelo"
-    ],
-    "stats": {
-      "hp": 65,
-      "atk": 90,
-      "def": 75,
-      "spAtk": 65,
-      "spDef": 50,
-      "spd": 85
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Gelo.",
-    "lore": {
-      "title": "Arauta da Geada",
-      "description": "Sylvaphora (Inverno) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/105D.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Nevasca Ártica",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 5,
-        "description": "Uma tempestade de neve implacável que castiga todo o cenário."
-      },
-      {
-        "name": "Soco Gélido",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Impacto carregado com a frieza das geleiras ancestrais."
-      }
-    ]
-  },
-  {
-    "id": "106",
-    "number": 106,
-    "name": "Wyvernox",
-    "types": [
-      "Dragão",
-      "Noturno"
-    ],
-    "stats": {
-      "hp": 66,
-      "atk": 93,
-      "def": 80,
-      "spAtk": 72,
-      "spDef": 61,
-      "spd": 98
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Noturno.",
-    "lore": {
-      "title": "Dragão das Sombras",
-      "description": "Wyvernox é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/106.png",
-    "habitats": [
-      "vale-dos-dragoes",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
-      },
-      {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Garra Noturna",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Desfere um arranhão sorrateiro de grande chance crítica."
-      },
-      {
-        "name": "Emboscada Fatal",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Ataca pelas costas se o rival estiver preparando um movimento."
-      }
-    ]
-  },
-  {
-    "id": "107",
-    "number": 107,
-    "name": "Ironfist",
-    "types": [
-      "Lutador",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 67,
-      "atk": 96,
-      "def": 85,
-      "spAtk": 79,
-      "spDef": 72,
-      "spd": 51
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Lutador/Aço.",
-    "lore": {
-      "title": "Manopla de Aço",
-      "description": "Ironfist é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Lutador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/107.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Golpe de Karatê",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Desfere um corte marcial rápido com a lâmina da mão."
-      },
-      {
-        "name": "Soco Focado",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 150,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Concentra todo o foco mental para um impacto devastador."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "108",
-    "number": 108,
-    "name": "Wraithmoor",
-    "types": [
-      "Fantasma",
-      "Água"
-    ],
-    "stats": {
-      "hp": 68,
-      "atk": 99,
-      "def": 90,
-      "spAtk": 86,
-      "spDef": 83,
-      "spd": 64
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fantasma/Água.",
-    "lore": {
-      "title": "Bruma dos Náufragos",
-      "description": "Wraithmoor é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fantasma.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/108.png",
-    "habitats": [
-      "costa-congelada",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Espectral",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Dispara uma emanação de almas e espectros antigos de Joia."
-      },
-      {
-        "name": "Bola Sombria",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arremessa uma massa de matéria ectoplasmática no adversário."
-      },
-      {
-        "name": "Cascata Cortante",
-        "type": "Água",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe violentamente com força capaz de subir cachoeiras."
-      },
-      {
-        "name": "Jato de Bolhas",
-        "type": "Água",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Lança esferas d'água que diminuem a velocidade inimiga."
-      }
-    ]
-  },
-  {
-    "id": "109",
-    "number": 109,
-    "name": "Blizzardor",
-    "types": [
-      "Gelo",
-      "Voador"
-    ],
-    "stats": {
-      "hp": 69,
-      "atk": 102,
-      "def": 95,
-      "spAtk": 93,
-      "spDef": 94,
-      "spd": 77
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Gelo/Voador.",
-    "lore": {
-      "title": "Falcão Polar",
-      "description": "Blizzardor é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Gelo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/109.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
-      },
-      {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Furacão Celeste",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Um vendaval impetuoso capaz de arremessar o oponente aos ares."
-      },
-      {
-        "name": "Pássaro Bravo",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investida aérea suicida com as asas dobradas a extrema velocidade."
-      }
-    ]
-  },
-  {
-    "id": "110",
-    "number": 110,
-    "name": "Viperscythe",
-    "types": [
-      "Venenoso",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 70,
-      "atk": 50,
-      "def": 45,
-      "spAtk": 45,
-      "spDef": 55,
-      "spd": 90
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Venenoso/Lutador.",
-    "lore": {
-      "title": "Bote Venenoso",
-      "description": "Viperscythe é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Venenoso.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/110.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Ferrão Tóxico",
-        "type": "Venenoso",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Espeta o alvo injetando toxinas paralisantes imediatas."
-      },
-      {
-        "name": "Bomba de Lodo",
-        "type": "Venenoso",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Arremessa lodo púrpura cáustico que intoxica o rival."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "111",
-    "number": 111,
-    "name": "Esperion",
-    "types": [
-      "Psíquico",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 71,
-      "atk": 53,
-      "def": 50,
-      "spAtk": 52,
-      "spDef": 66,
-      "spd": 43
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Psíquico/Fada.",
-    "lore": {
-      "title": "Cosmo Conectado",
-      "description": "Esperion é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Psíquico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/111.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Mental",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Projeta ondas de força psíquica focalizadas na mente adversária."
-      },
-      {
-        "name": "Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Manipula o oponente com telecinese violenta e arremesso sísmico."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
-  },
-  {
-    "id": "112",
-    "number": 112,
-    "name": "Colossosteel",
-    "types": [
-      "Aço",
-      "Pedra"
-    ],
-    "stats": {
-      "hp": 72,
-      "atk": 56,
-      "def": 55,
-      "spAtk": 59,
-      "spDef": 77,
-      "spd": 56
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Aço/Pedra.",
-    "lore": {
-      "title": "Monólito Imovível",
-      "description": "Colossosteel é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Aço.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/112.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Garra de Metal",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 95,
-        "pp": 35,
-        "description": "Ataca com garras duras como tungstênio, podendo aumentar seu ataque."
-      },
-      {
-        "name": "Cabeçada Férrea",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe com crânio blindado de aço, desestabilizando o oponente."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
-    ]
-  },
-  {
-    "id": "113",
-    "number": 113,
-    "name": "Blossomtail",
-    "types": [
-      "Planta",
-      "Voador"
-    ],
-    "stats": {
-      "hp": 73,
-      "atk": 59,
-      "def": 60,
-      "spAtk": 66,
-      "spDef": 88,
-      "spd": 69
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Voador.",
-    "lore": {
-      "title": "Cauda Floral",
-      "description": "Blossomtail é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/113.png",
-    "habitats": [
-      "cidade-fazenda"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Furacão Celeste",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Um vendaval impetuoso capaz de arremessar o oponente aos ares."
-      },
-      {
-        "name": "Pássaro Bravo",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investida aérea suicida com as asas dobradas a extrema velocidade."
-      }
-    ]
-  },
-  {
-    "id": "114",
-    "number": 114,
-    "name": "Flarefox",
-    "types": [
-      "Fogo",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 74,
-      "atk": 62,
-      "def": 65,
-      "spAtk": 73,
-      "spDef": 49,
-      "spd": 82
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fogo/Fada.",
-    "lore": {
-      "title": "Raposa das Brasas",
-      "description": "Flarefox é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fogo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/114.png",
-    "habitats": [
-      "cidade-fazenda",
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
-  },
-  {
-    "id": "115",
-    "number": 115,
-    "name": "Deepdiver",
-    "types": [
-      "Água",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 75,
-      "atk": 65,
-      "def": 70,
-      "spAtk": 80,
-      "spDef": 60,
-      "spd": 95
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Água/Aço.",
-    "lore": {
-      "title": "Submerso Blindado",
-      "description": "Deepdiver é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Água.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/115.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "116",
-    "number": 116,
-    "name": "Voltaic",
-    "types": [
-      "Elétrico",
-      "Dragão"
-    ],
-    "stats": {
-      "hp": 76,
-      "atk": 68,
-      "def": 75,
-      "spAtk": 87,
-      "spDef": 71,
-      "spd": 48
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Elétrico/Dragão.",
-    "lore": {
-      "title": "Serpe do Trovão",
-      "description": "Voltaic é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Elétrico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/116.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Choque do Trovão",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Descarrega eletricidade estática que pode paralisar o adversário."
-      },
-      {
-        "name": "Raio Relâmpago",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Um relâmpago de alta voltagem atinge diretamente o oponente."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
-    ]
-  },
-  {
-    "id": "117",
-    "number": 117,
-    "name": "Mudgolem",
-    "types": [
-      "Terra",
-      "Água"
-    ],
-    "stats": {
-      "hp": 77,
-      "atk": 71,
-      "def": 80,
-      "spAtk": 94,
-      "spDef": 82,
-      "spd": 61
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Terra/Água.",
-    "lore": {
-      "title": "Golem da Lama",
-      "description": "Mudgolem é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Terra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/117.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Tiro de Lama",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Dispara lama espessa que reduz a mobilidade do rival."
-      },
-      {
-        "name": "Terremoto",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Provoca uma fratura sísmica devastadora que abala todo o terreno."
-      },
-      {
-        "name": "Cascata Cortante",
-        "type": "Água",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe violentamente com força capaz de subir cachoeiras."
-      },
-      {
-        "name": "Jato de Bolhas",
-        "type": "Água",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Lança esferas d'água que diminuem a velocidade inimiga."
-      }
-    ]
-  },
-  {
-    "id": "118",
-    "number": 118,
-    "name": "Boulderhorn",
-    "types": [
-      "Pedra",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 78,
-      "atk": 74,
-      "def": 85,
-      "spAtk": 46,
-      "spDef": 93,
-      "spd": 74
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Pedra/Terra.",
-    "lore": {
-      "title": "Chifre de Rocha Bruta",
-      "description": "Boulderhorn é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Pedra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/118.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Lança-Rochas",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Arremessa fragmentos afiados de rocha contra o alvo."
-      },
-      {
-        "name": "Deslizamento de Pedras",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Faz rochedos caírem sobre o oponente, podendo fazê-lo hesitar."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "119",
-    "number": 119,
-    "name": "Condorix",
-    "types": [
-      "Voador",
-      "Pedra"
-    ],
-    "stats": {
-      "hp": 79,
-      "atk": 77,
-      "def": 90,
-      "spAtk": 53,
-      "spDef": 54,
-      "spd": 87
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Voador/Pedra.",
-    "lore": {
-      "title": "Condor das Alturas",
-      "description": "Condorix é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Voador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/119.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Ataque de Asa",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35,
-        "description": "Golpeia o rival com asas robustas abertas."
-      },
-      {
-        "name": "Talho Aéreo",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Lâminas de ar comprimido que podem atordoar o rival."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
-    ]
-  },
-  {
-    "id": "120",
-    "number": 120,
-    "name": "Chrysalior",
-    "types": [
-      "Inseto",
-      "Psíquico"
-    ],
-    "stats": {
-      "hp": 80,
-      "atk": 80,
-      "def": 95,
-      "spAtk": 60,
-      "spDef": 65,
-      "spd": 40
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Inseto/Psíquico.",
-    "lore": {
-      "title": "Metamorfose Astral",
-      "description": "Chrysalior é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Inseto.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/120.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
-  },
-  {
-    "id": "121",
-    "number": 121,
-    "name": "Faecrown",
-    "types": [
-      "Fada",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 81,
-      "atk": 83,
-      "def": 45,
-      "spAtk": 67,
-      "spDef": 76,
-      "spd": 53
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fada/Aço.",
-    "lore": {
-      "title": "Coroa Encantada",
-      "description": "Faecrown é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fada.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/121.png",
-    "habitats": [
-      "cidade-fazenda",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Vento de Fadas",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Sopra uma brisa mágica repleta de faíscas cintilantes."
-      },
-      {
-        "name": "Clarão Mágico",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Irradia um clarão potente e deslumbrante de energia feérica."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "122",
-    "number": 122,
-    "name": "Ravenloft",
-    "types": [
-      "Noturno",
-      "Psíquico"
-    ],
-    "stats": {
-      "hp": 82,
-      "atk": 86,
-      "def": 50,
-      "spAtk": 74,
-      "spDef": 87,
-      "spd": 66
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Noturno/Psíquico.",
-    "lore": {
-      "title": "Corvo Mensageiro",
-      "description": "Ravenloft é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Noturno.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/122.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Mordida Sombria",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Presas imbuídas de trevas que podem intimidar o oponente."
-      },
-      {
-        "name": "Pulso Sombrio",
-        "type": "Noturno",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Libera uma onda de pensamentos terríveis e energia obscura."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
-  },
-  {
-    "id": "123",
-    "number": 123,
-    "name": "Drakeclaw",
-    "types": [
-      "Dragão",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 83,
-      "atk": 89,
-      "def": 55,
-      "spAtk": 81,
-      "spDef": 48,
-      "spd": 79
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Lutador.",
-    "lore": {
-      "title": "Fera Dracônica",
-      "description": "Drakeclaw é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/123.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
-      },
-      {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "124",
-    "number": 124,
-    "name": "Knucklebrawl",
-    "types": [
-      "Lutador",
-      "Noturno"
-    ],
-    "stats": {
-      "hp": 84,
-      "atk": 92,
-      "def": 60,
-      "spAtk": 88,
-      "spDef": 59,
-      "spd": 92
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Lutador/Noturno.",
-    "lore": {
-      "title": "Brigão das Vielas",
-      "description": "Knucklebrawl é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Lutador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/124.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Golpe de Karatê",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Desfere um corte marcial rápido com a lâmina da mão."
-      },
-      {
-        "name": "Soco Focado",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 150,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Concentra todo o foco mental para um impacto devastador."
-      },
-      {
-        "name": "Garra Noturna",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Desfere um arranhão sorrateiro de grande chance crítica."
-      },
-      {
-        "name": "Emboscada Fatal",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Ataca pelas costas se o rival estiver preparando um movimento."
-      }
-    ]
-  },
-  {
-    "id": "125",
-    "number": 125,
-    "name": "Phantasmag",
-    "types": [
-      "Fantasma",
-      "Fogo"
-    ],
-    "stats": {
-      "hp": 85,
-      "atk": 95,
-      "def": 65,
-      "spAtk": 95,
-      "spDef": 70,
-      "spd": 45
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fantasma/Fogo.",
-    "lore": {
-      "title": "Chama Ectoplasmática",
-      "description": "Phantasmag é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fantasma.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/125.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Espectral",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Dispara uma emanação de almas e espectros antigos de Joia."
-      },
-      {
-        "name": "Bola Sombria",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arremessa uma massa de matéria ectoplasmática no adversário."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
-  },
-  {
-    "id": "126",
-    "number": 126,
-    "name": "Frostbite",
-    "types": [
-      "Gelo",
-      "Inseto"
-    ],
-    "stats": {
-      "hp": 86,
-      "atk": 98,
-      "def": 70,
-      "spAtk": 47,
-      "spDef": 81,
-      "spd": 58
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Gelo/Inseto.",
-    "lore": {
-      "title": "Escorpião Glacial",
-      "description": "Frostbite é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Gelo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/126.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
-      },
-      {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Zumbido de Inseto",
-        "type": "Inseto",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Vibrações ultra-sônicas ensurdecedoras que penetram defesas."
-      },
-      {
-        "name": "Ataque Sanguessuga",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Drena a vitalidade do alvo recuperando metade do dano infligido."
-      }
-    ]
-  },
-  {
-    "id": "127",
-    "number": 127,
-    "name": "Venomblood",
-    "types": [
-      "Venenoso",
-      "Psíquico"
-    ],
-    "stats": {
-      "hp": 87,
-      "atk": 101,
-      "def": 75,
-      "spAtk": 54,
-      "spDef": 92,
-      "spd": 71
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Venenoso/Psíquico.",
-    "lore": {
-      "title": "Toxina Hipnótica",
-      "description": "Venomblood é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Venenoso.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/127.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Ferrão Tóxico",
-        "type": "Venenoso",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Espeta o alvo injetando toxinas paralisantes imediatas."
-      },
-      {
-        "name": "Bomba de Lodo",
-        "type": "Venenoso",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Arremessa lodo púrpura cáustico que intoxica o rival."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
-  },
-  {
-    "id": "128",
-    "number": 128,
-    "name": "Psychomant",
-    "types": [
-      "Psíquico",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 88,
-      "atk": 104,
-      "def": 80,
-      "spAtk": 61,
-      "spDef": 53,
-      "spd": 84
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Psíquico/Aço.",
-    "lore": {
-      "title": "Engrenagem Mental",
-      "description": "Psychomant é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Psíquico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/128.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Mental",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Projeta ondas de força psíquica focalizadas na mente adversária."
-      },
-      {
-        "name": "Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Manipula o oponente com telecinese violenta e arremesso sísmico."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "129",
-    "number": 129,
-    "name": "Dreadnought",
-    "types": [
-      "Aço",
-      "Fogo"
-    ],
-    "stats": {
-      "hp": 89,
-      "atk": 52,
-      "def": 85,
-      "spAtk": 68,
-      "spDef": 64,
-      "spd": 97
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Aço/Fogo.",
-    "lore": {
-      "title": "Couraçado Bélico",
-      "description": "Dreadnought é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Aço.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/129.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Garra de Metal",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 95,
-        "pp": 35,
-        "description": "Ataca com garras duras como tungstênio, podendo aumentar seu ataque."
-      },
-      {
-        "name": "Cabeçada Férrea",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe com crânio blindado de aço, desestabilizando o oponente."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
-  },
-  {
-    "id": "130",
-    "number": 130,
-    "name": "Overgrowth",
-    "types": [
-      "Planta",
-      "Dragão"
-    ],
-    "stats": {
-      "hp": 90,
-      "atk": 55,
-      "def": 90,
-      "spAtk": 75,
-      "spDef": 75,
-      "spd": 50
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Dragão.",
-    "lore": {
-      "title": "Titã das Florestas",
-      "description": "Overgrowth é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/130.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
-    ]
-  },
-  {
-    "id": "131",
-    "number": 131,
-    "name": "Pyromancer",
-    "types": [
-      "Fogo",
-      "Fantasma"
-    ],
-    "stats": {
-      "hp": 91,
-      "atk": 58,
-      "def": 95,
-      "spAtk": 82,
-      "spDef": 86,
-      "spd": 63
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fogo/Fantasma.",
-    "lore": {
-      "title": "Sábio do Braseiro",
-      "description": "Pyromancer é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fogo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/131.png",
-    "habitats": [
-      "ilha-caldeira",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Garra Sombria",
-        "type": "Fantasma",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arranca a energia vital do adversário com garras espectrais."
-      },
-      {
-        "name": "Fogo Fátuo",
-        "type": "Fantasma",
-        "category": "Suporte",
-        "accuracy": 85,
-        "pp": 15,
-        "description": "Lança chamas azuladas sobrenaturais que queimam o alvo."
-      }
-    ]
-  },
-  {
-    "id": "132",
-    "number": 132,
-    "name": "Tsunami",
-    "types": [
-      "Água",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 92,
-      "atk": 61,
-      "def": 45,
-      "spAtk": 89,
-      "spDef": 47,
-      "spd": 76
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Água/Lutador.",
-    "lore": {
-      "title": "Maré Demolidora",
-      "description": "Tsunami é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Água.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/132.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "133",
-    "number": 133,
-    "name": "Dynashock",
-    "types": [
-      "Elétrico",
-      "Lutador"
-    ],
-    "stats": {
-      "hp": 93,
-      "atk": 64,
-      "def": 50,
-      "spAtk": 96,
-      "spDef": 58,
-      "spd": 89
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Elétrico/Lutador.",
-    "lore": {
-      "title": "Dínamo Marcial",
-      "description": "Dynashock é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Elétrico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/133.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Choque do Trovão",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Descarrega eletricidade estática que pode paralisar o adversário."
-      },
-      {
-        "name": "Raio Relâmpago",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Um relâmpago de alta voltagem atinge diretamente o oponente."
-      },
-      {
-        "name": "Voadora Veloz",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 85,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Chute voador com impulso extremo e precisão olímpica."
-      },
-      {
-        "name": "Esfera de Aura",
-        "type": "Lutador",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Condensa a aura interior em uma esfera que nunca erra o alvo."
-      }
-    ]
-  },
-  {
-    "id": "134",
-    "number": 134,
-    "name": "Earthshaker",
-    "types": [
-      "Terra",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 94,
-      "atk": 67,
-      "def": 55,
-      "spAtk": 48,
-      "spDef": 69,
-      "spd": 42
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Terra/Aço.",
-    "lore": {
-      "title": "Quebra-Montanhas",
-      "description": "Earthshaker é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Terra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/134.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Tiro de Lama",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Dispara lama espessa que reduz a mobilidade do rival."
-      },
-      {
-        "name": "Terremoto",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Provoca uma fratura sísmica devastadora que abala todo o terreno."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "135",
-    "number": 135,
-    "name": "Granitoid",
-    "types": [
-      "Pedra",
-      "Gelo"
-    ],
-    "stats": {
-      "hp": 50,
-      "atk": 70,
-      "def": 60,
-      "spAtk": 55,
-      "spDef": 80,
-      "spd": 55
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Pedra/Gelo.",
-    "lore": {
-      "title": "Pico Congelado",
-      "description": "Granitoid é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Pedra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/135.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Lança-Rochas",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Arremessa fragmentos afiados de rocha contra o alvo."
-      },
-      {
-        "name": "Deslizamento de Pedras",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Faz rochedos caírem sobre o oponente, podendo fazê-lo hesitar."
-      },
-      {
-        "name": "Nevasca Ártica",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 5,
-        "description": "Uma tempestade de neve implacável que castiga todo o cenário."
-      },
-      {
-        "name": "Soco Gélido",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Impacto carregado com a frieza das geleiras ancestrais."
-      }
-    ]
-  },
-  {
-    "id": "136",
-    "number": 136,
-    "name": "Falconblade",
-    "types": [
-      "Voador",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 51,
-      "atk": 73,
-      "def": 65,
-      "spAtk": 62,
-      "spDef": 91,
-      "spd": 68
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Voador/Aço.",
-    "lore": {
-      "title": "Lâmina do Ar",
-      "description": "Falconblade é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Voador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/136.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Ataque de Asa",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35,
-        "description": "Golpeia o rival com asas robustas abertas."
-      },
-      {
-        "name": "Talho Aéreo",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Lâminas de ar comprimido que podem atordoar o rival."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "137",
-    "number": 137,
-    "name": "Hivemaster",
-    "types": [
-      "Inseto",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 52,
-      "atk": 76,
-      "def": 70,
-      "spAtk": 69,
-      "spDef": 52,
-      "spd": 81
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Inseto/Terra.",
-    "lore": {
-      "title": "Soberano da Colmeia",
-      "description": "Hivemaster é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Inseto.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/137.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "138",
-    "number": 138,
-    "name": "Aurorafae",
-    "types": [
-      "Fada",
-      "Gelo"
-    ],
-    "stats": {
-      "hp": 53,
-      "atk": 79,
-      "def": 75,
-      "spAtk": 76,
-      "spDef": 63,
-      "spd": 94
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fada/Gelo.",
-    "lore": {
-      "title": "Luz das Auroras",
-      "description": "Aurorafae é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fada.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/138.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Vento de Fadas",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Sopra uma brisa mágica repleta de faíscas cintilantes."
-      },
-      {
-        "name": "Clarão Mágico",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Irradia um clarão potente e deslumbrante de energia feérica."
-      },
-      {
-        "name": "Nevasca Ártica",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 5,
-        "description": "Uma tempestade de neve implacável que castiga todo o cenário."
-      },
-      {
-        "name": "Soco Gélido",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Impacto carregado com a frieza das geleiras ancestrais."
-      }
-    ]
-  },
-  {
-    "id": "139",
-    "number": 139,
-    "name": "Eclipse",
-    "types": [
-      "Noturno",
-      "Fogo"
-    ],
-    "stats": {
-      "hp": 54,
-      "atk": 82,
-      "def": 80,
-      "spAtk": 83,
-      "spDef": 74,
-      "spd": 47
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Noturno/Fogo.",
-    "lore": {
-      "title": "Sol Escurecido",
-      "description": "Eclipse é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Noturno.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/139.png",
-    "habitats": [
-      "vilarejo-das-almas",
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Mordida Sombria",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Presas imbuídas de trevas que podem intimidar o oponente."
-      },
-      {
-        "name": "Pulso Sombrio",
-        "type": "Noturno",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Libera uma onda de pensamentos terríveis e energia obscura."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
-  },
-  {
-    "id": "140",
-    "number": 140,
-    "name": "Dragonlord",
-    "types": [
-      "Dragão",
-      "Psíquico"
-    ],
-    "stats": {
-      "hp": 55,
-      "atk": 85,
-      "def": 85,
-      "spAtk": 90,
-      "spDef": 85,
-      "spd": 60
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Psíquico.",
-    "lore": {
-      "title": "Imperador Dracônico",
-      "description": "Dragonlord é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/140.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
-      },
-      {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
-  },
-  {
-    "id": "141",
-    "number": 141,
-    "name": "Gladius",
-    "types": [
-      "Lutador",
-      "Fantasma"
-    ],
-    "stats": {
-      "hp": 56,
-      "atk": 88,
-      "def": 90,
-      "spAtk": 97,
-      "spDef": 46,
-      "spd": 73
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Lutador/Fantasma.",
-    "lore": {
-      "title": "Espadachim Fantasma",
-      "description": "Gladius é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Lutador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/141.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Golpe de Karatê",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Desfere um corte marcial rápido com a lâmina da mão."
-      },
-      {
-        "name": "Soco Focado",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 150,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Concentra todo o foco mental para um impacto devastador."
-      },
-      {
-        "name": "Garra Sombria",
-        "type": "Fantasma",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arranca a energia vital do adversário com garras espectrais."
-      },
-      {
-        "name": "Fogo Fátuo",
-        "type": "Fantasma",
-        "category": "Suporte",
-        "accuracy": 85,
-        "pp": 15,
-        "description": "Lança chamas azuladas sobrenaturais que queimam o alvo."
-      }
-    ]
-  },
-  {
-    "id": "142",
-    "number": 142,
-    "name": "Soulreaper",
-    "types": [
-      "Fantasma",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 57,
-      "atk": 91,
-      "def": 95,
-      "spAtk": 49,
-      "spDef": 57,
-      "spd": 86
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fantasma/Aço.",
-    "lore": {
-      "title": "Ceifador de Almas",
-      "description": "Soulreaper é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fantasma.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/142.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Espectral",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Dispara uma emanação de almas e espectros antigos de Joia."
-      },
-      {
-        "name": "Bola Sombria",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arremessa uma massa de matéria ectoplasmática no adversário."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "143",
-    "number": 143,
-    "name": "Absolutezero",
-    "types": [
-      "Gelo",
-      "Dragão"
-    ],
-    "stats": {
-      "hp": 58,
-      "atk": 94,
-      "def": 45,
-      "spAtk": 56,
-      "spDef": 68,
-      "spd": 99
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Gelo/Dragão.",
-    "lore": {
-      "title": "Dragão das Geleiras",
-      "description": "Absolutezero é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Gelo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/143.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
-      },
-      {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
-    ]
-  },
-  {
-    "id": "144",
-    "number": 144,
-    "name": "Toxicor",
-    "types": [
-      "Venenoso",
-      "Dragão"
-    ],
-    "stats": {
-      "hp": 59,
-      "atk": 97,
-      "def": 50,
-      "spAtk": 63,
-      "spDef": 79,
-      "spd": 52
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Venenoso/Dragão.",
-    "lore": {
-      "title": "Víbora Quimérica",
-      "description": "Toxicor é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Venenoso.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/144.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Ferrão Tóxico",
-        "type": "Venenoso",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Espeta o alvo injetando toxinas paralisantes imediatas."
-      },
-      {
-        "name": "Bomba de Lodo",
-        "type": "Venenoso",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Arremessa lodo púrpura cáustico que intoxica o rival."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
-    ]
-  },
-  {
-    "id": "145",
-    "number": 145,
-    "name": "Chronomind",
-    "types": [
-      "Psíquico",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 60,
-      "atk": 100,
-      "def": 55,
-      "spAtk": 70,
-      "spDef": 90,
-      "spd": 65
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Psíquico/Terra.",
-    "lore": {
-      "title": "Ampulheta Arcana",
-      "description": "Chronomind é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Psíquico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/145.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Mental",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Projeta ondas de força psíquica focalizadas na mente adversária."
-      },
-      {
-        "name": "Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Manipula o oponente com telecinese violenta e arremesso sísmico."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "146",
-    "number": 146,
-    "name": "Bastion",
-    "types": [
-      "Aço",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 61,
-      "atk": 103,
-      "def": 60,
-      "spAtk": 77,
-      "spDef": 51,
-      "spd": 78
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Aço/Fada.",
-    "lore": {
-      "title": "Fortaleza Encantada",
-      "description": "Bastion é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Aço.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/146.png",
-    "habitats": [
-      "cidade-fazenda"
-    ],
-    "moves": [
-      {
-        "name": "Garra de Metal",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 95,
-        "pp": 35,
-        "description": "Ataca com garras duras como tungstênio, podendo aumentar seu ataque."
-      },
-      {
-        "name": "Cabeçada Férrea",
-        "type": "Aço",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Investe com crânio blindado de aço, desestabilizando o oponente."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
-  },
-  {
-    "id": "147",
-    "number": 147,
-    "name": "Worldtree",
-    "types": [
-      "Planta",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 62,
-      "atk": 51,
-      "def": 65,
-      "spAtk": 84,
-      "spDef": 62,
-      "spd": 91
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Planta/Terra.",
-    "lore": {
-      "title": "Árvore do Mundo",
-      "description": "Worldtree é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Planta.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/147.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Chicote de Vinha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 45,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Chicoteia o oponente rapidamente com cipós flexíveis."
-      },
-      {
-        "name": "Folha Navalha",
-        "type": "Planta",
-        "category": "Físico",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 25,
-        "description": "Dispara folhas afiadas com grande chance de acerto crítico."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "148",
-    "number": 148,
-    "name": "Supernova",
-    "types": [
-      "Fogo",
-      "Elétrico"
-    ],
-    "stats": {
-      "hp": 63,
-      "atk": 54,
-      "def": 70,
-      "spAtk": 91,
-      "spDef": 73,
-      "spd": 44
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fogo/Elétrico.",
-    "lore": {
-      "title": "Estrela Incandescente",
-      "description": "Supernova é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fogo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/148.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Brasa Veloz",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara fagulhas incandescentes que podem queimar o oponente."
-      },
-      {
-        "name": "Lança-Chamas",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Uma torrente intensa de fogo ardente contra o alvo."
-      },
-      {
-        "name": "Trovoada Ancestral",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10,
-        "description": "Descarga celestial estrondosa que cai dos céus."
-      },
-      {
-        "name": "Faísca Veloz",
-        "type": "Elétrico",
-        "category": "Físico",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Investida eletrizada em altíssima velocidade."
-      }
-    ]
-  },
-  {
-    "id": "149",
-    "number": 149,
-    "name": "Oceanus",
-    "types": [
-      "Água",
-      "Terra"
-    ],
-    "stats": {
-      "hp": 64,
-      "atk": 57,
-      "def": 75,
-      "spAtk": 98,
-      "spDef": 84,
-      "spd": 57
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Água/Terra.",
-    "lore": {
-      "title": "Senhor dos Mares",
-      "description": "Oceanus é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Água.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/149.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Pistola d'Água",
-        "type": "Água",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Dispara um jato pressurizado e cristalino."
-      },
-      {
-        "name": "Hidrobomba",
-        "type": "Água",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Um canhão torrencial de água sob extrema pressão."
-      },
-      {
-        "name": "Força da Terra",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "O solo abaixo do inimigo erupciona com poder elemental."
-      },
-      {
-        "name": "Escavação",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Cava sob a terra no primeiro turno e ataca de surpresa no segundo."
-      }
-    ]
-  },
-  {
-    "id": "150",
-    "number": 150,
-    "name": "Raiden",
-    "types": [
-      "Elétrico",
-      "Fantasma"
-    ],
-    "stats": {
-      "hp": 65,
-      "atk": 60,
-      "def": 80,
-      "spAtk": 50,
-      "spDef": 45,
-      "spd": 70
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Elétrico/Fantasma.",
-    "lore": {
-      "title": "Relâmpago Fantasma",
-      "description": "Raiden é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Elétrico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/150.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Choque do Trovão",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Descarrega eletricidade estática que pode paralisar o adversário."
-      },
-      {
-        "name": "Raio Relâmpago",
-        "type": "Elétrico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Um relâmpago de alta voltagem atinge diretamente o oponente."
-      },
-      {
-        "name": "Garra Sombria",
-        "type": "Fantasma",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arranca a energia vital do adversário com garras espectrais."
-      },
-      {
-        "name": "Fogo Fátuo",
-        "type": "Fantasma",
-        "category": "Suporte",
-        "accuracy": 85,
-        "pp": 15,
-        "description": "Lança chamas azuladas sobrenaturais que queimam o alvo."
-      }
-    ]
-  },
-  {
-    "id": "151",
-    "number": 151,
-    "name": "Pangaea",
-    "types": [
-      "Terra",
-      "Pedra"
-    ],
-    "stats": {
-      "hp": 66,
-      "atk": 63,
-      "def": 85,
-      "spAtk": 57,
-      "spDef": 56,
-      "spd": 83
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Terra/Pedra.",
-    "lore": {
-      "title": "Continente Primordial",
-      "description": "Pangaea é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Terra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/151.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Tiro de Lama",
-        "type": "Terra",
-        "category": "Especial",
-        "power": 55,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Dispara lama espessa que reduz a mobilidade do rival."
-      },
-      {
-        "name": "Terremoto",
-        "type": "Terra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Provoca uma fratura sísmica devastadora que abala todo o terreno."
-      },
-      {
-        "name": "Borda de Pedra",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5,
-        "description": "Espeta o rival com estacas pontiagudas de granito."
-      },
-      {
-        "name": "Gema do Poder",
-        "type": "Pedra",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Dispara feixes de luz mística refletidos por gemas de Joia."
-      }
-    ]
-  },
-  {
-    "id": "152",
-    "number": 152,
-    "name": "Meteora",
-    "types": [
-      "Pedra",
-      "Fogo"
-    ],
-    "stats": {
-      "hp": 67,
-      "atk": 66,
-      "def": 90,
-      "spAtk": 64,
-      "spDef": 67,
-      "spd": 96
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Pedra/Fogo.",
-    "lore": {
-      "title": "Asteroide em Queda",
-      "description": "Meteora é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Pedra.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/152.png",
-    "habitats": [
-      "ilha-caldeira"
-    ],
-    "moves": [
-      {
-        "name": "Lança-Rochas",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 90,
-        "pp": 15,
-        "description": "Arremessa fragmentos afiados de rocha contra o alvo."
-      },
-      {
-        "name": "Deslizamento de Pedras",
-        "type": "Pedra",
-        "category": "Físico",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10,
-        "description": "Faz rochedos caírem sobre o oponente, podendo fazê-lo hesitar."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
-  },
-  {
-    "id": "153",
-    "number": 153,
-    "name": "Stratos",
-    "types": [
-      "Voador",
-      "Dragão"
-    ],
-    "stats": {
-      "hp": 68,
-      "atk": 69,
-      "def": 95,
-      "spAtk": 71,
-      "spDef": 78,
-      "spd": 49
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Voador/Dragão.",
-    "lore": {
-      "title": "Guardião da Estratosfera",
-      "description": "Stratos é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Voador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/153.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Ataque de Asa",
-        "type": "Voador",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35,
-        "description": "Golpeia o rival com asas robustas abertas."
-      },
-      {
-        "name": "Talho Aéreo",
-        "type": "Voador",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15,
-        "description": "Lâminas de ar comprimido que podem atordoar o rival."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
-    ]
-  },
-  {
-    "id": "154",
-    "number": 154,
-    "name": "Chrysalis-Rei",
-    "types": [
-      "Inseto",
-      "Dragão"
-    ],
-    "stats": {
-      "hp": 69,
-      "atk": 72,
-      "def": 45,
-      "spAtk": 78,
-      "spDef": 89,
-      "spd": 62
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Inseto/Dragão.",
-    "lore": {
-      "title": "Rei dos Hexápodes",
-      "description": "Chrysalis-Rei é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Inseto.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/154.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Fio de Seda",
-        "type": "Inseto",
-        "category": "Suporte",
-        "accuracy": 95,
-        "pp": 40,
-        "description": "Lança teia viscosa que reduz bastante a velocidade inimiga."
-      },
-      {
-        "name": "Tesoura X",
-        "type": "Inseto",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Cruza garras e foices afiadas cortando em padrão cruzado."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
-    ]
-  },
-  {
-    "id": "155",
-    "number": 155,
-    "name": "Celestia",
-    "types": [
-      "Fada",
-      "Dragão"
-    ],
-    "stats": {
-      "hp": 70,
-      "atk": 75,
-      "def": 50,
-      "spAtk": 85,
-      "spDef": 50,
-      "spd": 75
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fada/Dragão.",
-    "lore": {
-      "title": "Guardiã Celestial",
-      "description": "Celestia é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fada.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/155.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Vento de Fadas",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Sopra uma brisa mágica repleta de faíscas cintilantes."
-      },
-      {
-        "name": "Clarão Mágico",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Irradia um clarão potente e deslumbrante de energia feérica."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
-    ]
-  },
-  {
-    "id": "156",
-    "number": 156,
-    "name": "Voidwalker",
-    "types": [
-      "Noturno",
-      "Psíquico"
-    ],
-    "stats": {
-      "hp": 71,
-      "atk": 78,
-      "def": 55,
-      "spAtk": 92,
-      "spDef": 61,
-      "spd": 88
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Noturno/Psíquico.",
-    "lore": {
-      "title": "Caminhante do Vazio",
-      "description": "Voidwalker é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Noturno.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/156.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Mordida Sombria",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Presas imbuídas de trevas que podem intimidar o oponente."
-      },
-      {
-        "name": "Pulso Sombrio",
-        "type": "Noturno",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Libera uma onda de pensamentos terríveis e energia obscura."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
-  },
-  {
-    "id": "158",
-    "number": 158,
-    "name": "Bahamut",
-    "types": [
-      "Dragão",
-      "Fogo"
-    ],
-    "stats": {
-      "hp": 73,
-      "atk": 84,
-      "def": 65,
-      "spAtk": 51,
-      "spDef": 83,
-      "spd": 54
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Fogo.",
-    "lore": {
-      "title": "Rei dos Dragões Antigos",
-      "description": "Bahamut é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/158.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
-      },
-      {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Roda de Fogo",
-        "type": "Fogo",
-        "category": "Físico",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "O usuário se envolve em chamas e investe em rotação."
-      },
-      {
-        "name": "Explosão de Fogo",
-        "type": "Fogo",
-        "category": "Especial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5,
-        "description": "Uma explosão colossal em formato de kanji incandescente."
-      }
-    ]
-  },
-  {
-    "id": "159",
-    "number": 159,
-    "name": "Warlord",
-    "types": [
-      "Lutador",
-      "Dragão"
-    ],
-    "stats": {
-      "hp": 74,
-      "atk": 87,
-      "def": 70,
-      "spAtk": 58,
-      "spDef": 94,
-      "spd": 67
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Lutador/Dragão.",
-    "lore": {
-      "title": "General Supremo de Joia",
-      "description": "Warlord é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Lutador.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/159.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Golpe de Karatê",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Desfere um corte marcial rápido com a lâmina da mão."
-      },
-      {
-        "name": "Soco Focado",
-        "type": "Lutador",
-        "category": "Físico",
-        "power": 150,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Concentra todo o foco mental para um impacto devastador."
-      },
-      {
-        "name": "Pulso do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Abre a boca e dispara uma esfera colossal de choque de choque primordial."
-      },
-      {
-        "name": "Meteoro Dracônico",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5,
-        "description": "Invoca cometas incandescentes do espaço sobre o campo de combate."
-      }
-    ]
-  },
-  {
-    "id": "160",
-    "number": 160,
-    "name": "Necromancer",
-    "types": [
-      "Fantasma",
-      "Psíquico"
-    ],
-    "stats": {
-      "hp": 75,
-      "atk": 90,
-      "def": 75,
-      "spAtk": 65,
-      "spDef": 55,
-      "spd": 80
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Fantasma/Psíquico.",
-    "lore": {
-      "title": "Conjurador dos Eons",
-      "description": "Necromancer é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Fantasma.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/160.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Espectral",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Dispara uma emanação de almas e espectros antigos de Joia."
-      },
-      {
-        "name": "Bola Sombria",
-        "type": "Fantasma",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Arremessa uma massa de matéria ectoplasmática no adversário."
-      },
-      {
-        "name": "Choque Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Materializa ondas psíquicas que causam dano físico à vítima."
-      },
-      {
-        "name": "Barreira de Luz",
-        "type": "Psíquico",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Ergue um escudo prismático que amortece ataques especiais por turnos."
-      }
-    ]
-  },
-  {
-    "id": "161",
-    "number": 161,
-    "name": "Permafrost",
-    "types": [
-      "Gelo",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 76,
-      "atk": 93,
-      "def": 80,
-      "spAtk": 72,
-      "spDef": 66,
-      "spd": 93
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Gelo/Aço.",
-    "lore": {
-      "title": "Glaciar Eterno",
-      "description": "Permafrost é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Gelo.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/161.png",
-    "habitats": [
-      "costa-congelada"
-    ],
-    "moves": [
-      {
-        "name": "Caco de Gelo",
-        "type": "Gelo",
-        "category": "Físico",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30,
-        "description": "Lança fragmentos afiados de gelo com prioridade máxima."
-      },
-      {
-        "name": "Raio Congelante",
-        "type": "Gelo",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Um feixe térmico sub-zero capaz de congelar o oponente."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "162",
-    "number": 162,
-    "name": "Pestilence",
-    "types": [
-      "Venenoso",
-      "Noturno"
-    ],
-    "stats": {
-      "hp": 77,
-      "atk": 96,
-      "def": 85,
-      "spAtk": 79,
-      "spDef": 77,
-      "spd": 46
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Venenoso/Noturno.",
-    "lore": {
-      "title": "Sombra Tóxica",
-      "description": "Pestilence é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Venenoso.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/162.png",
-    "habitats": [
-      "floresta-sombria"
-    ],
-    "moves": [
-      {
-        "name": "Ferrão Tóxico",
-        "type": "Venenoso",
-        "category": "Físico",
-        "power": 50,
-        "accuracy": 100,
-        "pp": 25,
-        "description": "Espeta o alvo injetando toxinas paralisantes imediatas."
-      },
-      {
-        "name": "Bomba de Lodo",
-        "type": "Venenoso",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Arremessa lodo púrpura cáustico que intoxica o rival."
-      },
-      {
-        "name": "Garra Noturna",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Desfere um arranhão sorrateiro de grande chance crítica."
-      },
-      {
-        "name": "Emboscada Fatal",
-        "type": "Noturno",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Ataca pelas costas se o rival estiver preparando um movimento."
-      }
-    ]
-  },
-  {
-    "id": "163",
-    "number": 163,
-    "name": "Genesis",
-    "types": [
-      "Psíquico",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 78,
-      "atk": 99,
-      "def": 90,
-      "spAtk": 86,
-      "spDef": 88,
-      "spd": 59
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Psíquico/Fada.",
-    "lore": {
-      "title": "Origem da Harmonia",
-      "description": "Genesis é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Psíquico.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/163.png",
-    "habitats": [
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Raio Mental",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Projeta ondas de força psíquica focalizadas na mente adversária."
-      },
-      {
-        "name": "Psíquico",
-        "type": "Psíquico",
-        "category": "Especial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Manipula o oponente com telecinese violenta e arremesso sísmico."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
-    ]
-  },
-  {
-    "id": "164",
-    "number": 164,
-    "name": "Aethelgard",
-    "types": [
-      "Dragão",
-      "Aço"
-    ],
-    "stats": {
-      "hp": 79,
-      "atk": 102,
-      "def": 95,
-      "spAtk": 93,
-      "spDef": 49,
-      "spd": 72
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Aço.",
-    "lore": {
-      "title": "Guardião Supremo de Joia",
-      "description": "Aethelgard é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/164.png",
-    "habitats": [
-      "vale-dos-dragoes"
-    ],
-    "moves": [
-      {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
-      },
-      {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Canhão de Luz",
-        "type": "Aço",
-        "category": "Especial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10,
-        "description": "Reúne toda a reflexão metálica de seu corpo em um raio brilhante."
-      },
-      {
-        "name": "Defesa Férrea",
-        "type": "Aço",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Enrijece o corpo em placas duras de aço, dobrando a defesa física."
-      }
-    ]
-  },
-  {
-    "id": "164OF",
-    "number": 164,
-    "name": "Aethelgard (Forma Origem)",
-    "types": [
-      "Dragão",
-      "Fada"
-    ],
-    "stats": {
-      "hp": 79,
-      "atk": 102,
-      "def": 95,
-      "spAtk": 93,
-      "spDef": 49,
-      "spd": 72
-    },
-    "firstAppearance": "Catalogado nas expedições históricas através dos recantos da Região de Joia. Apresenta comportamento afim com o elemento Dragão/Fada.",
-    "lore": {
-      "title": "A Essência Primordial de Joia",
-      "description": "Aethelgard (Forma Origem) é conhecido por dominar as energias naturais de seu habitat. Treinadores experientes admiram sua compostura em combate e lealdade incontestável.",
-      "curiosities": [
-        "Reage intensamente a cristais e pedras com ressonância de Dragão.",
-        "Seus sentidos aguçados permitem pressentir tempestades elementais antes de acontecerem.",
-        "Costuma descansar em locais seguros compartilhando calor com companheiros de espécie."
-      ]
-    },
-    "artwork": "./artworks/164OF.png",
-    "habitats": [
-      "vale-dos-dragoes",
-      "vilarejo-das-almas"
-    ],
-    "moves": [
-      {
-        "name": "Fôlego do Dragão",
-        "type": "Dragão",
-        "category": "Especial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20,
-        "description": "Expele um bafo místico ardente que pode paralisar o oponente."
-      },
-      {
-        "name": "Garra de Dragão",
-        "type": "Dragão",
-        "category": "Físico",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Rasga o adversário com garras afiadas como diamantes dracônicos."
-      },
-      {
-        "name": "Luz Lunar",
-        "type": "Fada",
-        "category": "Suporte",
-        "accuracy": 100,
-        "pp": 5,
-        "description": "Canaliza o luar da noite para regenerar metade dos pontos de vida."
-      },
-      {
-        "name": "Explosão Lunar",
-        "type": "Fada",
-        "category": "Especial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 15,
-        "description": "Pede bênção à lua para concentrar poder feérico destruidor."
-      }
     ]
   }
 ];

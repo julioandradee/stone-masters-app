@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Monster } from '../../types';
+import { Monster, MonsterVariant } from '../../types';
 import { ELEMENT_CONFIGS } from '../../data/types';
+import { MONSTERS_DATA } from '../../data/monsters';
 import { StatBar } from './StatBar';
 import { TypeBadge } from './TypeBadge';
 import { getMonsterMoves } from '../../data/moves';
@@ -21,25 +22,97 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
   onNavigateLocation,
 }) => {
   const [activeTab, setActiveTab] = useState<'status' | 'golpes' | 'lore' | 'habitat' | 'evolution'>('status');
+  const [selectedMonsterId, setSelectedMonsterId] = useState<string | null>(null);
+  const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
   const { isInTeam, addToTeam, removeFromTeam, team } = useGame();
   const bodyRef = useRef<HTMLDivElement>(null);
 
-  // Reseta o scroll para o topo sempre que a aba ativa mudar
+  // Sincroniza o monstro selecionado ao abrir ou alterar a prop monster
+  useEffect(() => {
+    if (monster) {
+      setSelectedMonsterId(monster.id);
+      setSelectedVariantId(null);
+    }
+  }, [monster?.id]);
+
+  // Reseta o scroll para o topo sempre que a aba ativa mudar ou o monstro mudar
   useEffect(() => {
     if (bodyRef.current) {
       bodyRef.current.scrollTop = 0;
     }
-  }, [activeTab, monster?.id]);
+  }, [activeTab, selectedMonsterId, selectedVariantId]);
 
   if (!monster) return null;
 
-  const inTeam = isInTeam(monster.id);
-  const teamMember = team.find((m) => m.monsterId === monster.id);
-  const moves = monster.moves || getMonsterMoves(monster.id);
+  // Resolve monstro ativo (podendo ser a contraparte M/F se o usuário alternar)
+  const activeMonster = MONSTERS_DATA.find((m) => m.id === (selectedMonsterId || monster.id)) || monster;
+
+  // Se houver variantes (ex: #028 Kittyn Macho/Fêmea ou #036 Jatto Água Doce/Salgada)
+  const activeVariant: MonsterVariant | undefined = activeMonster.variants?.find(
+    (v) => v.id === selectedVariantId
+  ) || activeMonster.variants?.[0];
+
+  const currentArtwork = activeVariant?.artwork || activeMonster.artwork;
+  const currentSubtitle = activeVariant?.subtitle || activeMonster.subtitle;
+  const currentStats = activeVariant?.stats || activeMonster.stats;
+  const currentAbilities = activeVariant?.abilities || activeMonster.abilities || [];
+  const currentTypes = activeVariant?.types || activeMonster.types;
+  const currentDescription = activeVariant?.description || activeMonster.lore.description;
+
+  const inTeam = isInTeam(activeMonster.id);
+  const teamMember = team.find((m) => m.monsterId === activeMonster.id);
+  const moves = activeMonster.moves || getMonsterMoves(activeMonster.id);
+
+  // Contraparte direta de gênero (ex: 001 Fangh M <-> 004 Fangh F; 024 Arachy M <-> 026 Arachy F)
+  const counterpart = activeMonster.counterpartId
+    ? MONSTERS_DATA.find((m) => m.id === activeMonster.counterpartId)
+    : null;
+
+  // Verifica se há versões Masculino / Feminino para alternar
+  // 1) Pela lista de variantes com sexo M e F (ex: 028 Kittyn)
+  const hasGenderVariants = Boolean(
+    activeMonster.variants &&
+    activeMonster.variants.some((v) => v.gender === 'M') &&
+    activeMonster.variants.some((v) => v.gender === 'F')
+  );
+
+  // 2) Pela contraparte direta entre números diferentes (ex: 001 M <-> 004 F)
+  const hasGenderCounterpart = Boolean(
+    counterpart &&
+    (activeMonster.gender === 'M' || activeMonster.gender === 'F') &&
+    (counterpart.gender === 'M' || counterpart.gender === 'F')
+  );
+
+  const showGenderToggle = hasGenderVariants || hasGenderCounterpart;
+
+  // Gênero atualmente selecionado
+  const currentGender = hasGenderVariants
+    ? (activeVariant?.gender || 'M')
+    : (activeMonster.gender || 'M');
+
+  // Variantes de forma sem distinção de gênero (ex: 036 Jatto Água Doce / Água Salgada)
+  const showFormVariants = Boolean(
+    activeMonster.variants &&
+    activeMonster.variants.length > 1 &&
+    !hasGenderVariants
+  );
+
+  // Handler para alternar gênero
+  const handleGenderSelect = (targetGender: 'M' | 'F') => {
+    if (hasGenderVariants) {
+      const targetVar = activeMonster.variants?.find((v) => v.gender === targetGender);
+      if (targetVar) setSelectedVariantId(targetVar.id);
+    } else if (hasGenderCounterpart && counterpart) {
+      if (activeMonster.gender !== targetGender && counterpart.gender === targetGender) {
+        setSelectedMonsterId(counterpart.id);
+        setSelectedVariantId(null);
+      }
+    }
+  };
 
   // Find locations where this monster can be caught
   const habitatsList = LOCATIONS_DATA.filter((loc) =>
-    loc.catchableMonsters.some((cm) => cm.monsterId === monster.id)
+    loc.catchableMonsters.some((cm) => cm.monsterId === activeMonster.id)
   );
 
   return (
@@ -50,13 +123,22 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
       className="h-[90vh] sm:h-[88vh] max-h-[740px]"
       bodyRef={bodyRef}
       title={
-        <div className="flex items-center gap-2">
-          <h3 className="font-title font-black text-sm sm:text-base uppercase text-white tracking-wider truncate">
-            {monster.name}
-          </h3>
-          <span className="text-xs font-mono font-black text-sky-300 bg-sky-950/80 px-2 py-0.5 rounded border border-sky-700/60">
-            #{monster.id}
-          </span>
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <h3 className="font-title font-black text-sm sm:text-base uppercase text-white tracking-wider truncate">
+                {activeMonster.name}
+              </h3>
+              <span className="text-xs font-mono font-black text-sky-300 bg-sky-950/80 px-2 py-0.5 rounded border border-sky-700/60 shrink-0">
+                #{activeMonster.id}
+              </span>
+            </div>
+            {currentSubtitle && (
+              <p className="text-[11px] text-slate-300 font-medium truncate mt-0.5">
+                {currentSubtitle}
+              </p>
+            )}
+          </div>
         </div>
       }
       topContent={
@@ -71,11 +153,104 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
             {/* Overlay Branco de 85% */}
             <div className="absolute inset-0 bg-white/85 pointer-events-none" />
 
+            {/* Modificadores de Gênero (♂ / ♀) ou Formas no canto superior esquerdo */}
+            <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5">
+              {showGenderToggle && (
+                <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-900/90 border border-slate-700/80 shadow-md backdrop-blur-sm">
+                  <button
+                    onClick={() => handleGenderSelect('M')}
+                    title="Versão Macho (♂)"
+                    className={`w-7 h-7 flex items-center justify-center rounded-lg transition-all ${
+                      currentGender === 'M'
+                        ? 'bg-sky-600 text-white shadow-md border border-sky-400'
+                        : 'text-slate-400 hover:text-sky-300 hover:bg-slate-800/80 border border-transparent'
+                    }`}
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="10" cy="14" r="5" />
+                      <path d="M19 5l-5.4 5.4" />
+                      <path d="M19 5h-5" />
+                      <path d="M19 5v5" />
+                    </svg>
+                  </button>
+                  <button
+                    onClick={() => handleGenderSelect('F')}
+                    title="Versão Fêmea (♀)"
+                    className={`w-7 h-7 flex items-center justify-center rounded-lg transition-all ${
+                      currentGender === 'F'
+                        ? 'bg-rose-600 text-white shadow-md border border-rose-400'
+                        : 'text-slate-400 hover:text-rose-300 hover:bg-slate-800/80 border border-transparent'
+                    }`}
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="9" r="5" />
+                      <path d="M12 14v7" />
+                      <path d="M9 18h6" />
+                    </svg>
+                  </button>
+                </div>
+              )}
+
+              {showFormVariants && activeMonster.variants && (
+                <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-900/90 border border-slate-700/80 shadow-md backdrop-blur-sm">
+                  {activeMonster.variants.map((v) => {
+                    const isVActive = (activeVariant?.id || activeMonster.variants![0].id) === v.id;
+                    return (
+                      <button
+                        key={v.id}
+                        onClick={() => setSelectedVariantId(v.id)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-title font-black uppercase tracking-wider transition-all ${
+                          isVActive
+                            ? 'bg-stone-sky text-stone-darkest shadow-md'
+                            : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
+                        }`}
+                      >
+                        {v.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {!showGenderToggle && !showFormVariants && activeMonster.gender && activeMonster.gender !== 'M/F' && (
+                <div
+                  className={`px-2 py-1 rounded-lg border text-xs font-title font-black flex items-center gap-1 shadow-sm backdrop-blur-sm ${
+                    activeMonster.gender === 'M'
+                      ? 'bg-sky-950/80 text-sky-300 border-sky-800/80'
+                      : 'bg-rose-950/80 text-rose-300 border-rose-800/80'
+                  }`}
+                  title={activeMonster.gender === 'M' ? 'Macho' : 'Fêmea'}
+                >
+                  {activeMonster.gender === 'M' ? (
+                    <>
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="10" cy="14" r="5" />
+                        <path d="M19 5l-5.4 5.4" />
+                        <path d="M19 5h-5" />
+                        <path d="M19 5v5" />
+                      </svg>
+                      <span className="text-[10px]">M</span>
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="9" r="5" />
+                        <path d="M12 14v7" />
+                        <path d="M9 18h6" />
+                      </svg>
+                      <span className="text-[10px]">F</span>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+
             {/* Big Artwork adaptativo para telas menores */}
             <div className="relative z-10 w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center">
               <img
-                src={monster.artwork}
-                alt={monster.name}
+                key={currentArtwork}
+                src={currentArtwork}
+                alt={activeMonster.name}
                 className="relative z-10 max-w-full max-h-full object-contain animate-in zoom-in-95 duration-300"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = 'none';
@@ -85,7 +260,7 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
 
             {/* Badges de Tipagem no Canto Superior Direito da Imagem */}
             <div className="absolute top-2.5 right-2.5 z-20 flex flex-col items-end gap-1.5 pointer-events-none">
-              {monster.types.map((type) => {
+              {currentTypes.map((type) => {
                 const typeConf = ELEMENT_CONFIGS[type];
                 if (!typeConf) return null;
                 return (
@@ -149,7 +324,7 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
             </button>
           ) : (
             <button
-              onClick={() => addToTeam(monster.id)}
+              onClick={() => addToTeam(activeMonster.id)}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-xl btn-action-primary text-xs"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
@@ -170,33 +345,36 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
                   Atributos de Combate
                 </span>
                 <span className="font-mono text-[10px] text-slate-400 font-bold">
-                  Total: {monster.stats.hp + monster.stats.atk + monster.stats.def + monster.stats.spAtk + monster.stats.spDef + monster.stats.spd}
+                  Total: {currentStats.hp + currentStats.atk + currentStats.def + currentStats.spAtk + currentStats.spDef + currentStats.spd}
                 </span>
               </div>
 
-              <StatBar label="HP" value={monster.stats.hp} maxValue={100} delay={0} />
-              <StatBar label="ATQ" value={monster.stats.atk} maxValue={100} delay={60} />
-              <StatBar label="DEF" value={monster.stats.def} maxValue={100} delay={120} />
-              <StatBar label="SP. ATK" value={monster.stats.spAtk} maxValue={100} delay={180} />
-              <StatBar label="SP. DEF" value={monster.stats.spDef} maxValue={100} delay={240} />
-              <StatBar label="SPD" value={monster.stats.spd} maxValue={100} delay={300} />
+              <StatBar label="HP" value={currentStats.hp} maxValue={120} delay={0} />
+              <StatBar label="ATQ" value={currentStats.atk} maxValue={125} delay={60} />
+              <StatBar label="DEF" value={currentStats.def} maxValue={120} delay={120} />
+              <StatBar label="SP. ATK" value={currentStats.spAtk} maxValue={125} delay={180} />
+              <StatBar label="SP. DEF" value={currentStats.spDef} maxValue={120} delay={240} />
+              <StatBar label="SPD" value={currentStats.spd} maxValue={135} delay={300} />
             </div>
 
-            {/* Primeira Aparência em Pergaminho Suave */}
-            <div className="p-4 rounded-2xl bg-neutral-50 border shadow-sm text-[#1D160E] relative overflow-hidden">
-              <div
-                className="absolute inset-0 bg-cover bg-center opacity-15 mix-blend-multiply pointer-events-none"
-                style={{ backgroundImage: "url('./bg-papel.jpg')" }}
-              />
-              <div className="relative z-10 space-y-1">
-                <span className="font-title font-black text-[11px] uppercase tracking-wider text-[#755A38] block">
-                  Primeira Aparição nos Registros
+            {/* Habilidades de Combate */}
+            {currentAbilities.length > 0 && (
+              <div className="p-3.5 rounded-2xl theme-card border border-stone-border space-y-2 shadow-sm">
+                <span className="font-title font-black text-xs uppercase tracking-wider text-neutral-300 block">
+                  Habilidades
                 </span>
-                <p className="text-xs text-[#2E2317] font-sans leading-relaxed">
-                  {monster.firstAppearance}
-                </p>
+                <div className="flex flex-wrap gap-2">
+                  {currentAbilities.map((ab, idx) => (
+                    <span
+                      key={idx}
+                      className="text-xs px-2.5 py-1 rounded-lg bg-sky-950/70 border border-sky-800/60 text-sky-200 font-bold font-title tracking-wide"
+                    >
+                      {ab}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
 
@@ -261,40 +439,42 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
                 className="absolute inset-0 bg-cover bg-center opacity-15 mix-blend-multiply pointer-events-none"
                 style={{ backgroundImage: "url('./bg-papel.jpg')" }}
               />
-              <div className="relative z-10 space-y-1">
+              <div className="relative z-10 space-y-1.5">
                 <span className="font-title font-black text-sm uppercase text-[#332616] tracking-wider block">
-                  {monster.lore.title}
+                  {currentSubtitle || activeMonster.lore.title}
                 </span>
-                <p className="text-xs text-[#2E2317] font-sans leading-relaxed">
-                  {monster.lore.description}
+                <p className="text-xs text-[#2E2317] font-sans leading-relaxed whitespace-pre-line">
+                  {currentDescription}
                 </p>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl theme-card space-y-2.5">
-              <span className="font-title font-black text-xs uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
-                Curiosidades & Comportamento
-              </span>
-              <ul className="space-y-2">
-                {monster.lore.curiosities.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-xs text-slate-300 leading-normal">
-                    <span className="text-sky-400 mt-0.5">✦</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {activeMonster.lore.curiosities && activeMonster.lore.curiosities.length > 0 && (
+              <div className="p-4 rounded-2xl theme-card space-y-2.5">
+                <span className="font-title font-black text-xs uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Curiosidades & Comportamento
+                </span>
+                <ul className="space-y-2">
+                  {activeMonster.lore.curiosities.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs text-slate-300 leading-normal">
+                      <span className="text-sky-400 mt-0.5">✦</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         )}
 
         {/* TAB: EVOLUÇÃO */}
         {activeTab === 'evolution' && (
           <div className="space-y-3 animate-content-fade">
-            {monster.evolution ? (
+            {activeMonster.evolution ? (
               <div className="p-5 rounded-2xl theme-card border-stone-borderLight text-center space-y-2">
                 <span className="font-title font-black text-xs uppercase tracking-wider text-sky-300">Linha Evolutiva</span>
-                <h4 className="font-title font-black text-lg text-white uppercase">{monster.evolution.nextFormName}</h4>
+                <h4 className="font-title font-black text-lg text-white uppercase">{activeMonster.evolution.nextFormName}</h4>
                 <p className="text-xs text-slate-300 font-sans">
                   Evolui durante suas jornadas e aventuras na Região de Joia.
                 </p>
@@ -317,7 +497,7 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
             </span>
             {habitatsList.length > 0 ? (
               habitatsList.map((loc) => {
-                const encounter = loc.catchableMonsters.find((c) => c.monsterId === monster.id);
+                const encounter = loc.catchableMonsters.find((c) => c.monsterId === activeMonster.id);
                 return (
                   <div
                     key={loc.id}

@@ -60,14 +60,19 @@ export const MonsterGridCard: React.FC<MonsterGridCardProps> = ({
         />
       </div>
 
-      {/* Identificação Limpa: Nome em UPPERCASE com peso pesado + Badges de Tipo */}
-      <div className="p-2 sm:p-2.5 bg-stone-darkest border-t border-stone-border flex flex-col items-center gap-1.5 text-center">
+      {/* Identificação Limpa: Nome em UPPERCASE com peso pesado + Subtítulo + Badges de Tipo */}
+      <div className="p-2 sm:p-2.5 bg-stone-darkest border-t border-stone-border flex flex-col items-center gap-1 text-center">
         <h4 className="font-title font-black text-xs sm:text-sm text-slate-100 uppercase tracking-wider truncate w-full group-hover:text-stone-sky transition-colors">
           {monster.name}
         </h4>
+        {monster.subtitle && (
+          <p className="text-[10px] text-slate-400 font-medium truncate w-full -mt-0.5">
+            {monster.subtitle}
+          </p>
+        )}
 
         {/* Badges de Tipo compactas */}
-        <div className="flex flex-wrap items-center justify-center gap-1 w-full">
+        <div className="flex flex-wrap items-center justify-center gap-1 w-full mt-0.5">
           {monster.types.map((type) => (
             <TypeBadge key={type} type={type} size="xs" />
           ))}

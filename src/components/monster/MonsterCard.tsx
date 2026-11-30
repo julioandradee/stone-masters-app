@@ -53,6 +53,11 @@ export const MonsterCard: React.FC<MonsterCardProps> = ({ monster, onSelect }) =
           <h4 className="font-title font-black text-sm text-slate-100 uppercase tracking-wider truncate group-hover:text-stone-sky transition-colors">
             {monster.name}
           </h4>
+          {monster.subtitle && (
+            <p className="text-[11px] text-slate-400 font-medium truncate leading-tight mt-0.5">
+              {monster.subtitle}
+            </p>
+          )}
 
           <div className="flex flex-wrap items-center gap-1 mt-1">
             {monster.types.map((type) => (

@@ -51,15 +51,32 @@ export interface MonsterLore {
   curiosities: string[];
 }
 
+export interface MonsterVariant {
+  id: string;               // Ex: "028-A", "028-B", "036-A", "036-B"
+  label: string;            // Ex: "Macho", "Fêmea", "Água Doce", "Água Salgada"
+  gender?: 'M' | 'F' | 'M/F';
+  subtitle?: string;        // Ex: "Gato do Mato", "Gato dos Vilarejos"
+  types?: [ElementType] | [ElementType, ElementType];
+  artwork: string;          // Ex: "./artworks/028-A.png"
+  stats?: MonsterStats;
+  abilities?: string[];
+  description?: string;
+}
+
 export interface Monster {
   id: string;               // Ex: "001"
   number: number;           // 1
   name: string;             // "Fangh"
+  subtitle?: string;        // "Filhote de Lobo"
+  gender?: 'M' | 'F' | 'M/F';
+  abilities?: string[];
+  counterpartId?: string;   // ID do monstro contraparte de sexo (ex: '004' para '001')
+  variants?: MonsterVariant[];
   types: [ElementType] | [ElementType, ElementType];
   stats: MonsterStats;
-  firstAppearance: string;
+  firstAppearance?: string;
   lore: MonsterLore;
-  artwork: string;          // "/artworks/001.png"
+  artwork: string;          // "./artworks/001.png"
   evolution?: MonsterEvolution;
   habitats: string[];       // ID das localidades: ["floresta-sombria", "cidade-fazenda"]
   moves?: MonsterMove[];    // Até 4 golpes de combate
