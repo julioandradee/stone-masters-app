@@ -1,0 +1,441 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-slate-900 font-game antialiased;
+    touch-action: manipulation;
+    background-color: #FAF6EE;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+      url('/bg-papel.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B132B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #24355A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B5382;
+}
+
+/* Parchment RPG Styling utilities com overlay leve e suave */
+.parchment-card {
+  background-color: #FAF6EE;
+  background-image: linear-gradient(rgba(253, 251, 247, 0.94), rgba(248, 243, 233, 0.95)), url('/bg-papel.jpg');
+  background-size: cover;
+  border: 1px solid rgba(140, 110, 74, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25), inset 0 0 15px rgba(117, 90, 56, 0.08);
+  color: #1D160E;
+}
+
+.parchment-card-dark {
+  background-color: #121C38;
+  background-image: linear-gradient(rgba(18, 28, 56, 0.96), rgba(11, 19, 43, 0.98)), url('/bg-papel.jpg');
+  background-size: cover;
+  border: 1.5px solid #24355A;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.parchment-scroll {
+  background-color: #FAF6EE;
+  background-image: linear-gradient(rgba(255, 253, 249, 0.95), rgba(248, 243, 233, 0.96)), url('/bg-papel.jpg');
+  background-size: cover;
+  border: 1px solid rgba(191, 162, 115, 0.5);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: #1D160E;
+}
+
+/* Utility classes */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.94);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-up-delayed {
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+/* Modern Smooth Animations & Transitions */
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tooltipPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 4px) scale(0.94);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes contentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 0.22s ease-out forwards;
+}
+
+.animate-modal-in {
+  animation: modalPopIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tooltip-pop {
+  animation: tooltipPop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-content-fade {
+  animation: contentFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reusable Smooth Card & Box transitions */
+.smooth-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.smooth-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(11, 23, 51, 0.5);
+}
+
+.smooth-card:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.smooth-interactive {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.smooth-interactive:active {
+  transform: scale(0.96);
+}
+
+/* ========================================================
+   STONE MASTERS - BRAND COLOR UTILITIES (EXPLICIT FAIL-SAFE)
+   ======================================================== */
+.bg-stone-darkest {
+  background-color: #050C1E !important;
+}
+
+.bg-stone-dark {
+  background-color: #0A1738 !important;
+}
+
+.bg-stone-surface {
+  background-color: #0F214D !important;
+}
+
+.bg-stone-elevated {
+  background-color: #152C66 !important;
+}
+
+.bg-stone-royal {
+  background-color: #1038C0 !important;
+}
+
+.bg-stone-cobalt {
+  background-color: #1A4FD0 !important;
+}
+
+.bg-stone-sky {
+  background-color: #20B0E0 !important;
+}
+
+.bg-stone-orange {
+  background-color: #F87800 !important;
+}
+
+.bg-stone-surface\/70 {
+  background-color: rgba(15, 33, 77, 0.7) !important;
+}
+
+.bg-stone-darkest\/60 {
+  background-color: rgba(5, 12, 30, 0.6) !important;
+}
+
+.bg-stone-darkest\/90 {
+  background-color: rgba(5, 12, 30, 0.9) !important;
+}
+
+.bg-stone-royal\/30 {
+  background-color: rgba(16, 56, 192, 0.3) !important;
+}
+
+.border-stone-border {
+  border-color: #1E3B78 !important;
+}
+
+.border-stone-borderLight {
+  border-color: #2D55A6 !important;
+}
+
+.border-stone-sky {
+  border-color: #20B0E0 !important;
+}
+
+.border-stone-royal {
+  border-color: #1038C0 !important;
+}
+
+.border-stone-sky\/40 {
+  border-color: rgba(32, 176, 224, 0.4) !important;
+}
+
+.border-stone-sky\/50 {
+  border-color: rgba(32, 176, 224, 0.5) !important;
+}
+
+.border-stone-sky\/60 {
+  border-color: rgba(32, 176, 224, 0.6) !important;
+}
+
+.border-t-stone-sky {
+  border-top-color: #20B0E0 !important;
+}
+
+.text-stone-sky {
+  color: #20B0E0 !important;
+}
+
+.text-stone-royal {
+  color: #1038C0 !important;
+}
+
+.text-stone-orange {
+  color: #F87800 !important;
+}
+
+/* ========================================================
+   STONE MASTERS - SEMANTIC DESIGN SYSTEM CLASSES (LOGO PALETTE)
+   ======================================================== */
+
+/* Surface & Background Containers */
+.theme-surface-base {
+  background-color: #0A1738;
+}
+
+.theme-card {
+  background-color: #0F214D;
+  border: 0.5px solid #e5e7eb;
+}
+
+.theme-card-elevated {
+  background-color: #13275A;
+  border: 2px solid #284D98;
+  box-shadow: 0 10px 25px -5px rgba(6, 14, 34, 0.7);
+}
+
+.theme-card-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-card-hover:hover {
+  background-color: #162E6B;
+  border-color: #20B0E0;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(16, 56, 192, 0.45);
+}
+
+.theme-border {
+  border-color: #1E3B78;
+}
+
+.theme-border-highlight {
+  border-color: #2D55A6;
+}
+
+/* Modals */
+.theme-modal-backdrop {
+  background-color: rgba(4, 9, 22, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.theme-modal-box {
+  background-color: #0A1738;
+  border: 1px solid #24498F;
+  box-shadow: 0 25px 50px -12px rgba(6, 14, 34, 0.9);
+}
+
+.theme-modal-header {
+  background-color: #050C1E;
+  border-bottom: 2px solid #1A346C;
+}
+
+/* Navigation & Tabs */
+.theme-header {
+  background-color: rgba(7, 16, 38, 0.94);
+  border-bottom: 2px solid #1E3B78;
+  backdrop-filter: blur(8px);
+}
+
+.theme-nav-bar {
+  background-color: rgba(7, 16, 38, 0.92);
+  /* border-top: 2px solid #1E3B78; */
+  backdrop-filter: blur(5px);
+  box-shadow: 0 -8px 24px -2px rgba(6, 14, 34, 0.5);
+}
+
+.theme-tab-active {
+  background-color: #1E3B78;
+  color: #FFFFFF;
+  border-color: #20B0E0;
+  box-shadow: 0 4px 12px rgba(30, 59, 120, 0.5);
+}
+
+.theme-tab-inactive {
+  color: #8EB2E8;
+  background-color: transparent;
+}
+
+.theme-tab-inactive:hover {
+  color: #FFFFFF;
+  background-color: #122452;
+}
+
+/* Primary Action Buttons (Logo Orange) */
+.btn-action-primary {
+  background-image: linear-gradient(to right, #F59E0B, #F87800, #E85808);
+  color: #FFFFFF;
+  font-family: var(--font-title, "Outfit", sans-serif);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(253, 230, 138, 0.4);
+  box-shadow: 0 10px 20px -3px rgba(180, 50, 0, 0.5);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-action-primary:hover {
+  background-image: linear-gradient(to right, #FBBF24, #F87800, #F97316);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -2px rgba(220, 60, 0, 0.6);
+}
+
+.btn-action-primary:active {
+  transform: scale(0.97);
+}
+
+/* Secondary Action Buttons (Logo Royal Blue) */
+.btn-action-secondary {
+  background-color: #1038C0;
+  color: #FFFFFF;
+  font-family: var(--font-title, "Outfit", sans-serif);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid #20B0E0;
+  box-shadow: 0 8px 18px -3px rgba(16, 56, 192, 0.45);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-action-secondary:hover {
+  background-color: #1A4FD0;
+  border-color: #60D5FA;
+  transform: translateY(-1px);
+}
+
+.btn-action-secondary:active {
+  transform: scale(0.97);
+}
+
+/* Type Badge Container (Auto-Fitting text & icon) */
+.badge-type-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  background-color: rgba(6, 14, 34, 0.92);
+  border: 1px solid #20B0E0;
+  border-radius: 0.5rem;
+  width: fit-content;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
