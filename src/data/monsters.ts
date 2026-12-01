@@ -3628,7 +3628,7 @@ export const MONSTERS_DATA: Monster[] = [
     "number": 106,
     "name": "Savah",
     "subtitle": "Formiga Operária",
-    "gender": "M",
+    "gender": "M/F",
     "types": [
       "Inseto"
     ],

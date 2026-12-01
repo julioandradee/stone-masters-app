@@ -1,20 +1,41 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Monster, MonsterVariant } from '../../types';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { Monster, MonsterVariant, TeamMember } from '../../types';
 import { ELEMENT_CONFIGS } from '../../data/types';
 import { MONSTERS_DATA } from '../../data/monsters';
+import { getMonsterLineage } from '../../data/lineages';
 import { StatBar } from './StatBar';
 import { TypeBadge } from './TypeBadge';
 import { VariantIcon } from './VariantIcon';
+import { MonsterGridCard } from './MonsterGridCard';
 import { getMonsterMoves } from '../../data/moves';
 import { useGame } from '../../context/GameContext';
 import { LOCATIONS_DATA } from '../../data/locations';
 import { Modal } from '../common/Modal';
-import { Plus, X, MapPin, Sparkles, Swords } from 'lucide-react';
+import { Plus, X, MapPin, Sparkles, Swords, ChevronLeft, ChevronRight } from 'lucide-react';
+
+export interface MonsterNavigationItem {
+  monster: Monster;
+  variantId?: string;
+}
+
+export function buildTeamNavigationList(team: TeamMember[]): MonsterNavigationItem[] {
+  const items: MonsterNavigationItem[] = [];
+  for (let slot = 1; slot <= 6; slot++) {
+    const member = team.find((m) => m.slot === slot);
+    if (!member) continue;
+    const found = MONSTERS_DATA.find((m) => m.id === member.monsterId);
+    if (found) {
+      items.push({ monster: found, variantId: member.variantId });
+    }
+  }
+  return items;
+}
 
 interface MonsterDetailModalProps {
   monster: Monster | null;
   initialVariantId?: string;
   lockVariant?: boolean;
+  navigationList?: MonsterNavigationItem[];
   onClose: () => void;
   onNavigateLocation?: (locationId: string) => void;
 }
@@ -23,12 +44,15 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
   monster,
   initialVariantId,
   lockVariant = false,
+  navigationList,
   onClose,
   onNavigateLocation,
 }) => {
-  const [activeTab, setActiveTab] = useState<'status' | 'golpes' | 'lore' | 'habitat' | 'evolution'>('status');
+  const [activeTab, setActiveTab] = useState<'status' | 'golpes' | 'lore' | 'habitat' | 'lineage'>('status');
   const [selectedMonsterId, setSelectedMonsterId] = useState<string | null>(null);
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
+  const [explicitNavIndex, setExplicitNavIndex] = useState<number | null>(null);
+  const lastNavIndexRef = useRef<number>(0);
   const { addToTeam, removeFromTeam, team } = useGame();
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -38,6 +62,7 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
       setSelectedMonsterId(monster.id);
       // Dentro do modal, inicializa com a primeira variação ou variação travada
       setSelectedVariantId(initialVariantId || monster.variants?.[0]?.id || null);
+      setExplicitNavIndex(null);
     }
   }, [monster?.id, initialVariantId]);
 
@@ -48,10 +73,93 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
     }
   }, [activeTab, selectedMonsterId, selectedVariantId]);
 
-  if (!monster) return null;
+  // Lista efetiva de navegação (usa lista filtrada/contextual se fornecida, ou todos os monstros)
+  const navItems: MonsterNavigationItem[] =
+    navigationList || MONSTERS_DATA.map((m) => ({ monster: m }));
 
-  // Resolve monstro ativo (podendo ser a contraparte M/F se o usuário alternar)
-  const activeMonster = MONSTERS_DATA.find((m) => m.id === (selectedMonsterId || monster.id)) || monster;
+  // Resolve monstro ativo (podendo ser a contraparte M/F, outro estágio ou navegação)
+  const currentId = selectedMonsterId || monster?.id || '';
+  const activeMonster = monster
+    ? MONSTERS_DATA.find((m) => m.id === currentId) || monster
+    : null;
+
+  // Índice atual na lista de navegação
+  const matchedNavIndex = activeMonster
+    ? (() => {
+        const exactVariantIdx = navItems.findIndex(
+          (item) =>
+            item.monster.id === activeMonster.id &&
+            item.variantId !== undefined &&
+            item.variantId === selectedVariantId
+        );
+        if (exactVariantIdx >= 0) return exactVariantIdx;
+        return navItems.findIndex((item) => item.monster.id === activeMonster.id);
+      })()
+    : -1;
+
+  const resolvedNavIndex =
+    explicitNavIndex !== null &&
+    activeMonster &&
+    navItems[explicitNavIndex]?.monster.id === activeMonster.id
+      ? explicitNavIndex
+      : matchedNavIndex;
+
+  useEffect(() => {
+    if (resolvedNavIndex >= 0) {
+      lastNavIndexRef.current = resolvedNavIndex;
+    }
+  }, [resolvedNavIndex]);
+
+  const effectiveNavIndex =
+    resolvedNavIndex >= 0
+      ? resolvedNavIndex
+      : Math.min(lastNavIndexRef.current, Math.max(navItems.length - 1, 0));
+
+  const showNavigation = navItems.length > 1;
+  const prevIndex = showNavigation && effectiveNavIndex > 0 ? effectiveNavIndex - 1 : -1;
+  const nextIndex =
+    showNavigation && effectiveNavIndex < navItems.length - 1 ? effectiveNavIndex + 1 : -1;
+  const prevItem = prevIndex >= 0 ? navItems[prevIndex] : null;
+  const nextItem = nextIndex >= 0 ? navItems[nextIndex] : null;
+
+  const navigateToIndex = useCallback(
+    (targetIdx: number) => {
+      const item = navItems[targetIdx];
+      if (!item) return;
+      setExplicitNavIndex(targetIdx);
+      setSelectedMonsterId(item.monster.id);
+      setSelectedVariantId(item.variantId || item.monster.variants?.[0]?.id || null);
+    },
+    [navItems]
+  );
+
+  // Atalho de teclado (Setas ← e →) para avançar e voltar
+  useEffect(() => {
+    if (!monster || !showNavigation) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key === 'ArrowLeft' && prevIndex >= 0) {
+        e.preventDefault();
+        navigateToIndex(prevIndex);
+      } else if (e.key === 'ArrowRight' && nextIndex >= 0) {
+        e.preventDefault();
+        navigateToIndex(nextIndex);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [monster, showNavigation, prevIndex, nextIndex, navigateToIndex]);
+
+  if (!monster || !activeMonster) return null;
 
   // Se houver variantes (ex: #028 Kittyn Macho/Fêmea ou #036 Jatto Água Doce/Salgada)
   const activeVariant: MonsterVariant | undefined = activeMonster.variants?.find(
@@ -122,6 +230,7 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
       if (targetVar) setSelectedVariantId(targetVar.id);
     } else if (hasGenderCounterpart && counterpart) {
       if (activeMonster.gender !== targetGender && counterpart.gender === targetGender) {
+        setExplicitNavIndex(null);
         setSelectedMonsterId(counterpart.id);
         setSelectedVariantId(counterpart.variants?.[0]?.id || null);
       }
@@ -176,9 +285,9 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
       isOpen={!!monster}
       onClose={onClose}
       maxWidth="max-w-lg xl:max-w-5xl"
-      className="h-[90vh] sm:h-[88vh] xl:h-[660px] max-h-[780px]"
+      className="h-[90vh] sm:h-[88vh] xl:h-[700px] max-h-[820px]"
       bodyClassName="flex flex-col min-h-0 overflow-hidden p-0"
-      footerClassName="xl:hidden"
+      footerClassName={showNavigation ? '' : 'xl:hidden'}
       title={
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <span className="text-xs font-mono font-black text-sky-300 bg-sky-950/90 px-2 py-1 rounded-lg border border-sky-700/70 shrink-0 shadow-sm">
@@ -200,8 +309,62 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
         </div>
       }
       footer={
-        <div className="p-3.5 flex gap-2">
-          {renderTeamButton()}
+        <div className="p-3 sm:px-4 sm:py-3 space-y-2.5">
+          {/* Botão de equipe no rodapé em telas < XL */}
+          <div className="xl:hidden">
+            {renderTeamButton()}
+          </div>
+
+          {/* Barra inferior dedicada de navegação entre monstros (Opção 2) */}
+          {showNavigation && (
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => navigateToIndex(prevIndex)}
+                disabled={!prevItem}
+                title={prevItem ? `Anterior: #${prevItem.monster.id} - ${prevItem.monster.name}` : undefined}
+                aria-label="Monstro anterior"
+                className={`flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3.5 sm:px-3 py-2 rounded-xl border text-xs font-title font-black uppercase tracking-wider transition-all min-w-0 sm:max-w-[40%] ${
+                  prevItem
+                    ? 'bg-stone-surface hover:bg-stone-elevated border-stone-border hover:border-stone-sky text-slate-100 smooth-interactive shadow-sm cursor-pointer'
+                    : 'bg-stone-darkest/50 border-stone-border/40 text-slate-600 cursor-not-allowed opacity-50'
+                }`}
+              >
+                <ChevronLeft className="w-4 h-4 shrink-0 text-stone-sky" />
+                <span className="truncate hidden sm:inline">
+                  {prevItem ? `#${prevItem.monster.id} - ${prevItem.monster.name}` : 'Anterior'}
+                </span>
+              </button>
+
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-surface/70 border border-stone-border/70 shrink-0">
+                <span className="text-[11px] font-mono font-bold text-stone-sky">
+                  {resolvedNavIndex >= 0 ? resolvedNavIndex + 1 : '—'}
+                </span>
+                <span className="text-[10px] font-mono text-slate-500">/</span>
+                <span className="text-[11px] font-mono font-bold text-slate-300">
+                  {navItems.length}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigateToIndex(nextIndex)}
+                disabled={!nextItem}
+                title={nextItem ? `Próximo: #${nextItem.monster.id} - ${nextItem.monster.name}` : undefined}
+                aria-label="Próximo monstro"
+                className={`flex items-center justify-center sm:justify-end gap-1.5 sm:gap-2 px-3.5 sm:px-3 py-2 rounded-xl border text-xs font-title font-black uppercase tracking-wider transition-all min-w-0 sm:max-w-[40%] ${
+                  nextItem
+                    ? 'bg-stone-surface hover:bg-stone-elevated border-stone-border hover:border-stone-sky text-slate-100 smooth-interactive shadow-sm cursor-pointer'
+                    : 'bg-stone-darkest/50 border-stone-border/40 text-slate-600 cursor-not-allowed opacity-50'
+                }`}
+              >
+                <span className="truncate hidden sm:inline">
+                  {nextItem ? `#${nextItem.monster.id} - ${nextItem.monster.name}` : 'Próximo'}
+                </span>
+                <ChevronRight className="w-4 h-4 shrink-0 text-stone-sky" />
+              </button>
+            </div>
+          )}
         </div>
       }
     >
@@ -337,14 +500,14 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
 
         {/* Lado Direito (Mobile/Telas < XL: Abaixo do Artwork; Telas XL+: Coluna Direita) */}
         <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-stone-darkest/40">
-          {/* Tabs Bar com 5 Abas: Status, Golpes, Lore, Evolução, Habitat */}
+          {/* Tabs Bar com 5 Abas: Status, Golpes, Lore, Linhagem, Habitat */}
           <div className="flex border-b border-stone-border bg-stone-darkest text-xs font-bold overflow-x-auto scrollbar-none items-stretch shrink-0">
             {(
               [
                 { id: 'status', label: 'Status' },
                 { id: 'golpes', label: 'Golpes' },
                 { id: 'lore', label: 'Lore' },
-                { id: 'evolution', label: 'Evolução' },
+                { id: 'lineage', label: 'Linhagem' },
                 { id: 'habitat', label: 'Habitat' },
               ] as const
             ).map((tab) => {
@@ -501,26 +664,44 @@ export const MonsterDetailModal: React.FC<MonsterDetailModalProps> = ({
               </div>
             )}
 
-            {/* TAB: EVOLUÇÃO */}
-            {activeTab === 'evolution' && (
-              <div className="space-y-3 animate-content-fade">
-                {activeMonster.evolution ? (
-                  <div className="p-5 rounded-2xl theme-card border-stone-borderLight text-center space-y-2">
-                    <span className="font-title font-black text-xs uppercase tracking-wider text-sky-300">Linha Evolutiva</span>
-                    <h4 className="font-title font-black text-lg text-white uppercase">{activeMonster.evolution.nextFormName}</h4>
-                    <p className="text-xs text-slate-300 font-sans">
-                      Evolui durante suas jornadas e aventuras na Região de Joia.
-                    </p>
+            {/* TAB: LINHAGEM */}
+            {activeTab === 'lineage' && (() => {
+              const lineageEntries = getMonsterLineage(activeMonster.id, activeVariant?.id);
+              return (
+                <div className="space-y-3 animate-content-fade">
+                  <span className="font-title font-black text-xs uppercase tracking-wider text-neutral-300 block">
+                    Linhagem da Espécie
+                  </span>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                    {lineageEntries.map((entry) => {
+                      const entryMonster = MONSTERS_DATA.find((m) => m.id === entry.monsterId);
+                      if (!entryMonster) return null;
+                      const entryVariant = entry.variantId
+                        ? entryMonster.variants?.find((v) => v.id === entry.variantId) || null
+                        : null;
+
+                      return (
+                        <MonsterGridCard
+                          key={`${entry.monsterId}-${entry.variantId || 'base'}`}
+                          monster={entryMonster}
+                          variant={entryVariant}
+                          isSelected={entryMonster.id === activeMonster.id}
+                          onSelect={(clickedMonster) => {
+                            if (lockVariant) return;
+                            setExplicitNavIndex(null);
+                            setSelectedMonsterId(clickedMonster.id);
+                            setSelectedVariantId(
+                              entryVariant?.id || clickedMonster.variants?.[0]?.id || null
+                            );
+                          }}
+                        />
+                      );
+                    })}
                   </div>
-                ) : (
-                  <div className="p-6 rounded-2xl theme-card text-center">
-                    <p className="text-xs text-slate-400 font-sans">
-                      Esta espécie não possui evoluções catalogadas até o momento ou já atingiu sua forma máxima!
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
+                </div>
+              );
+            })()}
 
             {/* TAB: HABITAT */}
             {activeTab === 'habitat' && (

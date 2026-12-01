@@ -20,7 +20,7 @@ export const TypeBadge: React.FC<TypeBadgeProps> = ({ type, size = 'sm', showIco
 
   return (
     <span
-      className={`inline-flex items-center justify-center shadow-sm font-sans font-extrabold uppercase tracking-wider rounded-md whitespace-nowrap w-fit shrink-0 ${sizeClasses[size]} ${config.badgeClass}`}
+      className={`inline-flex items-center justify-center shadow-sm font-sans font-extrabold uppercase tracking-wider rounded-md whitespace-nowrap w-fit shrink-0 ${sizeClasses[size]} ${config.badgeClass} ${config.badgeTextColor}`}
     >
       {showIcon && config.icon && (
         <img

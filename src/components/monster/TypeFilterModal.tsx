@@ -76,14 +76,15 @@ export const TypeFilterModal: React.FC<TypeFilterModalProps> = ({
                 style={
                   isSelected
                     ? {
-                      backgroundColor: config.color,
+                      color: `${config.badgeTextColor}`,
+                      // backgroundColor: config.bgClass,
                       borderColor: '#FFFFFF',
-                      boxShadow: `0 0 14px ${config.color}99`,
+                      boxShadow: `0 0 14px ${config.color}99`
                     }
                     : undefined
                 }
-                className={`flex flex-col items-center justify-center p-2 rounded-xl border text-xs font-bold transition-all smooth-interactive ${isSelected
-                  ? 'text-white scale-105'
+                className={`flex flex-col items-center justify-center p-2 rounded-lg border text-xs font-bold transition-all smooth-interactive ${isSelected
+                  ? `${config.badgeTextColor} ${config.bgClass} scale-105`
                   : 'bg-stone-surface border-stone-border text-slate-300 hover:bg-stone-elevated hover:border-stone-sky'
                   }`}
               >

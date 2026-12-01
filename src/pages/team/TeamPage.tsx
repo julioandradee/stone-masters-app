@@ -5,7 +5,7 @@ import { Monster } from '../../types';
 import { TypeBadge } from '../../components/monster/TypeBadge';
 import { VariantIcon } from '../../components/monster/VariantIcon';
 import { MonsterPickerModal } from '../../components/team/MonsterPickerModal';
-import { MonsterDetailModal } from '../../components/monster/MonsterDetailModal';
+import { MonsterDetailModal, buildTeamNavigationList } from '../../components/monster/MonsterDetailModal';
 import { Plus, Swords, Info, LayoutGrid, List, ChevronRight, GripVertical } from 'lucide-react';
 
 export const TeamPage: React.FC = () => {
@@ -405,6 +405,7 @@ export const TeamPage: React.FC = () => {
         monster={detailMonster}
         initialVariantId={detailVariantId}
         lockVariant={true}
+        navigationList={buildTeamNavigationList(team)}
         onClose={() => {
           setDetailMonster(null);
           setDetailVariantId(undefined);

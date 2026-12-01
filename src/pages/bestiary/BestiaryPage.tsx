@@ -261,6 +261,7 @@ export const BestiaryPage: React.FC<BestiaryPageProps> = ({ onNavigateToLocation
       {/* Modal de Detalhes do Monstro (Onde os status de poderes, atributos e descrição estão presentes) */}
       <MonsterDetailModal
         monster={selectedMonster}
+        navigationList={filteredMonsters.map((m) => ({ monster: m }))}
         onClose={() => setSelectedMonster(null)}
         onNavigateLocation={onNavigateToLocation}
       />

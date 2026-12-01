@@ -4,7 +4,7 @@ import { CITIES_DATA } from '../../data/cities';
 import { MONSTERS_DATA } from '../../data/monsters';
 import { Edit3, Check, MapPin, Shield, Compass, Sparkles, Wand2, Scroll } from 'lucide-react';
 import { MonsterGridCard } from '../../components/monster/MonsterGridCard';
-import { MonsterDetailModal } from '../../components/monster/MonsterDetailModal';
+import { MonsterDetailModal, buildTeamNavigationList } from '../../components/monster/MonsterDetailModal';
 import { Monster } from '../../types';
 
 const AVATARS = [
@@ -343,6 +343,7 @@ export const TrainerPage: React.FC<{ onOpenBackup: () => void }> = ({ onOpenBack
         monster={selectedMonster}
         initialVariantId={selectedVariantId}
         lockVariant={true}
+        navigationList={buildTeamNavigationList(team)}
         onClose={() => {
           setSelectedMonster(null);
           setSelectedVariantId(undefined);

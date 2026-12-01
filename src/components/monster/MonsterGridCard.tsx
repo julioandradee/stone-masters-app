@@ -10,6 +10,7 @@ interface MonsterGridCardProps {
   variant?: MonsterVariant | null;
   onSelect: (monster: Monster) => void;
   showTeamBadge?: boolean;
+  isSelected?: boolean;
 }
 
 export const MonsterGridCard: React.FC<MonsterGridCardProps> = ({
@@ -17,16 +18,20 @@ export const MonsterGridCard: React.FC<MonsterGridCardProps> = ({
   variant,
   onSelect,
   showTeamBadge = true,
+  isSelected = false,
 }) => {
   const { isInTeam } = useGame();
   const inTeam = isInTeam(monster.id);
   const displayArtwork = variant?.artwork || monster.artwork;
+  const displayTypes = variant?.types || monster.types;
   const displayGender = variant?.gender || (monster.gender !== 'M/F' ? monster.gender : undefined);
 
   return (
     <div
       onClick={() => onSelect(monster)}
-      className="group relative flex flex-col justify-between rounded-xl theme-card theme-card-hover smooth-card cursor-pointer overflow-hidden h-full"
+      className={`group relative flex flex-col justify-between rounded-xl theme-card theme-card-hover smooth-card cursor-pointer overflow-hidden h-full ${
+        isSelected ? 'ring-2 ring-stone-sky border-stone-sky shadow-[0_0_14px_rgba(32,176,224,0.35)]' : ''
+      }`}
     >
       {/* Área da Ilustração com Grid.png + Overlay Branco de 85% e Badges sobrepostos com fundo transparente */}
       <div className="relative w-full h-28 sm:h-32 flex items-center justify-center bg-white overflow-hidden p-2">
@@ -76,7 +81,7 @@ export const MonsterGridCard: React.FC<MonsterGridCardProps> = ({
 
         {/* Badges de Tipo compactas */}
         <div className="flex flex-wrap items-center justify-center gap-1 w-full mt-0.5">
-          {monster.types.map((type) => (
+          {displayTypes.map((type) => (
             <TypeBadge key={type} type={type} size="xs" />
           ))}
         </div>

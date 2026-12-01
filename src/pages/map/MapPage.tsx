@@ -540,6 +540,14 @@ export const MapPage: React.FC<MapPageProps> = ({ initialLocationId }) => {
       {/* Modal de Detalhes do Monstro quando clicado no habitat */}
       <MonsterDetailModal
         monster={detailMonster}
+        navigationList={
+          selectedLocation
+            ? selectedLocation.catchableMonsters
+                .map((cm) => MONSTERS_DATA.find((m) => m.id === cm.monsterId))
+                .filter((m): m is Monster => Boolean(m))
+                .map((monster) => ({ monster }))
+            : undefined
+        }
         onClose={() => setDetailMonster(null)}
       />
     </div>
