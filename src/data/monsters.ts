@@ -1486,7 +1486,7 @@ export const MONSTERS_DATA: Monster[] = [
       "cidade-fazenda"
     ]
   },
-{
+  {
     "id": "042",
     "number": 42,
     "name": "Lerdo",
@@ -3593,7 +3593,7 @@ export const MONSTERS_DATA: Monster[] = [
       "cidade-fazenda"
     ]
   },
-{
+  {
     "id": "105",
     "number": 105,
     "name": "Fommy",
@@ -5157,7 +5157,7 @@ export const MONSTERS_DATA: Monster[] = [
     "stats": {
       "hp": 200,
       "atk": 100,
-      "def": 80,
+      "def": 84,
       "spAtk": 70,
       "spDef": 133,
       "spd": 55

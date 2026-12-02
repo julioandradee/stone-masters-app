@@ -7,9 +7,31 @@ interface StatBarProps {
   delay?: number;
 }
 
-export const StatBar: React.FC<StatBarProps> = ({ label, value, maxValue = 100, delay = 0 }) => {
+/** Calcula a porcentagem do atributo em relação ao valor máximo (padrão 255). */
+export function getStatPercentage(value: number, maxValue = 255): number {
+  if (maxValue <= 0) return 0;
+  return Math.max(0, Math.min(100, (value / maxValue) * 100));
+}
+
+/** Retorna a cor da barra dividida em 3 terços percentuais (0-33%, 33-66%, 66-100%). */
+export function getStatBarColorClass(percentage: number, withGlow = true): string {
+  if (percentage >= 200 / 3) {
+    return withGlow
+      ? 'bg-teal-500 shadow-[0_0_8px_rgba(20,184,166,0.6)]'
+      : 'bg-teal-500';
+  }
+  if (percentage >= 100 / 3) {
+    return withGlow
+      ? 'bg-stone-royal/80 shadow-[0_0_8px_rgb(16 56 192 / 0.4)]'
+      : 'bg-stone-royal/80';
+  }
+  return 'bg-orange-500';
+}
+
+export const StatBar: React.FC<StatBarProps> = ({ label, value, maxValue = 255, delay = 0 }) => {
   const [currentWidth, setCurrentWidth] = useState(0);
-  const targetPercentage = Math.min(100, Math.round((value / maxValue) * 100));
+  const exactPercentage = getStatPercentage(value, maxValue);
+  const targetPercentage = Math.round(exactPercentage);
 
   useEffect(() => {
     // Começa em 0% e anima suavemente de forma crescente até a porcentagem necessária
@@ -19,14 +41,6 @@ export const StatBar: React.FC<StatBarProps> = ({ label, value, maxValue = 100, 
     }, 40 + delay);
     return () => clearTimeout(timer);
   }, [targetPercentage, delay, value]);
-
-  // Determine color based on stat strength
-  const getBarColor = (val: number) => {
-    if (val >= 80) return 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]';
-    if (val >= 60) return 'bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.6)]';
-    if (val >= 45) return 'bg-amber-400';
-    return 'bg-rose-400';
-  };
 
   return (
     <div className="flex items-center gap-2 text-xs">
@@ -38,7 +52,7 @@ export const StatBar: React.FC<StatBarProps> = ({ label, value, maxValue = 100, 
       </span>
       <div className="flex-1 h-4 rounded-full bg-neutral-100/5 overflow-hidden border border-neutral-100/10 p-0.5">
         <div
-          className={`h-full rounded-full transition-all duration-700 ease-out ${getBarColor(value)}`}
+          className={`h-full rounded-full transition-all duration-700 ease-out ${getStatBarColorClass(exactPercentage)}`}
           style={{ width: `${currentWidth}%` }}
         />
       </div>

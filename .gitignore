@@ -31,5 +31,6 @@ Thumbs.db
 dxcore-main/
 
 # Reference / Source assets (runtime assets are in public/)
-assets/
+assets/*
+!assets/guache-texture.jpg
 *UI_Stone_Masters*

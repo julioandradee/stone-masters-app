@@ -41,55 +41,59 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabChange, on
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 theme-nav-bar px-3 py-2 sm:py-2.5 safe-area-bottom">
-      <div className="max-w-lg mx-auto flex items-center justify-between gap-1">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 cfp-hero-dark border-t border-stone-border px-3 py-2 sm:py-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.65)] safe-area-bottom">
+      <div className="max-w-lg mx-auto flex items-center justify-between gap-1.5">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
 
           return (
             <button
+              type="button"
               key={item.id}
               onClick={() => onTabChange(item.id)}
-              className={`relative flex flex-col items-center justify-center flex-1 py-2 px-1.5 rounded-xl transition-all duration-200 smooth-interactive group ${isActive
-                ? 'theme-tab-active'
-                : 'theme-tab-inactive'
+              className={`relative flex flex-col items-center justify-center flex-1 py-2 px-1.5 cfp-skew rounded-sm transition-all duration-200 group cursor-pointer ${isActive
+                ? 'bg-gradient-to-b from-stone-orange to-[#E85808] text-white shadow-lg'
+                : 'text-slate-300 hover:text-white hover:bg-stone-surface'
                 }`}
             >
               {/* Badge posicionado no canto da direita do box */}
               {item.badge && (
-                <span
-                  className="absolute top-1 right-1 sm:right-1.5 text-[9px] font-mono text-white font-black px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-orange-600 text-white border border-amber-300/50 shadow-md shadow-orange-950/60 leading-none z-10"
-                >
+                <span className="cfp-unskew absolute top-1 right-1 sm:right-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-full border border-stone-orange leading-none z-10">
                   {item.badge}
                 </span>
               )}
 
-              <Icon
-                className={`w-5 h-5 transition-transform duration-200 text-stone-orange ${isActive ? 'scale-110 stroke-[2.5]' : 'group-hover:scale-105 opacity-80 group-hover:opacity-100'
-                  }`}
-              />
-              <span className={`text-[10px] font-title font-black uppercase tracking-wider mt-1 ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'}`}>
-                {item.label}
+              <span className="cfp-unskew flex flex-col items-center">
+                <Icon
+                  className={`w-5 h-5 transition-transform duration-200 ${isActive
+                    ? 'text-white scale-105 stroke-[2.5]'
+                    : 'text-stone-orange opacity-85 group-hover:scale-105 group-hover:opacity-100'
+                    }`}
+                />
+                <span
+                  className={`text-[10px] font-title font-black uppercase tracking-wider mt-1 ${isActive ? 'text-white' : 'text-slate-300 group-hover:text-white'
+                    }`}
+                >
+                  {item.label}
+                </span>
               </span>
-              {isActive && (
-                <span className="absolute bottom-0.5 w-6 h-0.5 bg-stone-orange rounded-full shadow-[0_0_8px_rgba(248,120,0,0.9)]" />
-              )}
             </button>
           );
         })}
 
         {/* Item de Salvar idêntico aos outros itens */}
         <button
+          type="button"
           onClick={onOpenBackup}
-          className="relative flex flex-col items-center justify-center flex-1 py-2 px-1.5 rounded-xl transition-all duration-200 smooth-interactive group theme-tab-inactive"
+          className="relative flex flex-col items-center justify-center flex-1 py-2 px-1.5 cfp-skew rounded-sm transition-all duration-200 group text-slate-300 hover:text-white hover:bg-stone-surface cursor-pointer"
           title="Backup do Save / Perfil"
         >
-          <div className="relative">
-            <Save className="w-5 h-5 text-stone-orange group-hover:scale-105 transition-transform duration-200 opacity-80 group-hover:opacity-100" />
-          </div>
-          <span className="text-[10px] font-title font-black uppercase tracking-wider mt-1 text-slate-400 group-hover:text-slate-200 transition-colors">
-            Salvar
+          <span className="cfp-unskew flex flex-col items-center">
+            <Save className="w-5 h-5 text-stone-orange group-hover:scale-105 transition-transform duration-200 opacity-85 group-hover:opacity-100" />
+            <span className="text-[10px] font-title font-black uppercase tracking-wider mt-1 text-slate-300 group-hover:text-white transition-colors">
+              Salvar
+            </span>
           </span>
         </button>
       </div>

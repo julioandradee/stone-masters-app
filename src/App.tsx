@@ -29,7 +29,7 @@ export const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen text-slate-900 flex flex-col font-game selection:bg-sky-400 selection:text-slate-950 relative">
+    <div className="min-h-screen cfp-light-panel text-stone-darkest flex flex-col font-game selection:bg-stone-orange selection:text-white relative">
       {/* Splash Screen se ativada */}
       {showSplash && <SplashScreen onStart={() => setShowSplash(false)} />}
 

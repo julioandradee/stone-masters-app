@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { useGame } from '../../context/GameContext';
-import { FolderUp, Play, Sparkles, Scroll, ArrowRight } from 'lucide-react';
+import { FolderUp, Play, Sparkles, Compass, ArrowRight } from 'lucide-react';
+import guacheTexture from '../../../assets/guache-texture.jpg';
 
 interface SplashScreenProps {
   onStart: () => void;
@@ -11,7 +12,6 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onStart }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [showOptions, setShowOptions] = useState(false);
 
-  // Exibe as opções logo após a animação de entrada do logo (fade-up de ~600ms)
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowOptions(true);
@@ -43,57 +43,66 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onStart }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#050C1E] flex flex-col justify-between overflow-y-auto selection:bg-[#20B0E0] selection:text-slate-950">
-      {/* Background ambient lighting com textura de papel envelhecido em marca d'água */}
+    <div className="fixed inset-0 z-50 cfp-hero-dark flex flex-col justify-between overflow-y-auto selection:bg-stone-orange selection:text-white">
+      {/* Overlay de textura de guache em escala de cinza */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none"
-        style={{ backgroundImage: "url('./bg-papel.jpg')" }}
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center grayscale contrast-125 opacity-35 mix-blend-overlay pointer-events-none"
+        style={{ backgroundImage: `url(${guacheTexture})` }}
       />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,_var(--tw-gradient-stops))] from-blue-900/35 via-transparent to-transparent pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-10 pointer-events-none"
+      // style={{ backgroundImage: "url('./Grid.png')", backgroundSize: '360px' }}
+      />
 
       {/* Top Bar Status */}
-      <div className="relative z-10 p-4 sm:p-6 flex justify-between items-center text-xs text-slate-400">
-        <span className="font-title font-black tracking-wider text-stone-sky uppercase flex items-center gap-1.5">
-          <Scroll className="w-3.5 h-3.5 text-stone-sky" />
-          Região de Joia
+      <div className="relative z-10 p-4 sm:p-6 flex justify-between items-center text-xs text-slate-300">
+        <span className="cfp-skew inline-flex items-center gap-1.5 bg-stone-surface/90 border border-stone-border px-3 py-1 rounded-sm">
+          <span className="cfp-unskew flex items-center gap-1.5 font-title font-black tracking-wider text-blue-100 uppercase">
+            <Compass className="w-3.5 h-3.5 text-stone-orange" />
+            <span>Região de Joia</span>
+          </span>
         </span>
-        <span className="font-mono text-stone-sky/70 text-xs">v0.1</span>
+        <span className="cfp-skew bg-stone-orange px-2.5 py-0.5 rounded-sm font-mono font-black text-white text-xs">
+          <span className="cfp-unskew block">v0.1</span>
+        </span>
       </div>
 
-      {/* Hero Center com Logo Animado em Fade-Up e Opções */}
+      {/* Hero Center com Logo Animado */}
       <div className="relative z-10 max-w-md mx-auto w-full px-6 py-8 flex flex-col items-center text-center my-auto">
-        {/* Logo Stone Masters com Animação Fade-Up */}
         <div className="relative mb-5 animate-fade-up">
           <img
             src="./logo-stone.png"
             alt="Stone Masters"
-            className="w-72 sm:w-84 md:w-96 max-w-full h-auto object-contain filter drop-shadow-[0_16px_32px_rgba(0,0,0,0.7)] hover:scale-105 transition-transform duration-300"
+            className="w-72 sm:w-84 md:w-96 max-w-full h-auto object-contain contrast-125 filter drop-shadow-[0_16px_32px_rgba(0,0,0,0.75)] hover:scale-105 transition-transform duration-300"
           />
         </div>
 
         {/* Badge do Bestiário */}
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-stone-surface border border-stone-border text-stone-sky text-xs font-title font-black tracking-widest uppercase shadow-lg shadow-stone-darkest/60 mb-3 animate-fade-up">
-          <Sparkles className="w-3.5 h-3.5 text-stone-sky" />
-          Bestiário & Atlas de Aventura
+        <div className="inline-flex items-center px-4 py-1.5 rounded-sm border-stone-borderLight text-sky-50 text-xs font-title font-black tracking-widest uppercase mb-3 animate-fade-up">
+          <span className="flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-stone-orange" />
+            <span>Bestiário & Atlas de Aventura</span>
+          </span>
         </div>
 
         <p className="text-xs sm:text-sm text-slate-300 max-w-xs leading-relaxed font-sans mb-2">
-          Explore os biomas ancestrais, monte sua equipe e descubra os segredos dos monstros da <span className="text-stone-sky font-bold">Região de Joia</span>.
+          Explore os biomas ancestrais, monte sua equipe e descubra os segredos dos monstros da{' '}
+          <span className="text-stone-sky font-bold">Região de Joia</span>.
         </p>
 
-        {/* Opções exibidas logo após a animação do logo */}
         {showOptions ? (
           <div className="w-full max-w-xs sm:max-w-sm space-y-3 pt-4 animate-fade-up">
-            {/* Opção 1: Iniciar (Perfil do Treinador e Equipe limpos) - Tom Laranja do Logo */}
             <button
+              type="button"
               onClick={handleStartClean}
-              className="w-full flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-2xl btn-action-primary text-white font-title font-black text-sm uppercase tracking-wider shadow-xl shadow-stone-darkest/70 hover:scale-[1.02] transition-all active:scale-[0.98]"
+              className="w-full cfp-cta-skew flex items-center justify-center gap-2.5 py-3.5 px-6 btn-action-primary italic text-white font-title font-black text-sm uppercase tracking-widest shadow-xl hover:scale-[1.02] transition-all active:scale-[0.98] cursor-pointer"
             >
               <Play className="w-4 h-4 fill-white stroke-[2.5]" />
               <span>Iniciar</span>
             </button>
 
-            {/* Input escondido para upload de save .json */}
             <input
               type="file"
               ref={fileInputRef}
@@ -102,35 +111,37 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onStart }) => {
               className="hidden"
             />
 
-            {/* Opção 2: Carregar save */}
             <button
+              type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-2xl bg-stone-surface hover:bg-stone-elevated border border-stone-border hover:border-stone-sky text-white font-title font-black uppercase tracking-wider text-xs shadow-lg hover:scale-[1.01] transition-all active:scale-[0.98]"
+              className="w-full cfp-cta-skew flex items-center justify-center gap-2.5 py-3.5 px-6 bg-stone-surface hover:bg-stone-elevated border border-stone-border hover:border-stone-sky text-white font-title font-black uppercase tracking-wider text-xs shadow-lg hover:scale-[1.01] transition-all active:scale-[0.98] cursor-pointer"
             >
               <FolderUp className="w-4 h-4 text-stone-sky" />
               <span>Carregar Save (.json)</span>
             </button>
 
-            {/* Opção rápida de continuar caso já haja um save ativo no navegador */}
             {trainer.name && (
               <button
+                type="button"
                 onClick={onStart}
-                className="pt-2 text-xs text-stone-sky/80 hover:text-stone-sky transition-colors flex items-center justify-center gap-1 mx-auto group"
+                className="pt-2 text-xs text-stone-sky/85 hover:text-stone-sky transition-colors flex items-center justify-center gap-1 mx-auto group cursor-pointer"
               >
-                <span>Continuar save de <strong>{trainer.name}</strong> ({team.length} monstros)</span>
+                <span>
+                  Continuar save de <strong>{trainer.name}</strong> ({team.length} monstros)
+                </span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </button>
             )}
           </div>
         ) : (
-          <div className="h-32 flex items-center justify-center text-xs text-slate-500 font-mono">
+          <div className="h-32 flex items-center justify-center text-xs text-slate-400 font-mono">
             Carregando opções...
           </div>
         )}
       </div>
 
       {/* Bottom Footer Info */}
-      <div className="relative z-10 p-4 text-center text-[11px] text-slate-500 font-mono">
+      <div className="relative z-10 p-4 text-center text-[11px] text-slate-400 font-mono">
         Stone Masters App • Gerenciador RPG de Equipes & Catálogo
       </div>
     </div>

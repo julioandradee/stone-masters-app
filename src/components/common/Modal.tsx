@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
+import guacheTexture from '../../../assets/guache-texture.jpg';
 
 export interface ModalProps {
   isOpen: boolean;
@@ -55,41 +56,55 @@ export const Modal: React.FC<ModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full ${maxWidth} theme-modal-box rounded-3xl overflow-hidden flex flex-col max-h-[92vh] animate-modal-in ${className}`}
+        className={`relative w-full ${maxWidth} cfp-light-panel border border-stone-borderLight shadow-[0_28px_70px_rgba(0,0,0,0.85)] rounded-2xl overflow-hidden flex flex-col max-h-[92vh] animate-modal-in ${className}`}
       >
         {/* Modal Header - Fixed shrink-0 */}
         {!hideHeader && (
           <div
-            className={`flex items-center justify-between px-4 py-3 sm:py-3.5 theme-modal-header shrink-0 ${headerClassName}`}
+            className={`relative flex items-center justify-between px-4 py-3.5 cfp-hero-dark border-b-2 border-stone-border shrink-0 overflow-hidden ${headerClassName}`}
           >
-            <div className="flex items-center gap-2 min-w-0 pr-2">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-cover bg-center grayscale contrast-125 opacity-25 mix-blend-overlay"
+              style={{ backgroundImage: `url(${guacheTexture})` }}
+            />
+
+            <div className="relative z-10 flex items-center gap-2.5 min-w-0 pr-2">
               {typeof title === 'string' ? (
-                <div>
-                  <h3 className="font-title font-black text-sm sm:text-base text-white uppercase tracking-wider truncate">
-                    {title}
+                <div className="min-w-0">
+                  <h3 className="font-title font-black italic text-sm sm:text-base text-white uppercase tracking-wider truncate flex items-center gap-2">
+                    <span className="inline-block w-1.5 h-4 bg-stone-orange cfp-skew shrink-0" />
+                    <span className="truncate">{title}</span>
                   </h3>
                   {subtitle && (
-                    <p className="text-[11px] text-slate-400 font-sans truncate">{subtitle}</p>
+                    <p className="text-[11px] text-slate-300 font-medium truncate mt-0.5 flex items-center gap-1">
+                      <span className="text-stone-orange font-black">/</span>
+                      <span className="truncate">{subtitle}</span>
+                    </p>
                   )}
                 </div>
               ) : (
                 <div className="min-w-0">
                   {title}
                   {subtitle && (
-                    <p className="text-[11px] text-slate-400 font-sans truncate">{subtitle}</p>
+                    <p className="text-[11px] text-slate-300 font-medium truncate mt-0.5 flex items-center gap-1">
+                      <span className="text-stone-orange font-black">/</span>
+                      <span className="truncate">{subtitle}</span>
+                    </p>
                   )}
                 </div>
               )}
             </div>
 
-            {/* Ícone em X único para fechar no canto superior direito */}
+            {/* Botão X inclinado padrão Cyber-Fantasy Punk */}
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors shrink-0"
+              className="relative z-10 cfp-skew w-9 h-8 bg-white hover:bg-slate-100 text-stone-darkest rounded-sm flex items-center justify-center shadow-md transition-colors shrink-0 cursor-pointer"
               title="Fechar"
               aria-label="Fechar modal"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4 cfp-unskew text-stone-orange stroke-[3]" />
             </button>
           </div>
         )}
@@ -111,7 +126,7 @@ export const Modal: React.FC<ModalProps> = ({
 
         {/* Modal Footer - Fixed shrink-0 */}
         {footer && (
-          <div className={`border-t border-stone-border bg-stone-darkest shrink-0 flex-shrink-0 ${footerClassName}`}>
+          <div className={`border-t border-slate-300 bg-white/85 shrink-0 flex-shrink-0 ${footerClassName}`}>
             {footer}
           </div>
         )}

@@ -6,6 +6,7 @@ import { Edit3, Check, MapPin, Shield, Compass, Sparkles, Wand2, Scroll } from '
 import { MonsterGridCard } from '../../components/monster/MonsterGridCard';
 import { MonsterDetailModal, buildTeamNavigationList } from '../../components/monster/MonsterDetailModal';
 import { Monster } from '../../types';
+import guacheTexture from '../../../assets/guache-texture.jpg';
 
 const AVATARS = [
   { id: 'avatar-1', label: 'Aventureiro', icon: Compass, color: 'text-sky-400' },
@@ -22,7 +23,6 @@ export const TrainerPage: React.FC<{ onOpenBackup: () => void }> = ({ onOpenBack
   const [selectedMonster, setSelectedMonster] = useState<Monster | null>(null);
   const [selectedVariantId, setSelectedVariantId] = useState<string | undefined>(undefined);
 
-  // Form states
   const [name, setName] = useState(trainer.name);
   const [gender, setGender] = useState(trainer.gender);
   const [originCityId, setOriginCityId] = useState(trainer.originCityId);
@@ -61,153 +61,177 @@ export const TrainerPage: React.FC<{ onOpenBackup: () => void }> = ({ onOpenBack
       {/* Page Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-title font-black text-xl text-slate-900 uppercase tracking-wider">Ficha do Treinador</h2>
-          <p className="text-xs text-slate-700 font-medium">Licença e registro de guilda da Região de Joia</p>
+          <h2 className="font-title font-black italic text-xl text-stone-darkest uppercase tracking-wider flex items-center gap-2">
+            <span className="inline-block w-1.5 h-5 bg-stone-orange cfp-skew" />
+            <span>Ficha do Treinador</span>
+          </h2>
+          <p className="text-xs text-slate-600 font-medium mt-0.5">
+            Licença e registro de guilda da Região de Joia
+          </p>
         </div>
 
         {!isEditing ? (
           <button
+            type="button"
             onClick={() => setIsEditing(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-royal hover:bg-stone-cobalt border border-stone-sky/50 text-white text-xs font-title font-black uppercase tracking-wider transition-all shadow-md active:scale-95"
+            className="cfp-skew flex items-center gap-1.5 px-3.5 py-2 rounded-sm btn-action-primary text-xs cursor-pointer"
           >
-            <Edit3 className="w-3.5 h-3.5" />
-            <span>Editar Ficha</span>
+            <span className="cfp-unskew flex items-center gap-1.5">
+              <Edit3 className="w-3.5 h-3.5" />
+              <span>Editar Ficha</span>
+            </span>
           </button>
         ) : (
           <button
+            type="button"
             onClick={handleCancel}
-            className="text-xs text-slate-700 hover:text-slate-950 underline font-bold"
+            className="text-xs text-slate-700 hover:text-stone-orange underline font-bold cursor-pointer"
           >
             Cancelar
           </button>
         )}
       </div>
 
-      {/* Trainer ID Card (Estilo Pergaminho de Guilda / Certificado RPG) */}
+      {/* Trainer ID Card Cyber-Fantasy Punk */}
       {!isEditing ? (
-        <div className="relative rounded-3xl bg-stone-surface p-5 sm:p-6 shadow-2xl overflow-hidden space-y-4 smooth-card">
-          {/* Card Holographic / Parchment Glow */}
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-15 mix-blend-multiply pointer-events-none"
-            style={{ backgroundImage: "url('./bg-papel.jpg')" }}
-          />
+        <div className="rounded-2xl cfp-tech-card border shadow-xl overflow-hidden smooth-card">
+          {/* Topo Escuro da Ficha com Guache */}
+          <div className="relative cfp-hero-dark p-5 sm:p-6 border-b-2 border-stone-border overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-cover bg-center grayscale contrast-125 opacity-30 mix-blend-overlay"
+              style={{ backgroundImage: `url(${guacheTexture})` }}
+            />
 
-          {/* Top Info */}
-          <div className="relative z-10 flex items-start justify-between">
-            <div className="flex items-center gap-3.5">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-sky-400 via-blue-500 to-sky-400 p-0.5 shadow-lg shrink-0">
-                <div className="w-full h-full bg-stone-darkest rounded-[14px] flex items-center justify-center">
-                  <currentAvatar.icon className={`w-8 h-8 ${currentAvatar.color}`} />
+            <div className="relative z-10 flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-16 h-16 cfp-skew rounded-md bg-gradient-to-tr from-stone-orange via-[#E85808] to-amber-400 p-0.5 shadow-lg shrink-0">
+                  <div className="w-full h-full bg-stone-darkest rounded-sm flex items-center justify-center">
+                    <currentAvatar.icon className={`w-8 h-8 cfp-unskew ${currentAvatar.color}`} />
+                  </div>
+                </div>
+
+                <div className="min-w-0">
+                  <span className="cfp-skew inline-block bg-stone-orange px-2.5 py-0.5 rounded-sm shadow">
+                    <span className="cfp-unskew block text-[10px] font-title font-black uppercase tracking-wider text-white">
+                      {trainer.title || 'Guardião de Joia'}
+                    </span>
+                  </span>
+                  <h3 className="font-title font-black italic text-xl sm:text-2xl text-white uppercase tracking-wider mt-1.5 truncate">
+                    {trainer.name}
+                  </h3>
+                  <span className="text-xs text-slate-300 font-medium flex items-center gap-1">
+                    <span className="text-stone-orange font-black">/</span>
+                    <span>{trainer.gender}</span>
+                  </span>
                 </div>
               </div>
 
-              <div>
-                <span className="text-[10px] font-title font-black uppercase tracking-wider text-stone-sky bg-stone-darkest px-2 py-0.5 rounded border border-stone-border">
-                  {trainer.title || 'Guardião de Joia'}
-                </span>
-                <h3 className="font-title font-black text-xl text-white uppercase tracking-wider mt-1">
-                  {trainer.name}
-                </h3>
-                <span className="text-xs text-slate-300 font-medium">
-                  {trainer.gender}
+              <div className="text-right shrink-0">
+                <span className="text-[10px] font-mono text-slate-400 block uppercase">Região</span>
+                <span className="cfp-skew inline-block bg-stone-surface border border-stone-border px-2.5 py-0.5 rounded-sm mt-0.5">
+                  <span className="cfp-unskew block text-xs font-title font-black text-stone-sky uppercase tracking-wider">
+                    Joia
+                  </span>
                 </span>
               </div>
             </div>
-
-            <div className="text-right">
-              <span className="text-[10px] font-mono text-slate-400 block uppercase">Região</span>
-              <span className="text-xs font-title font-black text-stone-sky uppercase tracking-wider">Joia</span>
-            </div>
           </div>
 
-          {/* Cidade de Origem em Pergaminho com Overlay Leve */}
-          <div className="relative z-10 p-3.5 rounded-2xl bg-[#FAF6EE] border border-[#8C6E4A]/40 shadow-sm text-[#1D160E] space-y-1 overflow-hidden">
-            <div
-              className="absolute inset-0 bg-cover bg-center opacity-15 mix-blend-multiply pointer-events-none"
-              style={{ backgroundImage: "url('./bg-papel.jpg')" }}
-            />
-            <div className="relative z-10">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#332616]">
-                <MapPin className="w-3.5 h-3.5 text-[#8C6E4A]" />
-                <span>Cidade Natal: <strong>{selectedCity.name}</strong></span>
+          {/* Corpo Tático Claro da Ficha */}
+          <div className="p-4 sm:p-5 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {/* Cidade Natal */}
+              <div className="cfp-tech-card rounded-xl p-3.5 space-y-1">
+                <div className="flex items-center gap-1.5 text-xs font-title font-black uppercase tracking-wider text-stone-darkest">
+                  {/* <span className="inline-block w-1.5 h-3.5 bg-stone-orange cfp-skew" /> */}
+                  {/* <MapPin className="w-3.5 h-3.5 text-stone-royal" /> */}
+                  <span>Cidade Natal: {selectedCity.name}</span>
+                </div>
+                <p className="text-xs text-slate-600 italic">
+                  "{selectedCity.tagline}"
+                </p>
               </div>
-              <p className="text-[11px] text-[#574632] font-serif italic mt-0.5">
-                "{selectedCity.tagline}"
-              </p>
-            </div>
-          </div>
 
-          {/* Biografia / Lore Pessoal */}
-          <div className="relative z-10 p-3.5 rounded-2xl bg-stone-darkest border border-stone-border space-y-1">
-            <span className="text-[10px] font-title font-black uppercase tracking-wider text-stone-sky block">
-              Registro & Crônica Pessoal
-            </span>
-            <p className="text-xs text-slate-300 leading-relaxed font-sans">
-              {trainer.description || 'Nenhuma biografia registrada ainda. Clique em "Editar Ficha" para descrever sua história de aventureiro.'}
-            </p>
-          </div>
-
-          {/* Equipe Ativa no Perfil (Cards no Padrão do Bestiário) */}
-          <div className="relative z-10 space-y-3 pt-3 border-t border-stone-border">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-300">
-              <span className="flex items-center gap-1.5 text-stone-sky text-[11px] font-title font-black uppercase tracking-wider">
-                <Shield className="w-3.5 h-3.5 text-stone-sky" />
-                Companheiros Ativos ({team.length}/6)
-              </span>
-              <span className="text-[10px] text-slate-400 font-mono">
-                Toque no card para detalhes
-              </span>
+              {/* Biografia */}
+              <div className="cfp-tech-card rounded-xl p-3.5 space-y-1">
+                <span className="text-xs font-title font-black uppercase tracking-wider text-stone-darkest flex items-center gap-1.5">
+                  {/* <span className="inline-block w-1.5 h-3.5 bg-stone-orange cfp-skew" /> */}
+                  <span>Registro & Crônica Pessoal</span>
+                </span>
+                <p className="text-xs text-slate-700 leading-relaxed font-sans">
+                  {trainer.description ||
+                    'Nenhuma biografia registrada ainda. Clique em "Editar Ficha" para descrever sua história de aventureiro.'}
+                </p>
+              </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-              {[1, 2, 3, 4, 5, 6].map((slot) => {
-                const member = team.find((m) => m.slot === slot);
-                const monster = member ? MONSTERS_DATA.find((m) => m.id === member.monsterId) : null;
-                const variant = member?.variantId
-                  ? monster?.variants?.find((v) => v.id === member.variantId)
-                  : null;
+            {/* Equipe Ativa no Perfil */}
+            <div className="space-y-3 pt-3 border-t border-slate-300">
+              <div className="flex items-center justify-between text-xs font-bold">
+                <span className="flex items-center gap-1.5 text-stone-darkest text-xs font-title font-black uppercase tracking-wider">
+                  <span className="inline-block w-1.5 h-3.5 bg-stone-orange cfp-skew" />
+                  {/* <Shield className="w-3.5 h-3.5 text-stone-royal" /> */}
+                  <span>Companheiros Ativos ({team.length}/6)</span>
+                </span>
+                <span className="text-[10px] text-slate-500 font-mono">
+                  Toque no card para detalhes
+                </span>
+              </div>
 
-                if (member && monster) {
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+                {[1, 2, 3, 4, 5, 6].map((slot) => {
+                  const member = team.find((m) => m.slot === slot);
+                  const monster = member
+                    ? MONSTERS_DATA.find((m) => m.id === member.monsterId)
+                    : null;
+                  const variant = member?.variantId
+                    ? monster?.variants?.find((v) => v.id === member.variantId)
+                    : null;
+
+                  if (member && monster) {
+                    return (
+                      <MonsterGridCard
+                        key={slot}
+                        monster={monster}
+                        variant={variant}
+                        onSelect={(m) => {
+                          setSelectedMonster(m);
+                          setSelectedVariantId(member.variantId);
+                        }}
+                        showTeamBadge={false}
+                      />
+                    );
+                  }
+
                   return (
-                    <MonsterGridCard
+                    <div
                       key={slot}
-                      monster={monster}
-                      variant={variant}
-                      onSelect={(m) => {
-                        setSelectedMonster(m);
-                        setSelectedVariantId(member.variantId);
-                      }}
-                      showTeamBadge={false}
-                    />
+                      className="flex flex-col items-center justify-center p-3 rounded-xl cfp-tech-card border-2 border-dashed !border-slate-300 text-slate-500 h-full min-h-[160px]"
+                    >
+                      <span className="text-xs font-title font-black uppercase tracking-wider text-slate-500">
+                        Slot {slot}
+                      </span>
+                      <span className="text-[10px] text-slate-400 font-mono mt-0.5">Vazio</span>
+                    </div>
                   );
-                }
-
-                return (
-                  <div
-                    key={slot}
-                    className="flex flex-col items-center justify-center p-3 rounded-xl bg-transparent border-2 border-dashed border-stone-border/60 text-slate-500 h-full min-h-[160px]"
-                  >
-                    {/* <div className="w-9 h-9 rounded-full border border-dashed border-stone-border/70 flex items-center justify-center text-slate-500 mb-1.5">
-                      <Plus className="w-4 h-4 stroke-[2]" />
-                    </div> */}
-                    <span className="text-xs font-title font-black uppercase tracking-wider text-slate-400">
-                      Slot {slot}
-                    </span>
-                    <span className="text-[10px] text-slate-500 font-mono mt-0.5">
-                      Vazio
-                    </span>
-                  </div>
-                );
-              })}
+                })}
+              </div>
             </div>
           </div>
         </div>
       ) : (
         /* Formulário de Edição da Ficha */
-        <form onSubmit={handleSave} className="p-5 rounded-3xl theme-card shadow-xl space-y-4 animate-page-enter">
+        <form
+          onSubmit={handleSave}
+          className="p-5 rounded-2xl cfp-tech-card border border-stone-borderLight shadow-xl space-y-4 animate-page-enter"
+        >
           {/* Avatar Selector */}
           <div className="space-y-1.5">
-            <label className="text-xs font-title font-black uppercase tracking-wider text-slate-300">Avatar do Treinador</label>
+            <label className="text-xs font-title font-black uppercase tracking-wider text-stone-darkest flex items-center gap-1.5">
+              <span className="inline-block w-1.5 h-3.5 bg-stone-orange cfp-skew" />
+              <span>Avatar do Treinador</span>
+            </label>
             <div className="grid grid-cols-6 gap-2">
               {AVATARS.map((av) => {
                 const AvIcon = av.icon;
@@ -216,73 +240,78 @@ export const TrainerPage: React.FC<{ onOpenBackup: () => void }> = ({ onOpenBack
                     type="button"
                     key={av.id}
                     onClick={() => setAvatarId(av.id)}
-                    className={`p-2.5 rounded-xl border flex items-center justify-center transition-all smooth-interactive ${avatarId === av.id
-                      ? 'bg-stone-royal text-white border-stone-sky shadow-[0_0_10px_rgba(32,176,224,0.4)] scale-105'
-                      : 'bg-stone-darkest border-stone-border hover:bg-stone-elevated'
+                    className={`p-2.5 cfp-skew rounded-sm border flex items-center justify-center transition-all cursor-pointer ${avatarId === av.id
+                      ? 'bg-gradient-to-b from-stone-orange to-[#E85808] text-white border-white shadow-md scale-105'
+                      : 'bg-stone-darkest border-stone-border hover:bg-stone-surface'
                       }`}
                     title={av.label}
                   >
-                    <AvIcon className={`w-5 h-5 ${av.color}`} />
+                    <AvIcon
+                      className={`w-5 h-5 cfp-unskew ${avatarId === av.id ? 'text-white' : av.color
+                        }`}
+                    />
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Nome */}
           <div className="space-y-1">
-            <label className="text-xs font-title font-black uppercase tracking-wider text-slate-300">Nome do Treinador</label>
+            <label className="text-xs font-title font-black uppercase tracking-wider text-stone-darkest">
+              Nome do Treinador
+            </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex: Kael, Red, Ash..."
               required
-              className="w-full px-3 py-2.5 rounded-xl bg-stone-darkest border border-stone-border text-xs text-white placeholder:text-stone-sky/40 focus:outline-none focus:border-stone-sky"
+              className="w-full px-3 py-2.5 rounded-lg bg-stone-darkest border-2 border-stone-border text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-stone-orange"
             />
           </div>
 
-          {/* Título / Ocupação */}
           <div className="space-y-1">
-            <label className="text-xs font-title font-black uppercase tracking-wider text-slate-300">Título / Alcunha</label>
+            <label className="text-xs font-title font-black uppercase tracking-wider text-stone-darkest">
+              Título / Alcunha
+            </label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ex: Guardião de Joia, Domador Noturno..."
-              className="w-full px-3 py-2.5 rounded-xl bg-stone-darkest border border-stone-border text-xs text-white placeholder:text-stone-sky/40 focus:outline-none focus:border-stone-sky"
+              className="w-full px-3 py-2.5 rounded-lg bg-stone-darkest border-2 border-stone-border text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-stone-orange"
             />
           </div>
 
-          {/* Sexo / Gênero */}
           <div className="space-y-1">
-            <label className="text-xs font-title font-black uppercase tracking-wider text-slate-300">Sexo / Pronome</label>
+            <label className="text-xs font-title font-black uppercase tracking-wider text-stone-darkest">
+              Sexo / Pronome
+            </label>
             <div className="grid grid-cols-3 gap-2">
               {(['Treinador', 'Treinadora', 'Explorador(a)'] as const).map((g) => (
                 <button
                   type="button"
                   key={g}
                   onClick={() => setGender(g)}
-                  className={`py-2 px-1 rounded-xl text-xs font-title font-black uppercase tracking-wider border transition-colors ${gender === g
-                    ? 'bg-stone-royal text-white border-stone-sky shadow-sm'
-                    : 'bg-stone-darkest text-slate-300 border-stone-border hover:bg-stone-elevated'
+                  className={`py-2 px-1 cfp-skew rounded-sm text-xs font-title font-black uppercase tracking-wider border transition-colors cursor-pointer ${gender === g
+                    ? 'bg-gradient-to-b from-stone-orange to-[#E85808] text-white border-white shadow-sm'
+                    : 'bg-stone-darkest text-slate-300 border-stone-border hover:bg-stone-surface'
                     }`}
                 >
-                  {g}
+                  <span className="cfp-unskew block">{g}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Cidade de Origem */}
           <div className="space-y-1">
-            <label className="text-xs font-title font-black uppercase tracking-wider text-slate-300">
+            <label className="text-xs font-title font-black uppercase tracking-wider text-stone-darkest">
               Cidade de Origem (História de Joia)
             </label>
             <select
               value={originCityId}
               onChange={(e) => setOriginCityId(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-stone-darkest border border-stone-border text-xs text-white focus:outline-none focus:border-stone-sky"
+              className="w-full px-3 py-2.5 rounded-lg bg-stone-darkest border-2 border-stone-border text-xs text-white focus:outline-none focus:border-stone-orange"
             >
               {CITIES_DATA.map((city) => (
                 <option key={city.id} value={city.id}>
@@ -292,30 +321,30 @@ export const TrainerPage: React.FC<{ onOpenBackup: () => void }> = ({ onOpenBack
             </select>
           </div>
 
-          {/* Descrição / Lore do Treinador */}
           <div className="space-y-1">
-            <label className="text-xs font-title font-black uppercase tracking-wider text-slate-300">Descrição / Biografia</label>
+            <label className="text-xs font-title font-black uppercase tracking-wider text-stone-darkest">
+              Descrição / Biografia
+            </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Conte como iniciou sua jornada, suas motivações e aspirações..."
               rows={3}
-              className="w-full px-3 py-2.5 rounded-xl bg-stone-darkest border border-stone-border text-xs text-white placeholder:text-stone-sky/40 focus:outline-none focus:border-stone-sky resize-none"
+              className="w-full px-3 py-2.5 rounded-lg bg-stone-darkest border-2 border-stone-border text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-stone-orange resize-none"
             />
           </div>
 
-          {/* Submit Button */}
-          <div className="pt-2 flex gap-2">
+          <div className="pt-2 flex gap-2.5">
             <button
               type="button"
               onClick={handleCancel}
-              className="flex-1 py-2.5 rounded-xl bg-stone-darkest border border-stone-border text-slate-300 text-xs font-bold hover:bg-stone-elevated transition-colors"
+              className="flex-1 py-2.5 cfp-skew rounded-sm bg-stone-darkest text-slate-200 text-xs font-title font-bold uppercase tracking-wider hover:bg-stone-surface transition-colors cursor-pointer"
             >
-              Cancelar
+              <span className="cfp-unskew block">Cancelar</span>
             </button>
             <button
               type="submit"
-              className="flex-1 py-2.5 rounded-xl btn-action-primary text-xs font-title font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-lg"
+              className="flex-1 py-2.5 cfp-cta-skew btn-action-primary italic text-xs tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-lg cursor-pointer"
             >
               <Check className="w-4 h-4 stroke-[3]" />
               <span>Salvar Ficha</span>
@@ -325,14 +354,20 @@ export const TrainerPage: React.FC<{ onOpenBackup: () => void }> = ({ onOpenBack
       )}
 
       {/* Quick Save / Backup shortcut in Profile */}
-      <div className="p-4 rounded-2xl theme-card flex items-center justify-between">
+      <div className="p-4 rounded-xl cfp-tech-card flex items-center justify-between gap-3">
         <div>
-          <h4 className="text-xs font-title font-black uppercase tracking-wider text-slate-200">Guardar Ficha do Treinador</h4>
-          <p className="text-[11px] text-slate-400">Gere um arquivo de save (.json) para restaurar a qualquer momento.</p>
+          <h4 className="text-xs font-title font-black uppercase tracking-wider text-stone-darkest flex items-center gap-1.5">
+            <span className="inline-block w-1.5 h-3.5 bg-stone-orange cfp-skew" />
+            <span>Guardar Ficha do Treinador</span>
+          </h4>
+          <p className="text-[11px] text-slate-600 mt-0.5">
+            Gere um arquivo de save (.json) para restaurar a qualquer momento.
+          </p>
         </div>
         <button
+          type="button"
           onClick={onOpenBackup}
-          className="px-3.5 py-2 rounded-xl btn-action-primary border border-stone-sky/50 text-white text-xs font-title font-black uppercase tracking-wider transition-colors shrink-0"
+          className="cfp-cta-skew px-4 py-2.5 btn-action-primary italic text-xs tracking-wider shrink-0 cursor-pointer"
         >
           Exportar Save
         </button>

@@ -4,14 +4,14 @@
 
 @layer base {
   body {
-    @apply text-slate-900 font-game antialiased;
+    @apply text-stone-darkest font-game antialiased;
     touch-action: manipulation;
-    background-color: #FAF6EE;
+    background-color: #EEF2F7;
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
-      url('/bg-papel.jpg');
+      linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 232, 240, 0.9) 100%),
+      url('/Grid.png');
     background-attachment: fixed;
-    background-size: cover;
+    background-size: 420px;
   }
 }
 
@@ -388,17 +388,19 @@
   letter-spacing: 0.05em;
   border: 1px solid rgba(253, 230, 138, 0.4);
   box-shadow: 0 10px 20px -3px rgba(180, 50, 0, 0.5);
+  translate: 0 0;
+  scale: 1;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-action-primary:hover {
   background-image: linear-gradient(to right, #FBBF24, #F87800, #F97316);
-  transform: translateY(-1px);
+  translate: 0 -1px;
   box-shadow: 0 12px 24px -2px rgba(220, 60, 0, 0.6);
 }
 
 .btn-action-primary:active {
-  transform: scale(0.97);
+  scale: 0.97;
 }
 
 /* Secondary Action Buttons (Logo Royal Blue) */
@@ -411,17 +413,19 @@
   letter-spacing: 0.05em;
   border: 1px solid #20B0E0;
   box-shadow: 0 8px 18px -3px rgba(16, 56, 192, 0.45);
+  translate: 0 0;
+  scale: 1;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-action-secondary:hover {
   background-color: #1A4FD0;
   border-color: #60D5FA;
-  transform: translateY(-1px);
+  translate: 0 -1px;
 }
 
 .btn-action-secondary:active {
-  transform: scale(0.97);
+  scale: 0.97;
 }
 
 /* Type Badge Container (Auto-Fitting text & icon) */
@@ -439,4 +443,125 @@
   white-space: nowrap;
   flex-shrink: 0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ========================================================
+   STONE MASTERS - CYBER-FANTASY PUNK VISUAL SYSTEM
+   ======================================================== */
+.cfp-backdrop {
+  background-color: #050C1E;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(248, 120, 0, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(32, 176, 224, 0.14) 0%, transparent 45%),
+    linear-gradient(135deg, #050C1E 0%, #0A1738 100%);
+}
+
+/* Fundo claro tático com quadriculado Grid.png */
+.cfp-light-panel {
+  background-color: #EEF2F7;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 232, 240, 0.9) 100%),
+    url('/Grid.png');
+  background-size: auto;
+}
+
+/* Fundo escuro da vitrine / headers usando stone-darkest / stone-dark */
+.cfp-hero-dark {
+  background: linear-gradient(155deg, #050C1E 0%, #0A1738 62%, #0F214D 100%);
+}
+
+.cfp-skew {
+  transform: skewX(-12deg);
+}
+
+.cfp-unskew {
+  transform: skewX(12deg);
+}
+
+.cfp-hero-clip-horizontal-forced {
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+
+.cfp-hero-clip-vertical {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (min-width: 1024px) {
+  .cfp-hero-clip-horizontal {
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  }
+}
+
+.cfp-cta-skew {
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+.cfp-tech-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 249, 0.92) 100%);
+  border: 1.5px solid #cbced6;
+  box-shadow: 0 4px 14px rgba(5, 12, 30, 0.08);
+}
+
+.cfp-stat-track {
+  background-color: #eaeef3;
+  transform: skewX(-14deg);
+  box-shadow: inset 0 2px 4px rgba(5, 12, 30, 0.18);
+  border: solid 1px #b5bac5;
+}
+
+.cfp-stat-fill {
+  border-right: 2px solid rgba(5, 12, 30, 0.35);
+}
+
+.cfp-tab-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%) skewX(12deg);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #E85808;
+}
+
+@keyframes cfpFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cfpFadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cfp-enter-fast {
+  animation: cfpFadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cfp-enter-medium {
+  animation: cfpFadeSlide 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.cfp-enter-slow {
+  animation: cfpFadeSlide 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.cfp-enter-artwork {
+  animation: cfpFadeScale 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
 }
